@@ -6,13 +6,14 @@ import { dir } from './hex.js';
 import { Renderer } from './render.js';
 import { attachInput, buildPad } from './input.js';
 import * as store from './storage.js';
-import { UI, THEMES, RADII } from './ui.js';
+import { UI, RADII, normalizeTheme } from './ui.js';
 
 const UNDO_DEPTH = 10;
 
 const prefs = store.loadPrefs();
 const ui = new UI({ hexMode: prefs.hexScore !== false });
-ui.applyTheme(THEMES.includes(prefs.theme) ? prefs.theme : 'auto');
+ui.initThemePicker(setTheme);
+ui.applyTheme(normalizeTheme(prefs.theme));
 
 const stageEl = document.getElementById('stage');
 const boardEl = document.getElementById('board');
@@ -276,14 +277,11 @@ function showHelp() {
 /* ---------------- theme ---------------- */
 
 function setTheme(theme) {
-  prefs.theme = theme;
+  const id = normalizeTheme(theme);
+  prefs.theme = id;
   store.savePrefs(prefs);
-  ui.applyTheme(theme);
-  ui.log(`> theme: ${theme}`);
-}
-
-function cycleTheme() {
-  setTheme(THEMES[(THEMES.indexOf(ui.theme) + 1) % THEMES.length]);
+  ui.applyTheme(id);
+  ui.log(`> theme: ${id}`);
 }
 
 /* ---------------- layout ---------------- */
@@ -304,7 +302,10 @@ attachInput(
     onUndo: () => undo(ui.overlayKind() === 'over'),
     onNew: newGame,
     onHelp: showHelp,
-    onEscape: () => ui.dismiss(),
+    onEscape: () => {
+      if (ui.isThemePickerOpen()) ui.closeThemePicker();
+      else ui.dismiss();
+    },
   },
   { swipeEl: stageEl }
 );
@@ -318,7 +319,6 @@ document.getElementById('score-panel').addEventListener('click', () => {
 });
 document.getElementById('btn-new').addEventListener('click', newGame);
 document.getElementById('btn-help').addEventListener('click', showHelp);
-document.getElementById('btn-theme').addEventListener('click', cycleTheme);
 
 // elapsed time ticks only while a live game is in front of the player
 setInterval(() => {

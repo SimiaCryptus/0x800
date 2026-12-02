@@ -2,7 +2,7 @@
    0x800 — hexadecimal 2048 on a hex grid
    ============================================================ */
 
-/* ---------- tokens ---------- */
+/* ---------- tokens (solved by ThemeCAD in tokens.css) ---------- */
 :root {
   --font: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   --hex-size: 40px;
@@ -13,147 +13,61 @@
   --spawn-delay: 100ms;
   --nudge: 160ms;
 
-  color-scheme: light;
-  --bg: #f6f1e7;
-  --bg-glow: #fffbf1;
-  --fg: #2a251d;
-  --muted: #8a8172;
-  --line: #ddd3bf;
-  --cell: #e5dbc5;
-  --cell-fg: #c6ba9f;
-  --panel: #2a251d;
-  --panel-fg: #f6f1e7;
-  --panel-muted: #a89e88;
-  --accent: #c0331c;
-  --gold: #c99a00;
-  --focus: #3462c4;
-  --btn: #ede5d3;
-  --btn-fg: #2a251d;
-  --btn-hover: #e2d8c0;
-  --btn-border: #d4c9b0;
-  --overlay: rgba(246, 241, 231, 0.82);
-  --card: #fffdf8;
-  --shadow: 0 24px 60px -24px rgba(60, 40, 10, 0.45);
+  --bg: var(--color-canvas);
+  --bg-glow: var(--color-surface-glow);
+  --fg: var(--color-text);
+  --muted: var(--color-text-muted);
+  --line: color-mix(in oklab, var(--color-border) 55%, transparent);
+  --cell: var(--color-surface-1);
+  --cell-fg: var(--color-cell-dot);
+  --panel: var(--color-panel);
+  --panel-fg: var(--color-panel-fg);
+  --panel-muted: var(--color-panel-muted);
+  --accent: var(--color-accent);
+  --gold: var(--color-gold);
+  --focus: var(--color-brand);
+  --on-focus: var(--color-on-brand);
+  --btn: var(--color-surface-2);
+  --btn-fg: var(--color-text);
+  --btn-hover: var(--color-surface-3);
+  --btn-border: color-mix(in oklab, var(--color-border) 55%, transparent);
+  --overlay: color-mix(in oklab, var(--color-canvas) 84%, transparent);
+  --card: var(--color-card);
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45);
 
-  /* tile palette — one step per exponent, hue rotating through the wheel.
-     Every fg/bg pair is checked for >= 4.5:1 contrast in test/palette.test.js */
-  --tile-1: #f5f0e6;
-  --tile-1-fg: #5c5446; /* 1            */
-  --tile-2: #efe4cf;
-  --tile-2-fg: #5c5446; /* 2            */
-  --tile-4: #f4b183;
-  --tile-4-fg: #201a12; /* 4            */
-  --tile-8: #ef8354;
-  --tile-8-fg: #2a1206; /* 8            */
-  --tile-10: #c0331c;
-  --tile-10-fg: #fdf9f3; /* 10   = 16    */
-  --tile-20: #b8305e;
-  --tile-20-fg: #fdf9f3; /* 20   = 32    */
-  --tile-40: #9a34c4;
-  --tile-40-fg: #fdf9f3; /* 40   = 64    */
-  --tile-80: #6c4bd1;
-  --tile-80-fg: #fdf9f3; /* 80   = 128   */
-  --tile-100: #3462c4;
-  --tile-100-fg: #fdf9f3; /* 100  = 256   */
-  --tile-200: #1c6f96;
-  --tile-200-fg: #fdf9f3; /* 200  = 512   */
-  --tile-400: #22b39a;
-  --tile-400-fg: #06201c; /* 400  = 1024  */
-  --tile-800: #ffce3a;
-  --tile-800-fg: #2a2000; /* 800  = 2048 — WIN */
-  --tile-1000: #b8ff3a;
-  --tile-1000-fg: #12200a;
-  --tile-2000: #6cffd1;
-  --tile-2000-fg: #04211a;
-  --tile-4000: #ff6cd1;
-  --tile-4000-fg: #22041a;
-  --tile-8000: #101014;
-  --tile-8000-fg: #ffce3a; /* the void */
-}
-
-[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #0f1116;
-  --bg-glow: #1a1e2a;
-  --fg: #e8e3d8;
-  --muted: #7d8291;
-  --line: #262a36;
-  --cell: #1a1d26;
-  --cell-fg: #343947;
-  --panel: #1a1d26;
-  --panel-fg: #f2eee6;
-  --panel-muted: #6d7381;
-  --accent: #ff6b4a;
-  --gold: #ffce3a;
-  --focus: #7aa2ff;
-  --btn: #1e222d;
-  --btn-fg: #e8e3d8;
-  --btn-hover: #2a2f3d;
-  --btn-border: #2e3342;
-  --overlay: rgba(15, 17, 22, 0.8);
-  --card: #171a22;
-  --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9);
-  /* the two lowest tiles are toned down so they don't glare on a dark board */
-  --tile-1: #2e3140;
-  --tile-1-fg: #d8d3c6;
-  --tile-2: #3b3f52;
-  --tile-2-fg: #e6e1d5;
-}
-
-[data-theme='contrast'] {
-  color-scheme: dark;
-  --bg: #000000;
-  --bg-glow: #000000;
-  --fg: #ffffff;
-  --muted: #d0d0d0;
-  --line: #ffffff;
-  --cell: #1c1c1c;
-  --cell-fg: #7a7a7a;
-  --panel: #ffffff;
-  --panel-fg: #000000;
-  --panel-muted: #333333;
-  --accent: #ff5c5c;
-  --gold: #ffe600;
-  --focus: #ffe600;
-  --btn: #000000;
-  --btn-fg: #ffffff;
-  --btn-hover: #222222;
-  --btn-border: #ffffff;
-  --overlay: rgba(0, 0, 0, 0.92);
-  --card: #000000;
-  --shadow: none;
-  --tile-1: #ffffff;
-  --tile-1-fg: #000000;
-  --tile-2: #ffe600;
-  --tile-2-fg: #000000;
-  --tile-4: #00e5ff;
-  --tile-4-fg: #000000;
-  --tile-8: #ff9ecf;
-  --tile-8-fg: #000000;
-  --tile-10: #9dff57;
-  --tile-10-fg: #000000;
-  --tile-20: #ffb347;
-  --tile-20-fg: #000000;
-  --tile-40: #a8c8ff;
-  --tile-40-fg: #000000;
-  --tile-80: #ff6b6b;
-  --tile-80-fg: #000000;
-  --tile-100: #c9a6ff;
-  --tile-100-fg: #000000;
-  --tile-200: #7dffc8;
-  --tile-200-fg: #000000;
-  --tile-400: #ffd6a5;
-  --tile-400-fg: #000000;
-  --tile-800: #ffe600;
-  --tile-800-fg: #000000;
-  --tile-1000: #baff29;
-  --tile-1000-fg: #000000;
-  --tile-2000: #57d8ff;
-  --tile-2000-fg: #000000;
-  --tile-4000: #ffabab;
-  --tile-4000-fg: #000000;
-  --tile-8000: #ffffff;
-  --tile-8000-fg: #000000;
+  /* tile palette — one step per exponent, contrast-verified in ThemeCAD & test/palette.test.js */
+  --tile-1: var(--color-tile-1);
+  --tile-1-fg: var(--color-tile-1-fg);
+  --tile-2: var(--color-tile-2);
+  --tile-2-fg: var(--color-tile-2-fg);
+  --tile-4: var(--color-tile-4);
+  --tile-4-fg: var(--color-tile-4-fg);
+  --tile-8: var(--color-tile-8);
+  --tile-8-fg: var(--color-tile-8-fg);
+  --tile-10: var(--color-tile-10);
+  --tile-10-fg: var(--color-tile-10-fg);
+  --tile-20: var(--color-tile-20);
+  --tile-20-fg: var(--color-tile-20-fg);
+  --tile-40: var(--color-tile-40);
+  --tile-40-fg: var(--color-tile-40-fg);
+  --tile-80: var(--color-tile-80);
+  --tile-80-fg: var(--color-tile-80-fg);
+  --tile-100: var(--color-tile-100);
+  --tile-100-fg: var(--color-tile-100-fg);
+  --tile-200: var(--color-tile-200);
+  --tile-200-fg: var(--color-tile-200-fg);
+  --tile-400: var(--color-tile-400);
+  --tile-400-fg: var(--color-tile-400-fg);
+  --tile-800: var(--color-tile-800);
+  --tile-800-fg: var(--color-tile-800-fg);
+  --tile-1000: var(--color-tile-1000);
+  --tile-1000-fg: var(--color-tile-1000-fg);
+  --tile-2000: var(--color-tile-2000);
+  --tile-2000-fg: var(--color-tile-2000-fg);
+  --tile-4000: var(--color-tile-4000);
+  --tile-4000-fg: var(--color-tile-4000-fg);
+  --tile-8000: var(--color-tile-8000);
+  --tile-8000-fg: var(--color-tile-8000-fg);
 }
 
 /* ---------- base ---------- */
@@ -690,7 +604,7 @@ button.panel {
 .pad button:focus-visible {
   outline: none;
   background-color: var(--focus);
-  color: #fff;
+  color: var(--on-focus);
 }
 .pad button:disabled {
   opacity: 0.35;
@@ -897,6 +811,9 @@ button.panel {
   margin: 4px 0 8px;
 }
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 34px;
   padding: 6px 12px;
   border: 1px solid var(--btn-border);
@@ -913,14 +830,88 @@ button.panel {
   border-color: var(--fg);
 }
 
+/* ---------- theme picker & swatch chips ---------- */
+.theme-picker {
+  position: relative;
+}
+.theme-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.theme-chips i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in oklab, var(--fg) 22%, transparent);
+}
+.theme-popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  min-width: 210px;
+  max-height: min(360px, 60vh);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.theme-popover[hidden] {
+  display: none;
+}
+.theme-group-title {
+  padding: 6px 8px 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.theme-option:hover {
+  background: var(--btn-hover);
+}
+.theme-option[aria-selected='true'] {
+  background: color-mix(in oklab, var(--focus) 18%, transparent);
+  color: var(--fg);
+  font-weight: 700;
+}
+
 /* ---------- high-contrast extras ---------- */
-[data-theme='contrast'] .btn {
+[data-theme='highContrast'] {
+  --line: var(--color-border);
+  --btn-border: var(--color-border);
+  --shadow: none;
+}
+[data-theme='highContrast'] .btn {
   border-width: 2px;
 }
-[data-theme='contrast'] .face {
+[data-theme='highContrast'] .face {
   background-image: none;
 }
-[data-theme='contrast'] .pad button {
+[data-theme='highContrast'] .pad button {
   background-image: none;
 }
 

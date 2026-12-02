@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "node test/run.js",
-    "start": "npx --yes serve ."
+    "start": "npx --yes serve .",
+    "themes": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json"
   }
 }

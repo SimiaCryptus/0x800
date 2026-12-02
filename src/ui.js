@@ -2,9 +2,43 @@
 
 import { hex } from './game.js';
 import { cellCount } from './hex.js';
+import {
+  themes as THEME_LIST,
+  themeIds,
+  getTheme,
+  applyTheme as applyManifestTheme,
+} from './themes.js';
 
-export const THEMES = ['auto', 'light', 'dark', 'contrast'];
+export const THEMES = ['auto', ...themeIds];
 export const RADII = [1, 2, 3, 4];
+
+const SWATCH_KEYS = ['canvas', 'surface', 'brand', 'accent'];
+
+export function normalizeTheme(id) {
+  if (!id || id === 'auto' || id === 'system') return 'auto';
+  if (id === 'contrast') return 'highContrast';
+  return themeIds.includes(id) ? id : 'auto';
+}
+
+function fillSwatches(container, swatches) {
+  container.replaceChildren();
+  if (!swatches) return;
+  for (const key of SWATCH_KEYS) {
+    const color = swatches[key];
+    if (!color) continue;
+    const chip = document.createElement('i');
+    chip.style.background = color;
+    container.append(chip);
+  }
+}
+
+function buildSwatches(swatches) {
+  const wrap = document.createElement('span');
+  wrap.className = 'theme-chips';
+  wrap.setAttribute('aria-hidden', 'true');
+  fillSwatches(wrap, swatches);
+  return wrap;
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -29,12 +63,17 @@ export class UI {
       body: $('ov-body'),
       actions: $('ov-actions'),
       scorePanel: $('score-panel'),
+      themePicker: $('theme-picker'),
       themeBtn: $('btn-theme'),
+      themeChips: $('btn-theme-chips'),
+      themeLabel: $('btn-theme-label'),
+      themePopover: $('theme-popover'),
     };
     this.lines = [];
     this.overlay = null; // { kind, onDismiss }
     this.lastFocus = null;
     this.theme = 'auto';
+    this.themeOptions = new Map();
     this.darkMQ = matchMedia('(prefers-color-scheme: dark)');
     this.darkMQ.addEventListener?.('change', () => {
       if (this.theme === 'auto') this.applyTheme('auto');
@@ -199,12 +238,96 @@ export class UI {
 
   /* ---- theme ---- */
 
+  resolvedThemeDescriptor(id = this.theme) {
+    if (id === 'auto') {
+      return getTheme(this.darkMQ.matches ? 'dark' : 'light') ?? THEME_LIST[0];
+    }
+    return getTheme(id) ?? THEME_LIST[0];
+  }
+
+  initThemePicker(onTheme) {
+    const { themePicker, themeBtn, themePopover } = this.el;
+    if (!themePicker || !themeBtn || !themePopover) return;
+
+    themePopover.replaceChildren();
+    this.themeOptions.clear();
+
+    const addOption = (id, label, swatches) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-option';
+      btn.setAttribute('role', 'option');
+      btn.dataset.themeId = id;
+      btn.append(buildSwatches(swatches), document.createTextNode(label));
+      btn.addEventListener('click', () => {
+        onTheme(id);
+        this.closeThemePicker();
+      });
+      themePopover.append(btn);
+      this.themeOptions.set(id, btn);
+    };
+
+    const autoDesc = this.resolvedThemeDescriptor('auto');
+    addOption('auto', 'Auto (System)', autoDesc?.swatches);
+
+    const groups = [
+      ['Light', THEME_LIST.filter((t) => t.colorScheme === 'light')],
+      ['Dark', THEME_LIST.filter((t) => t.colorScheme === 'dark')],
+    ];
+    for (const [heading, list] of groups) {
+      if (!list.length) continue;
+      const title = document.createElement('div');
+      title.className = 'theme-group-title';
+      title.textContent = heading;
+      themePopover.append(title);
+      for (const t of list) addOption(t.id, t.label, t.swatches);
+    }
+
+    themeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = themePopover.hidden;
+      themePopover.hidden = !open;
+      themeBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!themePopover.hidden && !themePicker.contains(e.target)) {
+        this.closeThemePicker();
+      }
+    });
+  }
+
+  isThemePickerOpen() {
+    return !!this.el.themePopover && !this.el.themePopover.hidden;
+  }
+
+  closeThemePicker() {
+    if (!this.el.themePopover) return;
+    this.el.themePopover.hidden = true;
+    this.el.themeBtn?.setAttribute('aria-expanded', 'false');
+  }
+
   applyTheme(theme) {
-    this.theme = THEMES.includes(theme) ? theme : 'auto';
-    const resolved = this.theme === 'auto' ? (this.darkMQ.matches ? 'dark' : 'light') : this.theme;
-    document.documentElement.dataset.theme = resolved;
+    this.theme = normalizeTheme(theme);
+    if (this.theme === 'auto') {
+      applyManifestTheme('system');
+    } else {
+      applyManifestTheme(this.theme);
+    }
     document.documentElement.dataset.themePref = this.theme;
-    this.el.themeBtn.textContent = `theme: ${this.theme}`;
+
+    const desc = this.resolvedThemeDescriptor(this.theme);
+    if (this.el.themeChips) fillSwatches(this.el.themeChips, desc?.swatches);
+    if (this.el.themeLabel) {
+      const name = this.theme === 'auto' ? 'auto' : desc?.label.toLowerCase() ?? this.theme;
+      this.el.themeLabel.textContent = `theme: ${name}`;
+    } else if (this.el.themeBtn) {
+      this.el.themeBtn.textContent = `theme: ${this.theme}`;
+    }
+
+    for (const [id, btn] of this.themeOptions) {
+      btn.setAttribute('aria-selected', String(id === this.theme));
+    }
   }
 
   /* ---- help overlay content ---- */
@@ -266,10 +389,14 @@ export class UI {
     themes.setAttribute('role', 'group');
     themes.setAttribute('aria-label', 'theme');
     for (const t of THEMES) {
+      const desc = this.resolvedThemeDescriptor(t);
       const c = document.createElement('button');
       c.type = 'button';
       c.className = 'chip';
-      c.textContent = t;
+      c.append(
+        buildSwatches(desc?.swatches),
+        document.createTextNode(t === 'auto' ? 'auto' : desc?.label.toLowerCase() ?? t)
+      );
       c.setAttribute('aria-pressed', String(t === theme));
       c.addEventListener('click', () => {
         onTheme(t);
