@@ -9,11 +9,59 @@ import * as store from './storage.js';
 import { themes as THEME_LIST } from './themes.js';
 import { createThemeSync } from './themeSync.js';
 import { UI, RADII } from './ui.js';
+import { createUrlSettings } from './urlSettings.js';
 
 const UNDO_DEPTH = 10;
 
+const parseHexSeed = (raw) => {
+  const cleaned = String(raw || '').trim().replace(/^0x/i, '');
+  if (!/^[0-9a-f]{1,8}$/i.test(cleaned)) return null;
+  return Number.parseInt(cleaned, 16) >>> 0;
+};
+
+const urlSettings = createUrlSettings({
+  schema: {
+    radius: {
+      key: 'r',
+      default: 2,
+      parse: (raw) => {
+        const n = Number.parseInt(raw, 10);
+        return RADII.includes(n) ? n : 2;
+      },
+      serialize: (v) => String(v),
+    },
+    hexScore: {
+      key: 'base',
+      default: true,
+      parse: (raw) => {
+        const v = String(raw || '').toLowerCase();
+        if (v === 'dec' || v === '10') return false;
+        return true;
+      },
+      serialize: (v) => (v ? 'hex' : 'dec'),
+    },
+    seed: {
+      key: 'seed',
+      default: null,
+      parse: parseHexSeed,
+      serialize: (v) => (v == null ? null : hex(v >>> 0)),
+    },
+  },
+});
+
+const rawUrlParams = new URLSearchParams(window.location.search);
+const initialUrl = urlSettings.read();
 const prefs = store.loadPrefs();
-const ui = new UI({ hexMode: prefs.hexScore !== false });
+const initialHexMode = rawUrlParams.has('base')
+  ? initialUrl.hexScore
+  : prefs.hexScore !== false;
+const initialRadius = rawUrlParams.has('r')
+  ? initialUrl.radius
+  : RADII.includes(prefs.radius)
+    ? prefs.radius
+    : 2;
+
+const ui = new UI({ hexMode: initialHexMode });
 ui.initThemePicker(setTheme);
 const themeSync = createThemeSync({
   gameId: '0x800',
@@ -58,7 +106,7 @@ function refresh() {
 
 /* ---------------- lifecycle ---------------- */
 
-function boot(radius) {
+function boot(radius, { seed = null } = {}) {
   renderer.cancel();
   history = [];
   pending = null;
@@ -66,7 +114,8 @@ function boot(radius) {
 
   const best = store.loadBest(radius);
   const saved = store.loadState(radius);
-  state = saved ?? createGame({ radius, best });
+  const canResume = saved && (seed === null || saved.seed === seed);
+  state = canResume ? saved : createGame({ radius, seed: seed ?? undefined, best });
   if (state.best < best) state = { ...state, best };
 
   ui.hideOverlay();
@@ -75,7 +124,7 @@ function boot(radius) {
   refresh();
   ui.setSeed(state.seed);
   ui.log(
-    saved
+    canResume
       ? `> resume r${radius} · ${state.tiles.length} tiles · seed 0x${hex(state.seed)}`
       : `> new game r${radius} · seed 0x${hex(state.seed)}`
   );
@@ -90,6 +139,7 @@ function startNew() {
   pending = null;
   history = [];
   state = createGame({ radius: state.radius, best: state.best });
+  urlSettings.write({ radius: state.radius, hexScore: ui.hexMode, seed: null });
   ui.hideOverlay();
   renderer.render(state);
   refresh();
@@ -131,6 +181,7 @@ function switchRadius(radius) {
   persist(true);
   prefs.radius = radius;
   store.savePrefs(prefs);
+  urlSettings.write({ radius, hexScore: ui.hexMode, seed: null });
   boot(radius);
 }
 
@@ -320,11 +371,26 @@ document.getElementById('score-panel').addEventListener('click', () => {
   ui.setHexMode(!ui.hexMode);
   prefs.hexScore = ui.hexMode;
   store.savePrefs(prefs);
+  urlSettings.write({ hexScore: ui.hexMode });
   refresh();
   ui.log(`> display: ${ui.hexMode ? 'HEX' : 'DEC'}`);
 });
 document.getElementById('btn-new').addEventListener('click', newGame);
 document.getElementById('btn-help').addEventListener('click', showHelp);
+
+urlSettings.onNavigate((next) => {
+  if (next.hexScore !== ui.hexMode) {
+    ui.setHexMode(next.hexScore);
+    prefs.hexScore = ui.hexMode;
+    store.savePrefs(prefs);
+    refresh();
+  }
+  if (state && (next.radius !== state.radius || (next.seed !== null && next.seed !== state.seed))) {
+    prefs.radius = next.radius;
+    store.savePrefs(prefs);
+    boot(next.radius, { seed: next.seed });
+  }
+});
 
 // elapsed time ticks only while a live game is in front of the player
 setInterval(() => {
@@ -338,4 +404,9 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', () => persist(true));
 
-boot(RADII.includes(prefs.radius) ? prefs.radius : 2);
+urlSettings.write({
+  radius: initialRadius,
+  hexScore: initialHexMode,
+  seed: initialUrl.seed,
+});
+boot(initialRadius, { seed: initialUrl.seed });
