@@ -2,20 +2,20 @@
 // Re-generate from your .themecad.js source via the ThemeCAD CLI.
 
 export const project = "0x800";
-export const defaultTheme = "light";
+export const defaultTheme = "mainMenu";
 export const prefix = "color-";
 export const scope = ":root";
-export const switchMode = ["media","attribute"];
+export const switchMode = ["attribute"];
 export const css = "tokens.css";
 
 export const themes = [
   {
-    "id": "light",
-    "label": "Light",
+    "id": "newGame",
+    "label": "New Game",
     "colorScheme": "light",
-    "isDefault": true,
-    "attribute": "light",
-    "className": "theme-light",
+    "isDefault": false,
+    "attribute": "newGame",
+    "className": "theme-newGame",
     "swatches": {
       "canvas": "#f6f1e7",
       "surface": "#e8e0d0",
@@ -67,21 +67,27 @@ export const themes = [
       "--color-text-muted": "oklch(48% 0.014 82)",
       "--color-cell-dot": "oklch(72% 0.01599 82)",
       "--color-border": "oklch(58% 0.014 82)",
-      "--color-accent": "oklch(50% 0.15868 33.06)",
+      "--color-accent": "oklch(50% 0.15867 33.06)",
       "--color-on-brand": "oklch(97.503% 0.01175 263.06)",
       "--color-panel-fg": "oklch(95% 0.00908 82)",
       "--color-panel-muted": "oklch(74% 0.00908 82)",
       "--color-tile-1-fg": "oklch(43% 0.01989 82)",
-      "--color-tile-2-fg": "oklch(43% 0.01989 82)"
+      "--color-tile-2-fg": "oklch(43% 0.01989 82)",
+      "--color-brand-hover": "oklch(44.867% 0.16121 263.06)",
+      "--color-on-accent": "oklch(97.584% 0.01199 33.06)",
+      "--color-link": "oklch(45% 0.15037 263.06)",
+      "--color-success": "oklch(45.442% 0.13942 148)",
+      "--color-warning": "oklch(45.215% 0.12461 78)",
+      "--color-danger": "oklch(45% 0.17 26)"
     }
   },
   {
-    "id": "terracotta",
-    "label": "Terracotta",
+    "id": "questLog",
+    "label": "Quest Log",
     "colorScheme": "light",
     "isDefault": false,
-    "attribute": "terracotta",
-    "className": "theme-terracotta",
+    "attribute": "questLog",
+    "className": "theme-questLog",
     "swatches": {
       "canvas": "#f3e1cf",
       "surface": "#e1cfbd",
@@ -138,16 +144,22 @@ export const themes = [
       "--color-panel-fg": "oklch(95% 0.025 52)",
       "--color-panel-muted": "oklch(74% 0.025 52)",
       "--color-tile-1-fg": "oklch(36% 0.025 52)",
-      "--color-tile-2-fg": "oklch(34% 0.025 52)"
+      "--color-tile-2-fg": "oklch(34% 0.025 52)",
+      "--color-brand-hover": "oklch(41.015% 0.14493 36)",
+      "--color-on-accent": "oklch(98% 0.012 216)",
+      "--color-link": "oklch(45% 0.14516 36)",
+      "--color-success": "oklch(45.442% 0.13942 148)",
+      "--color-warning": "oklch(45.207% 0.12488 78)",
+      "--color-danger": "oklch(45% 0.17 26)"
     }
   },
   {
-    "id": "matcha",
-    "label": "Matcha",
+    "id": "powerUp",
+    "label": "Power Up",
     "colorScheme": "light",
     "isDefault": false,
-    "attribute": "matcha",
-    "className": "theme-matcha",
+    "attribute": "powerUp",
+    "className": "theme-powerUp",
     "swatches": {
       "canvas": "#e2ecd8",
       "surface": "#d0dac6",
@@ -204,7 +216,13 @@ export const themes = [
       "--color-panel-fg": "oklch(95% 0.022 145)",
       "--color-panel-muted": "oklch(74% 0.022 145)",
       "--color-tile-1-fg": "oklch(36% 0.022 145)",
-      "--color-tile-2-fg": "oklch(34% 0.022 145)"
+      "--color-tile-2-fg": "oklch(34% 0.022 145)",
+      "--color-brand-hover": "oklch(37.064% 0.12457 148)",
+      "--color-on-accent": "oklch(98% 0.012 328)",
+      "--color-link": "oklch(45% 0.12566 148)",
+      "--color-success": "oklch(45.442% 0.13942 148)",
+      "--color-warning": "oklch(45.207% 0.12488 78)",
+      "--color-danger": "oklch(45% 0.17 26)"
     }
   },
   {
@@ -270,16 +288,22 @@ export const themes = [
       "--color-panel-fg": "oklch(95% 0.02 355)",
       "--color-panel-muted": "oklch(75% 0.02 355)",
       "--color-tile-1-fg": "oklch(36% 0.02 355)",
-      "--color-tile-2-fg": "oklch(34% 0.02 355)"
+      "--color-tile-2-fg": "oklch(34% 0.02 355)",
+      "--color-brand-hover": "oklch(41% 0.155 352)",
+      "--color-on-accent": "oklch(98% 0.012 147)",
+      "--color-link": "oklch(45% 0.15 352)",
+      "--color-success": "oklch(45.442% 0.13942 148)",
+      "--color-warning": "oklch(45.211% 0.12475 78)",
+      "--color-danger": "oklch(45% 0.17 26)"
     }
   },
   {
-    "id": "dark",
-    "label": "Dark",
+    "id": "mainMenu",
+    "label": "Main Menu",
     "colorScheme": "dark",
-    "isDefault": false,
-    "attribute": "dark",
-    "className": "theme-dark",
+    "isDefault": true,
+    "attribute": "mainMenu",
+    "className": "theme-mainMenu",
     "swatches": {
       "canvas": "#0f1116",
       "surface": "#191c25",
@@ -331,21 +355,27 @@ export const themes = [
       "--color-text-muted": "oklch(72% 0.012 260)",
       "--color-cell-dot": "oklch(38% 0.012 260)",
       "--color-border": "oklch(52% 0.012 260)",
-      "--color-accent": "oklch(70% 0.17748 40.38)",
+      "--color-accent": "oklch(70% 0.17745 40.38)",
       "--color-on-brand": "oklch(18% 0.01512 265.38)",
       "--color-panel-fg": "oklch(94% 0.012 260)",
       "--color-panel-muted": "oklch(74% 0.012 260)",
       "--color-tile-1-fg": "oklch(87% 0.012 260)",
-      "--color-tile-2-fg": "oklch(91% 0.012 260)"
+      "--color-tile-2-fg": "oklch(91% 0.012 260)",
+      "--color-brand-hover": "oklch(78.729% 0.10739 265.38)",
+      "--color-on-accent": "oklch(16% 0.01199 40.38)",
+      "--color-link": "oklch(76.472% 0.11965 265.38)",
+      "--color-success": "oklch(76% 0.15 148)",
+      "--color-warning": "oklch(76% 0.1415 78)",
+      "--color-danger": "oklch(72.811% 0.16819 26)"
     }
   },
   {
-    "id": "blueprint",
-    "label": "Blueprint",
+    "id": "hydroZone",
+    "label": "Hydro Zone",
     "colorScheme": "dark",
     "isDefault": false,
-    "attribute": "blueprint",
-    "className": "theme-blueprint",
+    "attribute": "hydroZone",
+    "className": "theme-hydroZone",
     "swatches": {
       "canvas": "#021b36",
       "surface": "#0c2744",
@@ -402,16 +432,22 @@ export const themes = [
       "--color-panel-fg": "oklch(95% 0.022 242)",
       "--color-panel-muted": "oklch(78% 0.022 242)",
       "--color-tile-1-fg": "oklch(90% 0.022 242)",
-      "--color-tile-2-fg": "oklch(93% 0.022 242)"
+      "--color-tile-2-fg": "oklch(93% 0.022 242)",
+      "--color-brand-hover": "oklch(88.825% 0.13249 202)",
+      "--color-on-accent": "oklch(16% 0.012 22)",
+      "--color-link": "oklch(82% 0.135 202)",
+      "--color-success": "oklch(78% 0.15 148)",
+      "--color-warning": "oklch(78% 0.1415 78)",
+      "--color-danger": "oklch(73.101% 0.16614 26)"
     }
   },
   {
-    "id": "forest",
-    "label": "Forest",
+    "id": "jungleBiome",
+    "label": "Jungle Biome",
     "colorScheme": "dark",
     "isDefault": false,
-    "attribute": "forest",
-    "className": "theme-forest",
+    "attribute": "jungleBiome",
+    "className": "theme-jungleBiome",
     "swatches": {
       "canvas": "#051b0f",
       "surface": "#0f2619",
@@ -463,12 +499,18 @@ export const themes = [
       "--color-text-muted": "oklch(75% 0.016 155)",
       "--color-cell-dot": "oklch(42% 0.016 155)",
       "--color-border": "oklch(55% 0.016 155)",
-      "--color-accent": "oklch(74.208% 0.13879 250)",
+      "--color-accent": "oklch(74.177% 0.13897 250)",
       "--color-on-brand": "oklch(18% 0.012 130)",
       "--color-panel-fg": "oklch(95% 0.016 155)",
       "--color-panel-muted": "oklch(76% 0.016 155)",
       "--color-tile-1-fg": "oklch(89% 0.016 155)",
-      "--color-tile-2-fg": "oklch(93% 0.016 155)"
+      "--color-tile-2-fg": "oklch(93% 0.016 155)",
+      "--color-brand-hover": "oklch(93% 0.175 130)",
+      "--color-on-accent": "oklch(16% 0.012 250)",
+      "--color-link": "oklch(84% 0.15 130)",
+      "--color-success": "oklch(78% 0.15 148)",
+      "--color-warning": "oklch(78% 0.1415 78)",
+      "--color-danger": "oklch(73.101% 0.16614 26)"
     }
   },
   {
@@ -529,12 +571,18 @@ export const themes = [
       "--color-text-muted": "oklch(76% 0.022 295)",
       "--color-cell-dot": "oklch(42% 0.022 295)",
       "--color-border": "oklch(56% 0.022 295)",
-      "--color-accent": "oklch(82.396% 0.14555 185)",
+      "--color-accent": "oklch(82.402% 0.14556 185)",
       "--color-on-brand": "oklch(14% 0.012 335)",
       "--color-panel-fg": "oklch(95% 0.022 295)",
       "--color-panel-muted": "oklch(77% 0.022 295)",
       "--color-tile-1-fg": "oklch(90% 0.022 295)",
-      "--color-tile-2-fg": "oklch(94% 0.022 295)"
+      "--color-tile-2-fg": "oklch(94% 0.022 295)",
+      "--color-brand-hover": "oklch(77.331% 0.20205 335)",
+      "--color-on-accent": "oklch(14% 0.012 185)",
+      "--color-link": "oklch(80% 0.16 335)",
+      "--color-success": "oklch(78% 0.15 148)",
+      "--color-warning": "oklch(78% 0.1415 78)",
+      "--color-danger": "oklch(73.101% 0.16614 26)"
     }
   },
   {
@@ -600,7 +648,13 @@ export const themes = [
       "--color-panel-fg": "oklch(95% 0.018 15)",
       "--color-panel-muted": "oklch(76% 0.018 15)",
       "--color-tile-1-fg": "oklch(89% 0.018 15)",
-      "--color-tile-2-fg": "oklch(93% 0.018 15)"
+      "--color-tile-2-fg": "oklch(93% 0.018 15)",
+      "--color-brand-hover": "oklch(83.77% 0.11678 62)",
+      "--color-on-accent": "oklch(16% 0.012 212)",
+      "--color-link": "oklch(82% 0.125 62)",
+      "--color-success": "oklch(78% 0.15 148)",
+      "--color-warning": "oklch(78% 0.1415 78)",
+      "--color-danger": "oklch(73.101% 0.16614 26)"
     }
   },
   {
@@ -666,16 +720,22 @@ export const themes = [
       "--color-panel-fg": "oklch(95% 0.025 76)",
       "--color-panel-muted": "oklch(76% 0.025 76)",
       "--color-tile-1-fg": "oklch(89% 0.025 76)",
-      "--color-tile-2-fg": "oklch(93% 0.025 76)"
+      "--color-tile-2-fg": "oklch(93% 0.025 76)",
+      "--color-brand-hover": "oklch(85.703% 0.13335 78)",
+      "--color-on-accent": "oklch(16% 0.012 258)",
+      "--color-link": "oklch(82% 0.15 78)",
+      "--color-success": "oklch(78% 0.15 148)",
+      "--color-warning": "oklch(78% 0.1415 78)",
+      "--color-danger": "oklch(73.101% 0.16614 26)"
     }
   },
   {
-    "id": "highContrast",
-    "label": "High Contrast",
+    "id": "hardcoreMode",
+    "label": "Hardcore Mode",
     "colorScheme": "dark",
     "isDefault": false,
-    "attribute": "highContrast",
-    "className": "theme-highContrast",
+    "attribute": "hardcoreMode",
+    "className": "theme-hardcoreMode",
     "swatches": {
       "canvas": "#000000",
       "surface": "#1b1b1b",
@@ -727,12 +787,18 @@ export const themes = [
       "--color-text-muted": "oklch(86% 0 0)",
       "--color-cell-dot": "oklch(58% 0 0)",
       "--color-border": "oklch(96% 0 0)",
-      "--color-accent": "oklch(67.897% 0.21034 21.41)",
+      "--color-accent": "oklch(67.834% 0.21092 21.41)",
       "--color-on-brand": "oklch(8% 0.01384 101.41)",
       "--color-panel-fg": "oklch(8% 0 0)",
       "--color-panel-muted": "oklch(34% 0 0)",
       "--color-tile-1-fg": "oklch(8% 0 0)",
-      "--color-tile-2-fg": "oklch(8% 0 0)"
+      "--color-tile-2-fg": "oklch(8% 0 0)",
+      "--color-brand-hover": "oklch(83.779% 0.1759 101.41)",
+      "--color-on-accent": "oklch(8% 0.01191 21.41)",
+      "--color-link": "oklch(88% 0.15781 101.41)",
+      "--color-success": "oklch(82% 0.16 148)",
+      "--color-warning": "oklch(82% 0.16036 78)",
+      "--color-danger": "oklch(71.458% 0.18033 26)"
     }
   }
 ];

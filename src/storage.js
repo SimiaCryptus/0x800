@@ -9,7 +9,6 @@ export const stateKey = (radius) => `${NS}:state:r${radius}`;
 export const bestKey = (radius) => `${NS}:best:r${radius}`;
 
 export const DEFAULT_PREFS = Object.freeze({
-  theme: 'auto', // auto | any ThemeCAD theme id from src/themes.js
   hexScore: true,
   sound: false,
   reduceMotion: false,
@@ -72,5 +71,6 @@ export function loadPrefs() {
 }
 
 export function savePrefs(prefs) {
-  return set(PREFS_KEY, JSON.stringify({ ...DEFAULT_PREFS, ...prefs }));
+  const { theme: _ignored, ...rest } = prefs || {};
+  return set(PREFS_KEY, JSON.stringify({ ...DEFAULT_PREFS, ...rest }));
 }

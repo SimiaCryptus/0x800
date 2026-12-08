@@ -6,14 +6,23 @@ import { dir } from './hex.js';
 import { Renderer } from './render.js';
 import { attachInput, buildPad } from './input.js';
 import * as store from './storage.js';
-import { UI, RADII, normalizeTheme } from './ui.js';
+import { themes as THEME_LIST } from './themes.js';
+import { createThemeSync } from './themeSync.js';
+import { UI, RADII } from './ui.js';
 
 const UNDO_DEPTH = 10;
 
 const prefs = store.loadPrefs();
 const ui = new UI({ hexMode: prefs.hexScore !== false });
 ui.initThemePicker(setTheme);
-ui.applyTheme(normalizeTheme(prefs.theme));
+const themeSync = createThemeSync({
+  gameId: '0x800',
+  themes: THEME_LIST,
+  legacyPrefsKey: store.PREFS_KEY,
+  onApply: (themeId, meta) => {
+    ui.applyTheme(themeId, meta);
+  },
+});
 
 const stageEl = document.getElementById('stage');
 const boardEl = document.getElementById('board');
@@ -266,7 +275,7 @@ function showHelp() {
     title: 'how to play',
     body: ui.helpContent({
       radius: state.radius,
-      theme: ui.theme,
+      theme: themeSync.getChoice(),
       onRadius: switchRadius,
       onTheme: setTheme,
     }),
@@ -277,11 +286,8 @@ function showHelp() {
 /* ---------------- theme ---------------- */
 
 function setTheme(theme) {
-  const id = normalizeTheme(theme);
-  prefs.theme = id;
-  store.savePrefs(prefs);
-  ui.applyTheme(id);
-  ui.log(`> theme: ${id}`);
+  const resolved = themeSync.select(theme);
+  ui.log(`> theme: ${theme === 'auto' ? `auto (${resolved})` : resolved}`);
 }
 
 /* ---------------- layout ---------------- */

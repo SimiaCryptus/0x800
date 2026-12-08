@@ -108,6 +108,51 @@ test('every tile fg/bg pair has contrast ≥ 4.5:1 in every theme', () => {
       onBrandRatio >= 4.5,
       `${theme.id}: --color-on-brand on --color-brand is ${onBrandRatio.toFixed(2)}:1`
     );
+    const onAccentRatio = contrast(t['--color-on-accent'], t['--color-accent']);
+    assert.ok(
+      onAccentRatio >= 4.5,
+      `${theme.id}: --color-on-accent on --color-accent is ${onAccentRatio.toFixed(2)}:1`
+    );
   }
   assert.equal(checked, themes.length * TILE_KEYS.length);
+});
+
+const CANONICAL_CORE = [
+  'mainMenu',
+  'newGame',
+  'hardcoreMode',
+  'synthwave',
+  'hydroZone',
+  'jungleBiome',
+  'questLog',
+  'powerUp',
+];
+
+const CORE_TOKENS = [
+  '--color-canvas',
+  '--color-surface-1',
+  '--color-surface-2',
+  '--color-text',
+  '--color-text-muted',
+  '--color-border',
+  '--color-brand',
+  '--color-brand-hover',
+  '--color-accent',
+  '--color-on-accent',
+  '--color-link',
+  '--color-success',
+  '--color-warning',
+  '--color-danger',
+];
+
+test('all 8 Canonical Core themes and 14 Core UI Tokens are present', () => {
+  const byId = new Map(themes.map((t) => [t.id, t]));
+  for (const id of CANONICAL_CORE) {
+    assert.ok(byId.has(id), `missing canonical core theme: ${id}`);
+  }
+  for (const theme of themes) {
+    for (const tok of CORE_TOKENS) {
+      assert.ok(theme.tokens[tok], `${theme.id}: missing core token ${tok}`);
+    }
+  }
 });

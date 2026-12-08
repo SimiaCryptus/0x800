@@ -16,7 +16,13 @@ const SWATCH_KEYS = ['canvas', 'surface', 'brand', 'accent'];
 
 export function normalizeTheme(id) {
   if (!id || id === 'auto' || id === 'system') return 'auto';
-  if (id === 'contrast') return 'highContrast';
+  if (id === 'contrast' || id === 'highContrast') return 'hardcoreMode';
+  if (id === 'dark') return 'mainMenu';
+  if (id === 'light') return 'newGame';
+  if (id === 'blueprint') return 'hydroZone';
+  if (id === 'forest') return 'jungleBiome';
+  if (id === 'terracotta') return 'questLog';
+  if (id === 'matcha') return 'powerUp';
   return themeIds.includes(id) ? id : 'auto';
 }
 
@@ -73,11 +79,9 @@ export class UI {
     this.overlay = null; // { kind, onDismiss }
     this.lastFocus = null;
     this.theme = 'auto';
+    this.resolvedTheme = 'mainMenu';
     this.themeOptions = new Map();
-    this.darkMQ = matchMedia('(prefers-color-scheme: dark)');
-    this.darkMQ.addEventListener?.('change', () => {
-      if (this.theme === 'auto') this.applyTheme('auto');
-    });
+    this.darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
     this.el.overlay.addEventListener('click', (e) => {
       if (e.target === this.el.overlay) this.dismiss();
     });
@@ -240,7 +244,8 @@ export class UI {
 
   resolvedThemeDescriptor(id = this.theme) {
     if (id === 'auto') {
-      return getTheme(this.darkMQ.matches ? 'dark' : 'light') ?? THEME_LIST[0];
+      const dark = !this.darkMQ || this.darkMQ.matches;
+      return getTheme(dark ? 'mainMenu' : 'newGame') ?? THEME_LIST[0];
     }
     return getTheme(id) ?? THEME_LIST[0];
   }
@@ -307,16 +312,13 @@ export class UI {
     this.el.themeBtn?.setAttribute('aria-expanded', 'false');
   }
 
-  applyTheme(theme) {
-    this.theme = normalizeTheme(theme);
-    if (this.theme === 'auto') {
-      applyManifestTheme('system');
-    } else {
-      applyManifestTheme(this.theme);
-    }
+  applyTheme(resolvedId, { choice = resolvedId } = {}) {
+    this.theme = choice || 'auto';
+    this.resolvedTheme = resolvedId;
+    applyManifestTheme(resolvedId);
     document.documentElement.dataset.themePref = this.theme;
 
-    const desc = this.resolvedThemeDescriptor(this.theme);
+    const desc = getTheme(resolvedId) ?? this.resolvedThemeDescriptor(this.theme);
     if (this.el.themeChips) fillSwatches(this.el.themeChips, desc?.swatches);
     if (this.el.themeLabel) {
       const name = this.theme === 'auto' ? 'auto' : desc?.label.toLowerCase() ?? this.theme;
@@ -325,8 +327,18 @@ export class UI {
       this.el.themeBtn.textContent = `theme: ${this.theme}`;
     }
 
+    const selectedKey = this.themeOptions.has(this.theme) ? this.theme : resolvedId;
     for (const [id, btn] of this.themeOptions) {
-      btn.setAttribute('aria-selected', String(id === this.theme));
+      btn.setAttribute('aria-selected', String(id === selectedKey));
+    }
+
+    if (this.overlay?.kind === 'help') {
+      const chips = this.el.body?.querySelectorAll('[data-help-theme]');
+      if (chips) {
+        for (const chip of chips) {
+          chip.setAttribute('aria-pressed', String(chip.dataset.helpTheme === selectedKey));
+        }
+      }
     }
   }
 
@@ -393,6 +405,7 @@ export class UI {
       const c = document.createElement('button');
       c.type = 'button';
       c.className = 'chip';
+      c.dataset.helpTheme = t;
       c.append(
         buildSwatches(desc?.swatches),
         document.createTextNode(t === 'auto' ? 'auto' : desc?.label.toLowerCase() ?? t)

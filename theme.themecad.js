@@ -9,8 +9,8 @@ export default {
     prefix: 'color-',
     format: 'oklch',
     scope: ':root',
-    switchMode: ['media', 'attribute'],
-    defaultTheme: 'light',
+    switchMode: ['attribute'],
+    defaultTheme: 'mainMenu',
     fallback: false,
   },
 
@@ -37,6 +37,13 @@ var panelFgL     = 0.95   locked  # target lightness for score panel value text
 var panelMutedL  = 0.74   locked  # target lightness for score panel caption
 var tile1FgL     = 0.43   locked  # target lightness for 0x1 tile label
 var tile2FgL     = 0.43   locked  # target lightness for 0x2 tile label
+var brandHoverStep = -0.07 locked # brand -> brandHover lightness step
+var onAccentL    = 0.98   locked  # target lightness for text on accent
+var linkL        = 0.45   locked  # target lightness for links on canvas
+var linkC        = 0.15   locked  # chroma for links
+var statusL      = 0.45   locked  # target lightness for semantic status tokens
+var statusC      = 0.14   locked  # chroma for success / warning
+var dangerC      = 0.17   locked  # chroma for danger
 var textFloor    = 7      locked  # AAA body text
 var mutedFloor   = 4.5    locked  # AA muted labels & meta
 var borderFloor  = 3      locked  # UI borders & dividers
@@ -98,6 +105,12 @@ point panelFg     at oklch(95% 0.012 85)   derived  # score panel primary text
 point panelMuted  at oklch(74% 0.012 85)   derived  # score panel label
 point tile1Fg     at oklch(43% 0.018 80)   derived  # 0x1 tile label
 point tile2Fg     at oklch(43% 0.018 80)   derived  # 0x2 tile label
+point brandHover  at oklch(45% 0.16 263)   derived  # hover state for brand
+point onAccent    at oklch(98% 0.012 33)   derived  # text on accent
+point link        at oklch(45% 0.15 263)   derived  # links on canvas
+point success     at oklch(45% 0.14 148)   derived  # positive / success status
+point warning     at oklch(48% 0.13 78)    derived  # warning status
+point danger      at oklch(46% 0.17 26)    derived  # destructive / danger status
 
 # ---- surfaces: lightness offsets from canvas ----------------------------
 dL canvas surfaceGlow = glowStep
@@ -138,6 +151,36 @@ C onBrand = 0.012
 L onBrand = onBrandL weight 0.2
 contrast onBrand brand >= onBrandFloor
 
+# ---- brand hover, on-accent, link & semantic status tokens --------------
+dL brand brandHover = brandHoverStep
+lock H brand brandHover weight 0.3
+lock C brand brandHover weight 0.3
+
+lock H accent onAccent weight 0.2
+C onAccent = 0.012
+L onAccent = onAccentL weight 0.2
+contrast onAccent accent >= 4.5
+
+lock H brand link weight 0.3
+C link = linkC weight 0.2
+L link = linkL weight 0.2
+contrast link canvas >= 4.5
+
+H success = 148 weight 0.3
+C success = statusC weight 0.2
+L success = statusL weight 0.2
+contrast success canvas >= 4.5
+
+H warning = 78 weight 0.3
+C warning = statusC weight 0.2
+L warning = statusL weight 0.2
+contrast warning canvas >= 4.5
+
+H danger = 26 weight 0.3
+C danger = dangerC weight 0.2
+L danger = statusL weight 0.2
+contrast danger canvas >= 4.5
+
 # ---- low-tile foregrounds (solved against every theme's tile1 / tile2) --
 lock H readingGray tile1Fg tile2Fg weight 0.2
 lock C readingGray tile1Fg tile2Fg weight 0.2
@@ -166,12 +209,12 @@ contrast tile8000Fg tile8000 >= 4.5
 # LIGHT THEMES
 # =========================================================================
 
-theme light {
+theme newGame {
   canvas at #f6f1e7
   brand  at #3462c4
 }
 
-theme terracotta {
+theme questLog {
   canvas      at oklch(92% 0.032 68)
   brand       at oklch(48% 0.145 36)
   panel       at oklch(28% 0.038 44)
@@ -211,9 +254,15 @@ theme terracotta {
   panelMuted  at oklch(74% 0.025 52)
   tile1Fg     at oklch(36% 0.025 52)
   tile2Fg     at oklch(34% 0.025 52)
+  brandHover  at oklch(41% 0.145 36)
+  onAccent    at oklch(98% 0.012 216)
+  link        at oklch(44% 0.145 36)
+  success     at oklch(44% 0.14 148)
+  warning     at oklch(46% 0.13 78)
+  danger      at oklch(45% 0.17 26)
 }
 
-theme matcha {
+theme powerUp {
   canvas      at oklch(93% 0.028 128)
   brand       at oklch(44% 0.125 148)
   panel       at oklch(26% 0.032 145)
@@ -253,6 +302,12 @@ theme matcha {
   panelMuted  at oklch(74% 0.022 145)
   tile1Fg     at oklch(36% 0.022 145)
   tile2Fg     at oklch(34% 0.022 145)
+  brandHover  at oklch(37% 0.125 148)
+  onAccent    at oklch(98% 0.012 328)
+  link        at oklch(44% 0.125 148)
+  success     at oklch(44% 0.14 148)
+  warning     at oklch(46% 0.13 78)
+  danger      at oklch(45% 0.17 26)
 }
 
 theme sakura {
@@ -295,13 +350,19 @@ theme sakura {
   panelMuted  at oklch(75% 0.02 355)
   tile1Fg     at oklch(36% 0.02 355)
   tile2Fg     at oklch(34% 0.02 355)
+  brandHover  at oklch(41% 0.155 352)
+  onAccent    at oklch(98% 0.012 147)
+  link        at oklch(45% 0.15 352)
+  success     at oklch(45% 0.14 148)
+  warning     at oklch(47% 0.13 78)
+  danger      at oklch(46% 0.17 26)
 }
 
 # =========================================================================
 # DARK THEMES
 # =========================================================================
 
-theme dark {
+theme mainMenu {
   canvas      at #0f1116
   brand       at #7aa2ff
   panel       at #1a1d26
@@ -326,6 +387,13 @@ theme dark {
   var panelMutedL = 0.74
   var tile1FgL    = 0.87
   var tile2FgL    = 0.91
+  var brandHoverStep = 0.07
+  var onAccentL   = 0.16
+  var linkL       = 0.78
+  var linkC       = 0.14
+  var statusL     = 0.76
+  var statusC     = 0.15
+  var dangerC     = 0.17
   surfaceGlow at oklch(23% 0.012 265)
   surface1    at oklch(22.5% 0.012 265)
   surface2    at oklch(24.5% 0.012 265)
@@ -341,9 +409,15 @@ theme dark {
   panelMuted  at oklch(74% 0.012 260)
   tile1Fg     at oklch(87% 0.012 260)
   tile2Fg     at oklch(91% 0.012 260)
+  brandHover  at oklch(79% 0.14 265)
+  onAccent    at oklch(16% 0.012 40)
+  link        at oklch(78% 0.14 265)
+  success     at oklch(76% 0.15 148)
+  warning     at oklch(80% 0.14 78)
+  danger      at oklch(72% 0.17 26)
 }
 
-theme blueprint {
+theme hydroZone {
   canvas      at oklch(22% 0.062 252)
   brand       at oklch(84% 0.135 202)
   panel       at oklch(28% 0.062 252)
@@ -368,6 +442,13 @@ theme blueprint {
   var panelMutedL = 0.78
   var tile1FgL    = 0.90
   var tile2FgL    = 0.93
+  var brandHoverStep = 0.06
+  var onAccentL   = 0.16
+  var linkL       = 0.82
+  var linkC       = 0.135
+  var statusL     = 0.78
+  var statusC     = 0.15
+  var dangerC     = 0.17
   surfaceGlow at oklch(28% 0.062 252)
   surface1    at oklch(27% 0.062 252)
   surface2    at oklch(29.5% 0.062 252)
@@ -383,9 +464,15 @@ theme blueprint {
   panelMuted  at oklch(78% 0.022 242)
   tile1Fg     at oklch(90% 0.022 242)
   tile2Fg     at oklch(93% 0.022 242)
+  brandHover  at oklch(90% 0.135 202)
+  onAccent    at oklch(16% 0.012 22)
+  link        at oklch(82% 0.135 202)
+  success     at oklch(78% 0.15 148)
+  warning     at oklch(82% 0.14 78)
+  danger      at oklch(74% 0.17 26)
 }
 
-theme forest {
+theme jungleBiome {
   canvas      at oklch(20% 0.038 158)
   brand       at oklch(88% 0.175 130)
   panel       at oklch(26% 0.04 158)
@@ -410,6 +497,13 @@ theme forest {
   var panelMutedL = 0.76
   var tile1FgL    = 0.89
   var tile2FgL    = 0.93
+  var brandHoverStep = 0.05
+  var onAccentL   = 0.16
+  var linkL       = 0.84
+  var linkC       = 0.15
+  var statusL     = 0.78
+  var statusC     = 0.15
+  var dangerC     = 0.17
   surfaceGlow at oklch(25.5% 0.038 158)
   surface1    at oklch(24.5% 0.038 158)
   surface2    at oklch(27% 0.038 158)
@@ -425,6 +519,12 @@ theme forest {
   panelMuted  at oklch(76% 0.016 155)
   tile1Fg     at oklch(89% 0.016 155)
   tile2Fg     at oklch(93% 0.016 155)
+  brandHover  at oklch(93% 0.175 130)
+  onAccent    at oklch(16% 0.012 250)
+  link        at oklch(84% 0.15 130)
+  success     at oklch(78% 0.15 148)
+  warning     at oklch(82% 0.14 78)
+  danger      at oklch(74% 0.17 26)
 }
 
 theme synthwave {
@@ -452,6 +552,13 @@ theme synthwave {
   var panelMutedL = 0.77
   var tile1FgL    = 0.90
   var tile2FgL    = 0.94
+  var brandHoverStep = 0.07
+  var onAccentL   = 0.14
+  var linkL       = 0.80
+  var linkC       = 0.16
+  var statusL     = 0.78
+  var statusC     = 0.15
+  var dangerC     = 0.17
   surfaceGlow at oklch(23% 0.058 294)
   surface1    at oklch(22% 0.058 294)
   surface2    at oklch(24.5% 0.058 294)
@@ -467,6 +574,12 @@ theme synthwave {
   panelMuted  at oklch(77% 0.022 295)
   tile1Fg     at oklch(90% 0.022 295)
   tile2Fg     at oklch(94% 0.022 295)
+  brandHover  at oklch(81% 0.22 335)
+  onAccent    at oklch(14% 0.012 185)
+  link        at oklch(80% 0.16 335)
+  success     at oklch(78% 0.15 148)
+  warning     at oklch(82% 0.14 78)
+  danger      at oklch(74% 0.17 26)
 }
 
 theme rosewood {
@@ -494,6 +607,13 @@ theme rosewood {
   var panelMutedL = 0.76
   var tile1FgL    = 0.89
   var tile2FgL    = 0.93
+  var brandHoverStep = 0.06
+  var onAccentL   = 0.16
+  var linkL       = 0.82
+  var linkC       = 0.125
+  var statusL     = 0.78
+  var statusC     = 0.15
+  var dangerC     = 0.17
   surfaceGlow at oklch(24.5% 0.052 350)
   surface1    at oklch(23.5% 0.052 350)
   surface2    at oklch(26% 0.052 350)
@@ -509,6 +629,12 @@ theme rosewood {
   panelMuted  at oklch(76% 0.018 15)
   tile1Fg     at oklch(89% 0.018 15)
   tile2Fg     at oklch(93% 0.018 15)
+  brandHover  at oklch(88% 0.125 62)
+  onAccent    at oklch(16% 0.012 212)
+  link        at oklch(82% 0.125 62)
+  success     at oklch(78% 0.15 148)
+  warning     at oklch(82% 0.14 78)
+  danger      at oklch(74% 0.17 26)
 }
 
 theme amber {
@@ -536,6 +662,13 @@ theme amber {
   var panelMutedL = 0.76
   var tile1FgL    = 0.89
   var tile2FgL    = 0.93
+  var brandHoverStep = 0.06
+  var onAccentL   = 0.16
+  var linkL       = 0.82
+  var linkC       = 0.15
+  var statusL     = 0.78
+  var statusC     = 0.15
+  var dangerC     = 0.17
   surfaceGlow at oklch(21.5% 0.026 70)
   surface1    at oklch(21% 0.026 70)
   surface2    at oklch(23.5% 0.026 70)
@@ -551,9 +684,15 @@ theme amber {
   panelMuted  at oklch(76% 0.025 76)
   tile1Fg     at oklch(89% 0.025 76)
   tile2Fg     at oklch(93% 0.025 76)
+  brandHover  at oklch(88% 0.155 78)
+  onAccent    at oklch(16% 0.012 258)
+  link        at oklch(82% 0.15 78)
+  success     at oklch(78% 0.15 148)
+  warning     at oklch(82% 0.14 78)
+  danger      at oklch(74% 0.17 26)
 }
 
-theme highContrast {
+theme hardcoreMode {
   canvas      at #000000
   brand       at #ffe600
   panel       at #ffffff
@@ -606,6 +745,13 @@ theme highContrast {
   var panelMutedL = 0.34
   var tile1FgL    = 0.08
   var tile2FgL    = 0.08
+  var brandHoverStep = -0.08
+  var onAccentL   = 0.08
+  var linkL       = 0.88
+  var linkC       = 0.16
+  var statusL     = 0.82
+  var statusC     = 0.16
+  var dangerC     = 0.19
   surfaceGlow at oklch(0% 0 0)
   surface1    at oklch(22% 0 0)
   surface2    at oklch(14% 0 0)
@@ -621,6 +767,12 @@ theme highContrast {
   panelMuted  at oklch(34% 0 0)
   tile1Fg     at oklch(8% 0 0)
   tile2Fg     at oklch(8% 0 0)
+  brandHover  at oklch(84% 0.19 101)
+  onAccent    at oklch(8% 0.012 21)
+  link        at oklch(88% 0.16 101)
+  success     at oklch(82% 0.16 148)
+  warning     at oklch(84% 0.16 78)
+  danger      at oklch(76% 0.19 26)
 }
 
 solver gauss-newton iterations 200 tolerance 1e-6`,

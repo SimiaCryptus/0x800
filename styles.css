@@ -899,19 +899,39 @@ button.panel {
   font-weight: 700;
 }
 
+/* ---------- color-scheme polarity ---------- */
+:root,
+:root[data-theme-scheme='dark'],
+:root[data-theme='mainMenu'],
+:root[data-theme='hardcoreMode'],
+:root[data-theme='synthwave'],
+:root[data-theme='hydroZone'],
+:root[data-theme='jungleBiome'],
+:root[data-theme='rosewood'],
+:root[data-theme='amber'] {
+  color-scheme: dark;
+}
+:root[data-theme-scheme='light'],
+:root[data-theme='newGame'],
+:root[data-theme='questLog'],
+:root[data-theme='powerUp'],
+:root[data-theme='sakura'] {
+  color-scheme: light;
+}
+
 /* ---------- high-contrast extras ---------- */
-[data-theme='highContrast'] {
+[data-theme='hardcoreMode'] {
   --line: var(--color-border);
   --btn-border: var(--color-border);
   --shadow: none;
 }
-[data-theme='highContrast'] .btn {
+[data-theme='hardcoreMode'] .btn {
   border-width: 2px;
 }
-[data-theme='highContrast'] .face {
+[data-theme='hardcoreMode'] .face {
   background-image: none;
 }
-[data-theme='highContrast'] .pad button {
+[data-theme='hardcoreMode'] .pad button {
   background-image: none;
 }
 
