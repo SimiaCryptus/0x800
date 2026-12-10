@@ -1,0 +1,20 @@
+1
+00:00:02,675 --> 00:00:12,995
+Press the question mark key or click help to open the built-in manual. It shows the full six-direction key map, four hexagonal board sizes, and quick theme chips.
+
+2
+00:00:13,634 --> 00:00:25,954
+Radius one shrinks the board to just seven cells — a tight, tactical micro-puzzle where every single spawn matters. Each board size tracks its own saved game and personal best separately.
+
+3
+00:00:26,614 --> 00:00:39,254
+Need more breathing room to chase huge powers like zero x one thousand or four thousand? Switch to radius three for thirty-seven cells, or radius four for a sprawling sixty-one cell marathon.
+
+4
+00:00:43,081 --> 00:00:55,241
+Your board size, score base, and hex seed stay synced to the page URL. Sharing a link like radius two, decimal mode, and seed eight hundred drops a friend onto the exact same starting board.
+
+5
+00:00:55,878 --> 00:01:08,838
+From brisk seven-cell warm-ups to deep sixty-one cell sessions, zero x eight hundred scales cleanly to any viewport. In the final episode, we explore ThemeCAD palettes and the golden endgame.
+

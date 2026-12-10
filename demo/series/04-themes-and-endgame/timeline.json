@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-endgame",
+  "title": "Episode 4 — ThemeCAD Palettes & The 0x800 Endgame",
+  "projectName": "0x800",
+  "generatedAt": "2026-12-10T18:47:53.709Z",
+  "clockOriginEpochMs": 1796928401198,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 65920,
+    "rawVideoDurationMs": 65400
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2517,
+      "durationMs": 2515,
+      "label": "ThemeCAD Palettes & Endgame"
+    },
+    "gameplay": {
+      "startMs": 2517,
+      "endMs": 61633,
+      "durationMs": 59116,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 61633,
+      "endMs": 65508,
+      "durationMs": 3875,
+      "label": "Explore 0x800"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: ThemeCAD theme switching, 0x800 victory merge & game-over stats",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 65508,
+        "durationMs": 65576
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "ThemeCAD Palettes & Endgame",
+      "startMs": 2,
+      "endMs": 2517,
+      "box": {
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.8,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "ThemeCAD Palettes & Endgame",
+        "subtitle": "Perceptual OKLab themes, the golden 0x800 merge, and Segmentation Fault recovery.",
+        "commands": [
+          "Theme Picker",
+          "0x400 + 0x400 = 0x800",
+          "Keep Going"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2515
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2755,
+      "endMs": 11635,
+      "durationMs": 8880,
+      "data": {
+        "cueIndex": 1,
+        "text": "Every tile tier in zero x eight hundred has its own perceptual color step solved with ThemeCAD, so you can read a crowded late-game board at a glance.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "rich-board-mainmenu",
+      "startMs": 12102,
+      "endMs": 12278,
+      "data": {
+        "slug": "rich-board-mainmenu",
+        "narrative": "Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400.",
+        "imageRelPath": "screenshots/01-rich-board-mainmenu.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 176
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12278,
+      "endMs": 22598,
+      "durationMs": 10320,
+      "data": {
+        "cueIndex": 2,
+        "text": "Open the theme picker to switch between eleven contrast-verified palettes — from warm paper light mode, to neon Synthwave, to pure high-contrast Hardcore Mode.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "btn-theme",
+      "startMs": 12999,
+      "endMs": 13262,
+      "point": {
+        "x": 1036,
+        "y": 383.6,
+        "normX": 0.7194,
+        "normY": 0.3836
+      },
+      "box": {
+        "x": 934.6,
+        "y": 363.6,
+        "width": 202.8,
+        "height": 40,
+        "normX": 0.649,
+        "normY": 0.3636,
+        "normWidth": 0.1409,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-theme",
+        "className": "btn theme-trigger",
+        "ariaLabel": "switch theme",
+        "text": "theme: main menu"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12278
+      },
+      "id": 5,
+      "durationMs": 263
+    },
+    {
+      "kind": "click",
+      "label": "New Game",
+      "startMs": 14001,
+      "endMs": 14331,
+      "point": {
+        "x": 1032.4,
+        "y": 72.8,
+        "normX": 0.7169,
+        "normY": 0.0728
+      },
+      "box": {
+        "x": 934.4,
+        "y": 58.4,
+        "width": 196,
+        "height": 28.8,
+        "normX": 0.6489,
+        "normY": 0.0584,
+        "normWidth": 0.1361,
+        "normHeight": 0.0288
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "role": "option",
+        "text": "New Game"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13275
+      },
+      "id": 6,
+      "durationMs": 330
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-newgame",
+      "startMs": 15263,
+      "endMs": 15414,
+      "data": {
+        "slug": "theme-newgame",
+        "narrative": "New Game light paper theme preserving legibility across every hex power.",
+        "imageRelPath": "screenshots/02-theme-newgame.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 151
+    },
+    {
+      "kind": "click",
+      "label": "btn-theme",
+      "startMs": 16094,
+      "endMs": 16355,
+      "point": {
+        "x": 1036,
+        "y": 383.6,
+        "normX": 0.7194,
+        "normY": 0.3836
+      },
+      "box": {
+        "x": 938.5,
+        "y": 363.6,
+        "width": 195,
+        "height": 40,
+        "normX": 0.6517,
+        "normY": 0.3636,
+        "normWidth": 0.1354,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-theme",
+        "className": "btn theme-trigger",
+        "ariaLabel": "switch theme",
+        "text": "theme: new game"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15414
+      },
+      "id": 8,
+      "durationMs": 261
+    },
+    {
+      "kind": "click",
+      "label": "Synthwave",
+      "startMs": 17080,
+      "endMs": 17411,
+      "point": {
+        "x": 1028.5,
+        "y": 313.4,
+        "normX": 0.7142,
+        "normY": 0.3134
+      },
+      "box": {
+        "x": 930.5,
+        "y": 299,
+        "width": 196,
+        "height": 28.8,
+        "normX": 0.6462,
+        "normY": 0.299,
+        "normWidth": 0.1361,
+        "normHeight": 0.0288
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "role": "option",
+        "text": "Synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 16362
+      },
+      "id": 9,
+      "durationMs": 331
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-synthwave",
+      "startMs": 18340,
+      "endMs": 18503,
+      "data": {
+        "slug": "theme-synthwave",
+        "narrative": "Synthwave dark neon palette with luminous OKLCH accents.",
+        "imageRelPath": "screenshots/03-theme-synthwave.png",
+        "index": 3
+      },
+      "id": 10,
+      "durationMs": 163
+    },
+    {
+      "kind": "click",
+      "label": "btn-theme",
+      "startMs": 19219,
+      "endMs": 19469,
+      "point": {
+        "x": 1036,
+        "y": 383.6,
+        "normX": 0.7194,
+        "normY": 0.3836
+      },
+      "box": {
+        "x": 934.6,
+        "y": 363.6,
+        "width": 202.8,
+        "height": 40,
+        "normX": 0.649,
+        "normY": 0.3636,
+        "normWidth": 0.1409,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-theme",
+        "className": "btn theme-trigger",
+        "ariaLabel": "switch theme",
+        "text": "theme: synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 18503
+      },
+      "id": 11,
+      "durationMs": 250
+    },
+    {
+      "kind": "click",
+      "label": "Hardcore Mode",
+      "startMs": 20199,
+      "endMs": 20527,
+      "point": {
+        "x": 1032.4,
+        "y": 333.8,
+        "normX": 0.7169,
+        "normY": 0.3338
+      },
+      "box": {
+        "x": 934.4,
+        "y": 391.4,
+        "width": 196,
+        "height": 28.8,
+        "normX": 0.6489,
+        "normY": 0.3914,
+        "normWidth": 0.1361,
+        "normHeight": 0.0288
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "role": "option",
+        "text": "Hardcore Mode"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 19480
+      },
+      "id": 12,
+      "durationMs": 328
+    },
+    {
+      "kind": "click",
+      "label": "btn-theme",
+      "startMs": 23747,
+      "endMs": 24001,
+      "point": {
+        "x": 1036,
+        "y": 383.6,
+        "normX": 0.7194,
+        "normY": 0.3836
+      },
+      "box": {
+        "x": 918,
+        "y": 363.6,
+        "width": 236,
+        "height": 40,
+        "normX": 0.6375,
+        "normY": 0.3636,
+        "normWidth": 0.1639,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-theme",
+        "className": "btn theme-trigger",
+        "ariaLabel": "switch theme",
+        "text": "theme: hardcore mode"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23056
+      },
+      "id": 13,
+      "durationMs": 254
+    },
+    {
+      "kind": "click",
+      "label": "Hydro Zone",
+      "startMs": 24708,
+      "endMs": 25043,
+      "point": {
+        "x": 1049,
+        "y": 179.8,
+        "normX": 0.7285,
+        "normY": 0.1798
+      },
+      "box": {
+        "x": 951,
+        "y": 165.4,
+        "width": 196,
+        "height": 28.8,
+        "normX": 0.6604,
+        "normY": 0.1654,
+        "normWidth": 0.1361,
+        "normHeight": 0.0288
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "role": "option",
+        "text": "Hydro Zone"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24009
+      },
+      "id": 14,
+      "durationMs": 335
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 25357,
+      "endMs": 39517,
+      "durationMs": 14160,
+      "data": {
+        "cueIndex": 3,
+        "text": "Now watch the final merge: sliding east combines two four-hundred tiles into a shimmering gold zero x eight hundred — two thousand forty-eight! Click keep going to push past victory toward one thousand and beyond.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 15
+    },
+    {
+      "kind": "key",
+      "label": "KeyD",
+      "startMs": 25357,
+      "endMs": 25560,
+      "data": {
+        "key": "KeyD"
+      },
+      "id": 16,
+      "durationMs": 203
+    },
+    {
+      "kind": "screenshot",
+      "label": "victory-0x800",
+      "startMs": 39978,
+      "endMs": 40130,
+      "data": {
+        "slug": "victory-0x800",
+        "narrative": "Merging 0x400 + 0x400 triggers the golden 0x800 REACHED victory overlay with purity star.",
+        "imageRelPath": "screenshots/04-victory-0x800.png",
+        "index": 4
+      },
+      "id": 17,
+      "durationMs": 152
+    },
+    {
+      "kind": "click",
+      "label": "keep going Esc",
+      "startMs": 41188,
+      "endMs": 41610,
+      "point": {
+        "x": 448,
+        "y": 611.6,
+        "normX": 0.3111,
+        "normY": 0.6116
+      },
+      "box": {
+        "x": 377,
+        "y": 591.6,
+        "width": 142,
+        "height": 40,
+        "normX": 0.2618,
+        "normY": 0.5916,
+        "normWidth": 0.0986,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn primary",
+        "text": "keep going Esc"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40130
+      },
+      "id": 18,
+      "durationMs": 422
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 41623,
+      "endMs": 52343,
+      "durationMs": 10720,
+      "data": {
+        "cueIndex": 4,
+        "text": "When the board fills with no legal merges remaining, zero x eight hundred calls a Segmentation Fault with full run stats — and even lets you undo your last move to try another line.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 19
+    },
+    {
+      "kind": "key",
+      "label": "KeyA",
+      "startMs": 41817,
+      "endMs": 42011,
+      "data": {
+        "key": "KeyA"
+      },
+      "id": 20,
+      "durationMs": 194
+    },
+    {
+      "kind": "screenshot",
+      "label": "segmentation-fault",
+      "startMs": 52811,
+      "endMs": 52932,
+      "data": {
+        "slug": "segmentation-fault",
+        "narrative": "SEGMENTATION FAULT game-over summary with full telemetry and Undo Last Move recovery.",
+        "imageRelPath": "screenshots/05-segmentation-fault.png",
+        "index": 5
+      },
+      "id": 21,
+      "durationMs": 121
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 52932,
+      "endMs": 61172,
+      "durationMs": 8240,
+      "data": {
+        "cueIndex": 5,
+        "text": "Zero installs, zero dependencies, and full offline support. Jump into zero x eight hundred and see how high you can climb.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 22
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore 0x800",
+      "startMs": 61633,
+      "endMs": 65508,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore 0x800",
+        "repoUrl": "https://games.cognotik.com/games/0x800/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 23,
+      "durationMs": 3875
+    }
+  ]
+}

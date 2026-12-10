@@ -25,10 +25,89 @@ export const DIRS = Object.freeze(
 const BY_NAME = new Map(DIRS.map((d) => [d.name, d]));
 
 /** Look up a direction by name; throws on unknown names. */
-export function dir(name) {
-  const d = BY_NAME.get(name);
+export function dir(name, mode = 'hex') {
+  const map = mode === 'classic' ? SQUARE_BY_NAME : BY_NAME;
+  const d = map.get(name);
   if (!d) throw new Error(`unknown direction: ${name}`);
   return d;
+}
+
+/**
+ * Classic 4x4 square grid directions, ordered by screen angle (clockwise, y-down).
+ */
+export const SQUARE_DIRS = Object.freeze(
+  [
+    { name: 'E', q: 1, r: 0, angle: 0, key: 'KeyD', glyph: '→', label: 'right' },
+    { name: 'S', q: 0, r: 1, angle: 90, key: 'KeyS', glyph: '↓', label: 'down' },
+    { name: 'W', q: -1, r: 0, angle: 180, key: 'KeyA', glyph: '←', label: 'left' },
+    { name: 'N', q: 0, r: -1, angle: 270, key: 'KeyW', glyph: '↑', label: 'up' },
+  ].map((d) => Object.freeze(d))
+);
+
+const SQUARE_BY_NAME = new Map(SQUARE_DIRS.map((d) => [d.name, d]));
+
+export const CLASSIC_SIZE = 4;
+
+export const squareCellCount = (size = CLASSIC_SIZE) => size * size;
+
+const squareCellCache = new Map();
+
+/** All cells of a size×size square grid in row-major order (r, then q). */
+export function squareCells(size = CLASSIC_SIZE) {
+  let list = squareCellCache.get(size);
+  if (!list) {
+    list = [];
+    for (let r = 0; r < size; r++) {
+      for (let q = 0; q < size; q++) list.push(Object.freeze({ q, r }));
+    }
+    list = Object.freeze(list);
+    squareCellCache.set(size, list);
+  }
+  return list;
+}
+
+const squareLineCache = new Map();
+
+/**
+ * Partition a size×size square grid into lines parallel to direction d,
+ * ordered far-edge-first (the cell tiles slide toward comes first).
+ */
+export function squareLines(size, d) {
+  const ck = `${size}:${d.name}`;
+  let result = squareLineCache.get(ck);
+  if (result) return result;
+
+  const groups = [];
+  if (d.r === 0) {
+    // Horizontal (E / W): one line per row r
+    for (let r = 0; r < size; r++) {
+      const line = [];
+      for (let i = 0; i < size; i++) {
+        const q = d.q > 0 ? size - 1 - i : i;
+        line.push(Object.freeze({ q, r }));
+      }
+      groups.push(Object.freeze(line));
+    }
+  } else {
+    // Vertical (N / S): one line per col q
+    for (let q = 0; q < size; q++) {
+      const line = [];
+      for (let i = 0; i < size; i++) {
+        const r = d.r > 0 ? size - 1 - i : i;
+        line.push(Object.freeze({ q, r }));
+      }
+      groups.push(Object.freeze(line));
+    }
+  }
+  result = Object.freeze(groups);
+  squareLineCache.set(ck, result);
+  return result;
+}
+
+/** Unit-space center of a square cell (q, r) in a size×size grid. */
+export function squareToPixel(q, r, size = CLASSIC_SIZE, cellSize = 1) {
+  const half = (size - 1) / 2;
+  return { x: (q - half) * cellSize, y: (r - half) * cellSize };
 }
 
 /** Canonical string key for a cell. */
@@ -92,7 +171,8 @@ export function dot(cell, d) {
 export function invariant(cell, d) {
   if (d.r === 0) return cell.r; // E / W
   if (d.q === 0) return cell.q; // NW / SE
-  return -cell.q - cell.r; // NE / SW (s)
+  const s = -cell.q - cell.r; // NE / SW (s)
+  return s === 0 ? 0 : s;
 }
 
 const lineCache = new Map();

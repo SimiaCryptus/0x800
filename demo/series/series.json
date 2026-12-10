@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "projectName": "0x800",
+  "generatedAt": "2026-12-10T18:47:53.939Z",
+  "episodes": [
+    {
+      "slug": "01-hex-basics",
+      "title": "Episode 1 — Hexagonal Basics & Core Loop",
+      "duration": "71.0s",
+      "durationSec": 71.04,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-six-directions-and-undo",
+      "title": "Episode 2 — Six Directions, Swipes & Undo",
+      "duration": "68.2s",
+      "durationSec": 68.2,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-board-sizes-and-controls",
+      "title": "Episode 3 — Board Sizes, Help & Linkable Presets",
+      "duration": "73.6s",
+      "durationSec": 73.64,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-themes-and-endgame",
+      "title": "Episode 4 — ThemeCAD Palettes & The 0x800 Endgame",
+      "duration": "65.9s",
+      "durationSec": 65.92,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

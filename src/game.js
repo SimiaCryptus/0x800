@@ -3,12 +3,36 @@
 // `move` never mutates its input: it returns a new state plus an `events`
 // array describing what happened, which the renderer turns into animation.
 
-import { cells, cellCount, key, lines, dir } from './hex.js';
+import {
+  cells,
+  cellCount,
+  key,
+  lines,
+  dir,
+  CLASSIC_SIZE,
+  squareCells,
+  squareCellCount,
+  squareLines,
+} from './hex.js';
 import { nth, randomSeed } from './rng.js';
 
 export const VERSION = 1;
 export const WIN_VALUE = 0x800;
 export const SPAWN_TWO_CHANCE = 0.1;
+
+export const isClassic = (state) => state?.mode === 'classic';
+
+export function boardCells(state) {
+  return isClassic(state) ? squareCells(CLASSIC_SIZE) : cells(state.radius);
+}
+
+export function boardCellCount(state) {
+  return isClassic(state) ? squareCellCount(CLASSIC_SIZE) : cellCount(state.radius);
+}
+
+function boardLines(state, d) {
+  return isClassic(state) ? squareLines(CLASSIC_SIZE, d) : lines(state.radius, d);
+}
 
 /** Uppercase hex label without prefix: 2048 → "800". */
 export const hex = (v) => v.toString(16).toUpperCase();
@@ -24,14 +48,15 @@ export function tileAt(state, q, r) {
 
 export function emptyCells(state) {
   const taken = new Set(state.tiles.map((t) => key(t.q, t.r)));
-  return cells(state.radius).filter((c) => !taken.has(key(c.q, c.r)));
+  return boardCells(state).filter((c) => !taken.has(key(c.q, c.r)));
 }
 
 function spawn(s, events) {
   const empty = emptyCells(s);
   if (empty.length === 0) return null;
   const cell = empty[Math.floor(rand(s) * empty.length)];
-  const value = rand(s) < SPAWN_TWO_CHANCE ? 2 : 1;
+  const classic = isClassic(s);
+  const value = rand(s) < SPAWN_TWO_CHANCE ? (classic ? 4 : 2) : classic ? 2 : 1;
   const tile = { id: s.nextTileId++, value, q: cell.q, r: cell.r };
   s.tiles.push(tile);
   s.spawnedTotal += value;
@@ -41,10 +66,12 @@ function spawn(s, events) {
 
 /** @typedef {{ id:number, value:number, q:number, r:number }} Tile */
 
-export function createGame({ radius = 2, seed, best = 0, now = Date.now() } = {}) {
+export function createGame({ radius = 2, mode = 'hex', seed, best = 0, now = Date.now() } = {}) {
+  const resolvedMode = mode === 'classic' ? 'classic' : 'hex';
   const state = {
     version: VERSION,
-    radius,
+    mode: resolvedMode,
+    radius: resolvedMode === 'classic' ? CLASSIC_SIZE : radius,
     seed: (seed ?? randomSeed()) >>> 0,
     rngCalls: 0,
     tiles: /** @type {Tile[]} */ ([]),
@@ -75,7 +102,8 @@ export function clone(state) {
  * state is returned unchanged (same reference) and no tile spawns.
  */
 export function move(state, dirName) {
-  const d = dir(dirName);
+  const mode = state.mode || 'hex';
+  const d = dir(dirName, mode);
   const noop = { state, moved: false, events: [], gained: 0 };
   if (state.over) return noop;
 
@@ -86,7 +114,7 @@ export function move(state, dirName) {
   let moved = false;
   let gained = 0;
 
-  for (const line of lines(next.radius, d)) {
+  for (const line of boardLines(next, d)) {
     // Compact the line, far edge first. A slot holds the surviving tile and,
     // optionally, the one tile it absorbs (at most one merge per tile).
     const slots = [];
@@ -159,10 +187,14 @@ export function move(state, dirName) {
 
 /** Game over: board full and no two adjacent cells hold equal values. */
 export function isOver(state) {
-  if (state.tiles.length < cellCount(state.radius)) return false;
+  if (state.tiles.length < boardCellCount(state)) return false;
   const byKey = new Map(state.tiles.map((t) => [key(t.q, t.r), t]));
-  // adjacency is symmetric, so three of the six directions suffice
-  const check = [dir('E'), dir('SE'), dir('SW')];
+  const mode = state.mode || 'hex';
+  // adjacency is symmetric, so half of the directions suffice
+  const check =
+    mode === 'classic'
+      ? [dir('E', 'classic'), dir('S', 'classic')]
+      : [dir('E'), dir('SE'), dir('SW')];
   for (const t of state.tiles) {
     for (const d of check) {
       const n = byKey.get(key(t.q + d.q, t.r + d.r));
@@ -187,6 +219,7 @@ export function deserialize(json) {
     if (!s || typeof s !== 'object') return null;
     if (s.version !== VERSION) return null;
     if (!Number.isInteger(s.radius) || !Array.isArray(s.tiles)) return null;
+    if (s.mode !== undefined && s.mode !== 'hex' && s.mode !== 'classic') return null;
     if (
       !s.tiles.every(
         (t) =>
@@ -197,7 +230,7 @@ export function deserialize(json) {
       )
     )
       return null;
-    return s;
+    return { mode: 'hex', ...s };
   } catch {
     return null;
   }

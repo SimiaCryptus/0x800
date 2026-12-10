@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-hex-basics",
+  "title": "Episode 1 — Hexagonal Basics & Core Loop",
+  "projectName": "0x800",
+  "generatedAt": "2026-12-10T18:43:09.166Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 71.04,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 1: Hexagonal basics, keyboard & pad controls, and HEX/DEC toggle",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Standard radius-2 hexagonal board (19 cells) booted with deterministic seed 0xCAFE.",
+          "imageRelPath": "screenshots/01-opening.png",
+          "alt": "Standard radius-2 hexagonal board (19 cells) booted with deterministic seed 0xCAFE."
+        },
+        {
+          "kind": "screenshot",
+          "text": "After keyboard slides across multiple axes, tiles merge into higher hexadecimal powers.",
+          "imageRelPath": "screenshots/02-first-merges.png",
+          "alt": "After keyboard slides across multiple axes, tiles merge into higher hexadecimal powers."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Hexagonal control pad clicks and live terminal move log tracking merges and spawns.",
+          "imageRelPath": "screenshots/03-pad-and-log.png",
+          "alt": "Hexagonal control pad clicks and live terminal move log tracking merges and spawns."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Clicking the SCORE panel flips all HUD counters from hexadecimal to decimal on the fly.",
+          "imageRelPath": "screenshots/04-decimal-toggle.png",
+          "alt": "Clicking the SCORE panel flips all HUD counters from hexadecimal to decimal on the fly."
+        }
+      ],
+      "durationMs": 70721
+    }
+  ]
+}

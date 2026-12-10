@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-board-sizes-and-controls",
+  "title": "Episode 3 — Board Sizes, Help & Linkable Presets",
+  "projectName": "0x800",
+  "generatedAt": "2026-12-10T18:46:22.353Z",
+  "clockOriginEpochMs": 1796928301342,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 73640,
+    "rawVideoDurationMs": 73120
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2512,
+      "durationMs": 2510,
+      "label": "Board Sizes & Linkable Presets"
+    },
+    "gameplay": {
+      "startMs": 2512,
+      "endMs": 69302,
+      "durationMs": 66790,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 69302,
+      "endMs": 73183,
+      "durationMs": 3881,
+      "label": "Explore 0x800"
+    },
+    "sections": [
+      {
+        "title": "Episode 3: Help overlay, r1–r4 board sizes, and linkable URL presets",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 73184,
+        "durationMs": 73252
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Board Sizes & Linkable Presets",
+      "startMs": 2,
+      "endMs": 2512,
+      "box": {
+        "x": 165.1,
+        "y": 326.1,
+        "width": 1109.7,
+        "height": 369.8,
+        "normX": 0.1147,
+        "normY": 0.3261,
+        "normWidth": 0.7706,
+        "normHeight": 0.3698
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Board Sizes & Linkable Presets",
+        "subtitle": "From 7-cell micro-puzzles to 61-cell marathons, plus shareable URL seeds.",
+        "commands": [
+          "Help (?)",
+          "r1 · r2 · r3 · r4",
+          "?r=2&base=dec&seed=800"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2510
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2675,
+      "endMs": 12995,
+      "durationMs": 10320,
+      "data": {
+        "cueIndex": 1,
+        "text": "Press the question mark key or click help to open the built-in manual. It shows the full six-direction key map, four hexagonal board sizes, and quick theme chips.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "click",
+      "label": "btn-help",
+      "startMs": 3424,
+      "endMs": 3819,
+      "point": {
+        "x": 1097.2,
+        "y": 335.6,
+        "normX": 0.762,
+        "normY": 0.3356
+      },
+      "box": {
+        "x": 1055.6,
+        "y": 315.6,
+        "width": 83.2,
+        "height": 40,
+        "normX": 0.7331,
+        "normY": 0.3156,
+        "normWidth": 0.0578,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-help",
+        "className": "btn",
+        "text": "help ?"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 2675
+      },
+      "id": 3,
+      "durationMs": 395
+    },
+    {
+      "kind": "screenshot",
+      "label": "help-overlay",
+      "startMs": 13465,
+      "endMs": 13634,
+      "data": {
+        "slug": "help-overlay",
+        "narrative": "Help overlay displaying the hexagonal key diagram, board-size selectors, and theme chips.",
+        "imageRelPath": "screenshots/01-help-overlay.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 169
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13634,
+      "endMs": 25954,
+      "durationMs": 12320,
+      "data": {
+        "cueIndex": 2,
+        "text": "Radius one shrinks the board to just seven cells — a tight, tactical micro-puzzle where every single spawn matters. Each board size tracks its own saved game and personal best separately.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "click",
+      "label": "r1 · 7 cells",
+      "startMs": 14590,
+      "endMs": 14990,
+      "point": {
+        "x": 433.2,
+        "y": 541.8,
+        "normX": 0.3008,
+        "normY": 0.5418
+      },
+      "box": {
+        "x": 377,
+        "y": 524.8,
+        "width": 112.4,
+        "height": 34,
+        "normX": 0.2618,
+        "normY": 0.5248,
+        "normWidth": 0.0781,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip",
+        "text": "r1 · 7 cells"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13634
+      },
+      "id": 6,
+      "durationMs": 400
+    },
+    {
+      "kind": "key",
+      "label": "KeyD",
+      "startMs": 15049,
+      "endMs": 15245,
+      "data": {
+        "key": "KeyD"
+      },
+      "id": 7,
+      "durationMs": 196
+    },
+    {
+      "kind": "key",
+      "label": "KeyC",
+      "startMs": 15535,
+      "endMs": 15733,
+      "data": {
+        "key": "KeyC"
+      },
+      "id": 8,
+      "durationMs": 198
+    },
+    {
+      "kind": "key",
+      "label": "KeyA",
+      "startMs": 16020,
+      "endMs": 16215,
+      "data": {
+        "key": "KeyA"
+      },
+      "id": 9,
+      "durationMs": 195
+    },
+    {
+      "kind": "screenshot",
+      "label": "radius-1-micro",
+      "startMs": 26427,
+      "endMs": 26614,
+      "data": {
+        "slug": "radius-1-micro",
+        "narrative": "Radius-1 micro-board (7 cells) for rapid, high-tension hexagonal puzzles.",
+        "imageRelPath": "screenshots/02-radius-1-micro.png",
+        "index": 2
+      },
+      "id": 10,
+      "durationMs": 187
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 26614,
+      "endMs": 39254,
+      "durationMs": 12640,
+      "data": {
+        "cueIndex": 3,
+        "text": "Need more breathing room to chase huge powers like zero x one thousand or four thousand? Switch to radius three for thirty-seven cells, or radius four for a sprawling sixty-one cell marathon.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "click",
+      "label": "btn-help",
+      "startMs": 27270,
+      "endMs": 27534,
+      "point": {
+        "x": 1097.2,
+        "y": 335.6,
+        "normX": 0.762,
+        "normY": 0.3356
+      },
+      "box": {
+        "x": 1055.6,
+        "y": 315.6,
+        "width": 83.2,
+        "height": 40,
+        "normX": 0.7331,
+        "normY": 0.3156,
+        "normWidth": 0.0578,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-help",
+        "className": "btn",
+        "text": "help ?"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 26615
+      },
+      "id": 12,
+      "durationMs": 264
+    },
+    {
+      "kind": "click",
+      "label": "r3 · 37 cells",
+      "startMs": 28539,
+      "endMs": 28943,
+      "point": {
+        "x": 436.8,
+        "y": 581.8,
+        "normX": 0.3033,
+        "normY": 0.5818
+      },
+      "box": {
+        "x": 376.7,
+        "y": 564.8,
+        "width": 119.8,
+        "height": 34.1,
+        "normX": 0.2616,
+        "normY": 0.5648,
+        "normWidth": 0.0832,
+        "normHeight": 0.0341
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip",
+        "text": "r3 · 37 cells"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27542
+      },
+      "id": 13,
+      "durationMs": 404
+    },
+    {
+      "kind": "key",
+      "label": "KeyD",
+      "startMs": 29018,
+      "endMs": 29214,
+      "data": {
+        "key": "KeyD"
+      },
+      "id": 14,
+      "durationMs": 196
+    },
+    {
+      "kind": "key",
+      "label": "KeyE",
+      "startMs": 29500,
+      "endMs": 29699,
+      "data": {
+        "key": "KeyE"
+      },
+      "id": 15,
+      "durationMs": 199
+    },
+    {
+      "kind": "screenshot",
+      "label": "radius-3-board",
+      "startMs": 39717,
+      "endMs": 39909,
+      "data": {
+        "slug": "radius-3-board",
+        "narrative": "Radius-3 board (37 cells) offering room for high-tier hex chains.",
+        "imageRelPath": "screenshots/03-radius-3-board.png",
+        "index": 3
+      },
+      "id": 16,
+      "durationMs": 192
+    },
+    {
+      "kind": "click",
+      "label": "btn-help",
+      "startMs": 40590,
+      "endMs": 40839,
+      "point": {
+        "x": 1097.2,
+        "y": 335.6,
+        "normX": 0.762,
+        "normY": 0.3356
+      },
+      "box": {
+        "x": 1055.6,
+        "y": 315.6,
+        "width": 83.2,
+        "height": 40,
+        "normX": 0.7331,
+        "normY": 0.3156,
+        "normWidth": 0.0578,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-help",
+        "className": "btn",
+        "text": "help ?"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 39909
+      },
+      "id": 17,
+      "durationMs": 249
+    },
+    {
+      "kind": "click",
+      "label": "r4 · 61 cells",
+      "startMs": 41922,
+      "endMs": 42342,
+      "point": {
+        "x": 562.4,
+        "y": 581.8,
+        "normX": 0.3906,
+        "normY": 0.5818
+      },
+      "box": {
+        "x": 502.5,
+        "y": 564.8,
+        "width": 119.8,
+        "height": 34.1,
+        "normX": 0.349,
+        "normY": 0.5648,
+        "normWidth": 0.0832,
+        "normHeight": 0.0341
+      },
+      "target": {
+        "tag": "button",
+        "className": "chip",
+        "text": "r4 · 61 cells"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40852
+      },
+      "id": 18,
+      "durationMs": 420
+    },
+    {
+      "kind": "key",
+      "label": "KeyC",
+      "startMs": 42418,
+      "endMs": 42611,
+      "data": {
+        "key": "KeyC"
+      },
+      "id": 19,
+      "durationMs": 193
+    },
+    {
+      "kind": "screenshot",
+      "label": "radius-4-board",
+      "startMs": 42912,
+      "endMs": 43081,
+      "data": {
+        "slug": "radius-4-board",
+        "narrative": "Radius-4 grand hexagon (61 cells) with automatic responsive hex-size scaling.",
+        "imageRelPath": "screenshots/04-radius-4-board.png",
+        "index": 4
+      },
+      "id": 20,
+      "durationMs": 169
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 43081,
+      "endMs": 55241,
+      "durationMs": 12160,
+      "data": {
+        "cueIndex": 4,
+        "text": "Your board size, score base, and hex seed stay synced to the page URL. Sharing a link like radius two, decimal mode, and seed eight hundred drops a friend onto the exact same starting board.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 21
+    },
+    {
+      "kind": "key",
+      "label": "KeyD",
+      "startMs": 43240,
+      "endMs": 43435,
+      "data": {
+        "key": "KeyD"
+      },
+      "id": 22,
+      "durationMs": 195
+    },
+    {
+      "kind": "key",
+      "label": "KeyC",
+      "startMs": 43722,
+      "endMs": 43919,
+      "data": {
+        "key": "KeyC"
+      },
+      "id": 23,
+      "durationMs": 197
+    },
+    {
+      "kind": "screenshot",
+      "label": "url-preset",
+      "startMs": 55711,
+      "endMs": 55873,
+      "data": {
+        "slug": "url-preset",
+        "narrative": "Linkable URL preset (?r=2&base=dec&seed=800) restoring board size, decimal base, and seed.",
+        "imageRelPath": "screenshots/05-url-preset.png",
+        "index": 5
+      },
+      "id": 24,
+      "durationMs": 162
+    },
+    {
+      "kind": "key",
+      "label": "Escape",
+      "startMs": 55873,
+      "endMs": 55878,
+      "data": {
+        "key": "Escape"
+      },
+      "id": 25,
+      "durationMs": 5
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 55878,
+      "endMs": 68838,
+      "durationMs": 12960,
+      "data": {
+        "cueIndex": 5,
+        "text": "From brisk seven-cell warm-ups to deep sixty-one cell sessions, zero x eight hundred scales cleanly to any viewport. In the final episode, we explore ThemeCAD palettes and the golden endgame.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 26
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore 0x800",
+      "startMs": 69302,
+      "endMs": 73183,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore 0x800",
+        "repoUrl": "https://games.cognotik.com/games/0x800/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 949.5,
+          "y": 373.2,
+          "width": 253.2,
+          "height": 279.9,
+          "normX": 0.6593,
+          "normY": 0.3732,
+          "normWidth": 0.1758,
+          "normHeight": 0.2799
+        }
+      },
+      "id": 27,
+      "durationMs": 3881
+    }
+  ]
+}

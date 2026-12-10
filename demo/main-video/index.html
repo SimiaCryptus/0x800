@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#0f1116"},{"id":"bgSurface","type":"color","label":"Surface","default":"#191c25"},{"id":"brandColor","type":"color","label":"Brand","default":"#7aa2ff"},{"id":"accentColor","type":"color","label":"Accent","default":"#ffce3a"},{"id":"textColor","type":"color","label":"Text","default":"#e0e5ed"},{"id":"textMuted","type":"color","label":"Muted","default":"#a0a5ac"}]'>
+<head>
+  <meta charset="utf-8" />
+  <title>0x800 — Main Demo Video</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bgCanvas, #0f1116); overflow: hidden; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .backdrop { position: absolute; inset: 0; background: var(--bgCanvas, #0f1116); z-index: 0; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="59" data-width="1920" data-height="1080">
+    <div class="backdrop"></div>
+    <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-variable-values="{&quot;durationSec&quot;:3.2,&quot;eyebrow&quot;:&quot;Cognotik Games&quot;,&quot;title&quot;:&quot;0x800&quot;,&quot;subtitle&quot;:&quot;Six-axis honeycomb tile merging on a crisp hexadecimal ladder.&quot;,&quot;badges&quot;:[&quot;6-Axis Hex Grid&quot;,&quot;Hex Ladder to 0x800&quot;,&quot;11 ThemeCAD Palettes&quot;]}" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:20;"></div>
+    <video id="clip-1" class="clip" src="assets/clips/01-hex-basics.mp4" data-start="3.2" data-duration="13" data-media-start="2.576" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:10;"></video>
+    <video id="clip-2" class="clip" src="assets/clips/02-six-directions-and-undo.mp4" data-start="16.2" data-duration="13" data-media-start="2.525" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:11;"></video>
+    <video id="clip-3" class="clip" src="assets/clips/03-board-sizes-and-controls.mp4" data-start="29.2" data-duration="13" data-media-start="2.512" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:12;"></video>
+    <video id="clip-4" class="clip" src="assets/clips/04-themes-and-endgame.mp4" data-start="42.2" data-duration="13" data-media-start="2.517" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:13;"></video>
+    <div id="banner-1" class="clip" data-composition-id="banner-1" data-composition-src="compositions/generated/banner-1.html" data-variable-values="{&quot;eyebrow&quot;:&quot;01 · 0x800&quot;,&quot;title&quot;:&quot;Hexagonal Basics &amp; Core Loop&quot;}" data-start="3.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:30;"></div>
+    <div id="banner-2" class="clip" data-composition-id="banner-2" data-composition-src="compositions/generated/banner-2.html" data-variable-values="{&quot;eyebrow&quot;:&quot;02 · 0x800&quot;,&quot;title&quot;:&quot;Six Directions, Swipes &amp; Undo&quot;}" data-start="16.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:31;"></div>
+    <div id="banner-3" class="clip" data-composition-id="banner-3" data-composition-src="compositions/generated/banner-3.html" data-variable-values="{&quot;eyebrow&quot;:&quot;03 · 0x800&quot;,&quot;title&quot;:&quot;Board Sizes, Help &amp; Linkable Presets&quot;}" data-start="29.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:32;"></div>
+    <div id="banner-4" class="clip" data-composition-id="banner-4" data-composition-src="compositions/generated/banner-4.html" data-variable-values="{&quot;eyebrow&quot;:&quot;04 · 0x800&quot;,&quot;title&quot;:&quot;ThemeCAD Palettes &amp; The 0x800 Endgame&quot;}" data-start="42.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:33;"></div>
+    <div id="fx-3-1" class="clip" data-composition-id="fx-3-1" data-composition-src="compositions/generated/fx-3-1.html" data-variable-values="{&quot;x&quot;:1367,&quot;y&quot;:362,&quot;label&quot;:&quot;help ?&quot;}" data-start="30.112" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:50;"></div>
+    <div id="fx-3-2" class="clip" data-composition-id="fx-3-2" data-composition-src="compositions/generated/fx-3-2.html" data-variable-values="{&quot;x&quot;:650,&quot;y&quot;:585,&quot;label&quot;:&quot;r1 · 7 cells&quot;}" data-start="41.278" data-duration="0.922" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:51;"></div>
+    <div id="fx-4-1" class="clip" data-composition-id="fx-4-1" data-composition-src="compositions/generated/fx-4-1.html" data-variable-values="{&quot;x&quot;:1301,&quot;y&quot;:414,&quot;label&quot;:&quot;theme: main menu&quot;}" data-start="52.682" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:52;"></div>
+    <div id="fx-4-2" class="clip" data-composition-id="fx-4-2" data-composition-src="compositions/generated/fx-4-2.html" data-variable-values="{&quot;x&quot;:1297,&quot;y&quot;:79,&quot;label&quot;:&quot;New Game&quot;}" data-start="53.684" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:53;"></div>
+    <div id="outro" class="clip" data-composition-id="outro" data-composition-src="compositions/outro.html" data-variable-values="{&quot;durationSec&quot;:3.8,&quot;heading&quot;:&quot;Play 0x800&quot;,&quot;subtitle&quot;:&quot;Play free in your browser — zero installs, open source on GitHub.&quot;,&quot;url&quot;:&quot;games.cognotik.com/games/0x800/&quot;,&quot;cta&quot;:&quot;Play Now&quot;}" data-start="55.2" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:80;"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

@@ -137,6 +137,7 @@
   <body>
     <div class="app" id="app">
       <header class="top">
+        <span class="classic-badge" id="classic-badge" hidden aria-label="Classic 2048 mode active">CLASSIC</span>
         <div class="scores">
           <button
             class="panel"
@@ -179,6 +180,7 @@
       <div class="controls">
         <div class="pad" id="pad" role="group" aria-label="move controls"></div>
         <div class="actions">
+          <button class="btn" id="btn-classic" type="button" aria-pressed="false" title="Toggle Classic 4×4 2048 mode">classic</button>
           <button class="btn" id="btn-new" type="button">new game <kbd>R</kbd></button>
           <button class="btn" id="btn-help" type="button">help <kbd>?</kbd></button>
           <div class="theme-picker" id="theme-picker">

@@ -262,3 +262,43 @@ test('fixed seed + fixed move list reproduces the same board (golden)', () => {
   assert.notEqual(serialize(play(0x801)), serialize(a));
   assert.equal(sum(a.tiles), a.spawnedTotal);
 });
+
+test('classic 4x4 mode spawns 2 or 4, slides in 4 directions, and conserves value', () => {
+  let s = createGame({ mode: 'classic', seed: 42, now: 0 });
+  assert.equal(s.mode, 'classic');
+  assert.equal(s.tiles.length, 2);
+  for (const t of s.tiles) {
+    assert.ok(t.value === 2 || t.value === 4, 'classic spawns 2 or 4');
+    assert.ok(t.q >= 0 && t.q < 4 && t.r >= 0 && t.r < 4, 'classic coords in 0..3');
+  }
+  const dirs = ['E', 'S', 'W', 'N'];
+  const pick = mulberry32(2048);
+  let legal = 0;
+  for (let i = 0; i < 200 && !s.over; i++) {
+    const res = move(s, dirs[Math.floor(pick() * 4)]);
+    if (!res.moved) continue;
+    legal++;
+    s = res.state;
+    assert.equal(sum(s.tiles), s.spawnedTotal, 'classic conservation of value');
+    assert.ok(s.tiles.length <= 16);
+  }
+  assert.ok(legal > 10);
+  const roundTrip = deserialize(serialize(s));
+  assert.deepEqual(roundTrip, s);
+});
+
+test('classic 4x4 mode merges 1024 + 1024 into 2048 win', () => {
+  const s = {
+    ...createGame({ mode: 'classic', seed: 1, now: 0 }),
+    tiles: [
+      { id: 1, value: 1024, q: 0, r: 0 },
+      { id: 2, value: 1024, q: 3, r: 0 },
+    ],
+    nextTileId: 3,
+    spawnedTotal: 2048,
+  };
+  const res = move(s, 'E');
+  assert.equal(res.moved, true);
+  assert.equal(res.state.won, true);
+  assert.ok(res.state.tiles.some((t) => t.value === 2048 && t.q === 3 && t.r === 0));
+});

@@ -1,0 +1,59 @@
+{
+  "projectName": "0x800",
+  "tagline": "Slide numbered tiles in six directions across a honeycomb board and climb the hex ladder to the golden 800 tile.",
+  "repoUrl": "games.cognotik.com/games/0x800/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0f1116",
+    "surface": "#191c25",
+    "brand": "#7aa2ff",
+    "accent": "#ffce3a",
+    "text": "#e0e5ed",
+    "textMuted": "#a0a5ac"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "0x800",
+    "subtitle": "Six-axis honeycomb tile merging on a crisp hexadecimal ladder.",
+    "badges": ["6-Axis Hex Grid", "Hex Ladder to 0x800", "11 ThemeCAD Palettes"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play 0x800",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/0x800/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 13,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-hex-basics",
+      "label": "Hexagonal Basics & Core Loop"
+    },
+    {
+      "slug": "02-six-directions-and-undo",
+      "label": "Six Directions, Swipes & Undo"
+    },
+    {
+      "slug": "03-board-sizes-and-controls",
+      "label": "Board Sizes, Help & Linkable Presets"
+    },
+    {
+      "slug": "04-themes-and-endgame",
+      "label": "ThemeCAD Palettes & The 0x800 Endgame"
+    }
+  ]
+}

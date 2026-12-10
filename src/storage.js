@@ -5,14 +5,17 @@ import { serialize, deserialize } from './game.js';
 
 const NS = '0x800';
 export const PREFS_KEY = `${NS}:prefs`;
-export const stateKey = (radius) => `${NS}:state:r${radius}`;
-export const bestKey = (radius) => `${NS}:best:r${radius}`;
+export const stateKey = (radius, mode = 'hex') =>
+  mode === 'classic' ? `${NS}:state:classic` : `${NS}:state:r${radius}`;
+export const bestKey = (radius, mode = 'hex') =>
+  mode === 'classic' ? `${NS}:best:classic` : `${NS}:best:r${radius}`;
 
 export const DEFAULT_PREFS = Object.freeze({
   hexScore: true,
   sound: false,
   reduceMotion: false,
   radius: 2,
+  classic: false,
 });
 
 const get = (k) => {
@@ -38,28 +41,31 @@ const del = (k) => {
   }
 };
 
-export function loadState(radius) {
-  const raw = get(stateKey(radius));
+export function loadState(radius, mode = 'hex') {
+  const raw = get(stateKey(radius, mode));
   if (!raw) return null;
   const s = deserialize(raw);
-  return s && s.radius === radius ? s : null;
+  if (!s) return null;
+  const savedMode = s.mode || 'hex';
+  if (savedMode !== mode) return null;
+  return mode === 'classic' ? s : s.radius === radius ? s : null;
 }
 
 export function saveState(state) {
-  return set(stateKey(state.radius), serialize(state));
+  return set(stateKey(state.radius, state.mode || 'hex'), serialize(state));
 }
 
-export function clearState(radius) {
-  del(stateKey(radius));
+export function clearState(radius, mode = 'hex') {
+  del(stateKey(radius, mode));
 }
 
-export function loadBest(radius) {
-  const n = Number(get(bestKey(radius)));
+export function loadBest(radius, mode = 'hex') {
+  const n = Number(get(bestKey(radius, mode)));
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
-export function saveBest(radius, best) {
-  if (best > loadBest(radius)) set(bestKey(radius), String(best));
+export function saveBest(radius, best, mode = 'hex') {
+  if (best > loadBest(radius, mode)) set(bestKey(radius, mode), String(best));
 }
 
 export function loadPrefs() {

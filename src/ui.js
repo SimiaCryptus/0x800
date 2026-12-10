@@ -1,6 +1,6 @@
 // ui.js — score panels, meta line, status log, overlays, themes, a11y text.
 
-import { hex } from './game.js';
+import { hex, isClassic, boardCellCount } from './game.js';
 import { cellCount } from './hex.js';
 import {
   themes as THEME_LIST,
@@ -69,6 +69,8 @@ export class UI {
       body: $('ov-body'),
       actions: $('ov-actions'),
       scorePanel: $('score-panel'),
+      classicBadge: $('classic-badge'),
+      classicBtn: $('btn-classic'),
       themePicker: $('theme-picker'),
       themeBtn: $('btn-theme'),
       themeChips: $('btn-theme-chips'),
@@ -107,6 +109,7 @@ export class UI {
   /* ---- panels ---- */
 
   update(state) {
+    const classic = isClassic(state);
     this.el.score.textContent = this.fmt(state.score);
     this.el.best.textContent = this.fmt(state.best);
     this.el.moves.textContent = `moves ${this.fmt(state.moves)}`;
@@ -114,6 +117,11 @@ export class UI {
     this.el.undos.textContent = `undos ${this.fmt(state.undos)}${star}`;
     this.updateTime(state);
     this.el.scorePanel.title = `${this.hexMode ? 'HEX' : 'DEC'} — click to toggle`;
+    if (this.el.classicBadge) this.el.classicBadge.hidden = !classic;
+    if (this.el.classicBtn) {
+      this.el.classicBtn.setAttribute('aria-pressed', String(classic));
+      this.el.classicBtn.classList.toggle('active-mode', classic);
+    }
     this.describe(state);
   }
 
@@ -155,14 +163,16 @@ export class UI {
   }
 
   describe(state) {
+    const classic = isClassic(state);
+    const fmtVal = (v) => (classic ? String(v) : `0x${hex(v)}`);
     const parts = state.tiles
       .slice()
       .sort((a, b) => b.value - a.value)
-      .map((t) => `0x${hex(t.value)} at ${t.q},${t.r}`);
-    this.el.board.setAttribute(
-      'aria-label',
-      `hex board radius ${state.radius}, ${state.tiles.length} of ${cellCount(state.radius)} cells filled. ${parts.join('; ')}`
-    );
+      .map((t) => `${fmtVal(t.value)} at ${t.q},${t.r}`);
+    const prefix = classic
+      ? `classic 4 by 4 board, ${state.tiles.length} of ${boardCellCount(state)} cells filled.`
+      : `hex board radius ${state.radius}, ${state.tiles.length} of ${cellCount(state.radius)} cells filled.`;
+    this.el.board.setAttribute('aria-label', `${prefix} ${parts.join('; ')}`);
   }
 
   /* ---- overlays ---- */
@@ -342,9 +352,49 @@ export class UI {
     }
   }
 
-  /* ---- help overlay content ---- */
+  /* ---- welcome & help overlay content ---- */
 
-  helpContent({ radius, theme, onRadius, onTheme }) {
+  welcomeContent({ classic, best, moves, radius, onMode }) {
+    const frag = document.createDocumentFragment();
+
+    const modeGroup = document.createElement('div');
+    modeGroup.className = 'mode-switch';
+    modeGroup.setAttribute('role', 'group');
+    modeGroup.setAttribute('aria-label', 'Game mode');
+
+    const sigBtn = document.createElement('button');
+    sigBtn.type = 'button';
+    sigBtn.className = 'mode-pill';
+    sigBtn.dataset.modeChoice = 'hex';
+    sigBtn.setAttribute('aria-pressed', String(!classic));
+    sigBtn.textContent = 'Signature · Hex';
+    sigBtn.addEventListener('click', () => onMode(false));
+
+    const clsBtn = document.createElement('button');
+    clsBtn.type = 'button';
+    clsBtn.className = 'mode-pill';
+    clsBtn.dataset.modeChoice = 'classic';
+    clsBtn.setAttribute('aria-pressed', String(classic));
+    clsBtn.textContent = 'Classic · 4×4';
+    clsBtn.addEventListener('click', () => onMode(true));
+
+    modeGroup.append(sigBtn, clsBtn);
+    frag.append(modeGroup);
+
+    const hint = document.createElement('p');
+    hint.className = 'welcome-meta';
+    const modeSummary = classic
+      ? '4×4 square grid · 4 directions · decimal 2048'
+      : `Hex grid r${radius} · 6 directions · hexadecimal 0x800`;
+    const bestLabel = best > 0 ? ` · best ${this.fmt(best)}` : '';
+    const resumeLabel = moves > 0 ? ` · saved run (${this.fmt(moves)} moves)` : '';
+    hint.textContent = `${modeSummary}${bestLabel}${resumeLabel}`;
+    frag.append(hint);
+
+    return frag;
+  }
+
+  helpContent({ classic, radius, theme, onMode, onRadius, onTheme, onResetDefaults }) {
     const frag = document.createDocumentFragment();
     const h3 = (txt) => {
       const h = document.createElement('h3');
@@ -357,43 +407,84 @@ export class UI {
       return e;
     };
 
-    frag.append(
-      p(
-        'Slide tiles in <b>six</b> directions. Equal tiles touching along the slide merge and double. ' +
-          'Values are written in <b>hexadecimal</b>: <code>1 2 4 8 10 20 40 80 100 200 400 800</code>. ' +
-          'Build <b class="gold">0x800</b> (2048) to win. Every move spawns a <code>1</code> (90%) or a <code>2</code> (10%).'
-      )
-    );
+    if (classic) {
+      frag.append(
+        p(
+          '<b>Classic 2048:</b> Slide tiles in <b>four</b> directions on a standard 4×4 square grid. ' +
+            'Equal tiles merge and double: <code>2 4 8 16 32 64 128 256 512 1024 2048</code>. ' +
+            'Build <b class="gold">2048</b> to win. Every move spawns a <code>2</code> (90%) or a <code>4</code> (10%).'
+        )
+      );
+    } else {
+      frag.append(
+        p(
+          'Slide tiles in <b>six</b> directions. Equal tiles touching along the slide merge and double. ' +
+            'Values are written in <b>hexadecimal</b>: <code>1 2 4 8 10 20 40 80 100 200 400 800</code>. ' +
+            'Build <b class="gold">0x800</b> (2048) to win. Every move spawns a <code>1</code> (90%) or a <code>2</code> (10%).'
+        )
+      );
+    }
 
     frag.append(h3('keys'));
     const keys = document.createElement('pre');
-    keys.textContent =
-      '   W   E          NW   NE\n' +
-      ' A   S   D   →   W        E\n' +
-      '   Z   C          SW   SE\n' +
-      '\n' +
-      ' arrows  ← → ↑ ↓   shift+↑ = NE, shift+↓ = SW\n' +
-      ' numpad  7 9 / 4 6 / 1 3\n' +
-      ' U       undo (also ctrl+Z)\n' +
-      ' R       new game        ?  this help\n' +
-      ' swipe the board or tap the pad on touch';
+    keys.textContent = classic
+      ? '   W / ↑         Up\n' +
+        ' A / ←   D / →   Left / Right\n' +
+        '   S / ↓         Down\n' +
+        '\n' +
+        ' numpad  8 / 4 6 / 2\n' +
+        ' U       undo (also ctrl/cmd+Z)\n' +
+        ' P / Esc pause           R  new game\n' +
+        ' ?       this help\n' +
+        ' swipe the board or tap the pad on touch'
+      : '   W   E          NW   NE\n' +
+        ' A   S   D   →   W        E\n' +
+        '   Z   C          SW   SE\n' +
+        '\n' +
+        ' arrows  ← → ↑ ↓   shift+↑ = NE, shift+↓ = SW\n' +
+        ' numpad  7 9 / 4 6 / 1 3\n' +
+        ' U       undo (also ctrl/cmd+Z)\n' +
+        ' P / Esc pause           R  new game\n' +
+        ' ?       this help\n' +
+        ' swipe the board or tap the pad on touch';
     frag.append(keys);
 
-    frag.append(h3('board size'));
-    const sizes = document.createElement('div');
-    sizes.className = 'chips';
-    sizes.setAttribute('role', 'group');
-    sizes.setAttribute('aria-label', 'board size');
-    for (const r of RADII) {
+    frag.append(h3('mode'));
+    const modes = document.createElement('div');
+    modes.className = 'chips';
+    modes.setAttribute('role', 'group');
+    modes.setAttribute('aria-label', 'game mode');
+    for (const [isCls, label] of [
+      [false, 'Signature (Hex 6-way)'],
+      [true, 'Classic (4×4 2048)'],
+    ]) {
       const c = document.createElement('button');
       c.type = 'button';
       c.className = 'chip';
-      c.textContent = `r${r} · ${cellCount(r)} cells`;
-      c.setAttribute('aria-pressed', String(r === radius));
-      c.addEventListener('click', () => onRadius(r));
-      sizes.append(c);
+      c.textContent = label;
+      c.setAttribute('aria-pressed', String(isCls === classic));
+      c.addEventListener('click', () => onMode(isCls));
+      modes.append(c);
     }
-    frag.append(sizes);
+    frag.append(modes);
+
+    if (!classic) {
+      frag.append(h3('board size'));
+      const sizes = document.createElement('div');
+      sizes.className = 'chips';
+      sizes.setAttribute('role', 'group');
+      sizes.setAttribute('aria-label', 'board size');
+      for (const r of RADII) {
+        const c = document.createElement('button');
+        c.type = 'button';
+        c.className = 'chip';
+        c.textContent = `r${r} · ${cellCount(r)} cells`;
+        c.setAttribute('aria-pressed', String(r === radius));
+        c.addEventListener('click', () => onRadius(r));
+        sizes.append(c);
+      }
+      frag.append(sizes);
+    }
 
     frag.append(h3('theme'));
     const themes = document.createElement('div');
@@ -419,6 +510,18 @@ export class UI {
       themes.append(c);
     }
     frag.append(themes);
+
+    if (onResetDefaults) {
+      const resetWrap = document.createElement('div');
+      resetWrap.className = 'chips';
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'chip';
+      resetBtn.textContent = 'Reset to defaults';
+      resetBtn.addEventListener('click', () => onResetDefaults());
+      resetWrap.append(resetBtn);
+      frag.append(resetWrap);
+    }
 
     frag.append(
       p(

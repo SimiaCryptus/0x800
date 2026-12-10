@@ -1,44 +1,44 @@
 # 0x800
 
-**2048 on a hexagonal board, with six slide directions and every tile written in hexadecimal.**
+**A sliding-tile puzzle on a honeycomb board: shift tiles in six directions, merge matching pairs, and climb all the way to the golden 800 tile.**
 
 ## What is this?
 
-0x800 is a sliding-tile puzzle played on a hexagon made of hexagons. Each turn, you slide every tile on the board in one of six directions—east, west, or any of the four diagonals. Whenever two matching tiles collide along the slide, they merge into a single tile worth twice as much, and a fresh `1` (90% of the time) or `2` (10% of the time) spawns on an empty cell.
+0x800 is a sliding-tile puzzle played on a honeycomb board—a large hexagon made of smaller hexagonal spaces. Each turn, you slide every tile on the board in one of six directions: left, right, or any of the four diagonals. Whenever two matching tiles bump into each other along the slide, they merge into a single tile worth twice as much, and a fresh `1` (most of the time) or `2` (occasionally) appears on an empty space.
 
-Instead of decimal numbers, every tile counts up in base 16: `1`, `2`, `4`, `8`, `10`, `20`, `40`, `80`, `100`, `200`, `400`, and finally the shimmering gold `800` (`0x800`, which is 2048 in decimal). Reaching `0x800` wins the run, though you are free to keep going past it toward `0x1000`, `0x2000`, `0x4000`, and `0x8000` until the board fills with no legal merges left.
+What gives the game its name is how the tiles count up. Instead of rolling over at 10 like everyday numbers, each tile uses hexadecimal—a 16-symbol counting system where doubling follows a crisp, repeating rhythm: `1`, `2`, `4`, `8`, then `10`, `20`, `40`, `80`, then `100`, `200`, `400`, and finally the shimmering gold `800` (which equals 2,048 in everyday numbers). Building the `800` tile wins the run, though you are free to keep going past it toward `1000`, `2000`, `4000`, and `8000` until the board fills with no legal merges left.
 
-If you ever want to see the numbers in familiar decimal, click the **SCORE** panel at the top of the screen to flip the score, best, move count, and undo counter between HEX and DEC without interrupting your game.
+Prefer everyday numbers for your totals? Click the **SCORE** panel at the top of the screen at any time to flip your score, personal best, move count, and undo counter between **HEX** and **DEC** (everyday decimal) without interrupting your game.
 
 ## The idea in brief
 
-Classic 2048 lives on a square grid with four orthogonal directions, so most strategies revolve around pinning your largest tile in one of four corners and building a snake along an edge. Moving the game onto a hexagonal lattice changes the geometry completely: each interior cell now has six neighbors instead of four, and parallel lines across the board grow longer toward the center and shorter near the edges.
+Classic sliding-number puzzles like 2048 live on a square grid where you can only slide up, down, left, or right, so most strategies revolve around parking your largest tile in one corner and stacking smaller tiles along an edge. Moving the puzzle onto a honeycomb board changes the shape of every move: each middle space now touches six neighbors instead of four, and rows stretch longer across the center and shorter near the edges.
 
-Paired with hexadecimal notation, powers of two become compact, rhythmic patterns—`1, 2, 4, 8` repeating cleanly across each hex digit rather than sprawling into four- or five-digit decimal numbers. Each tile tier also gets its own contrast-verified color step, so you can read the state of the board at a glance even during a fast sequence of moves.
+Pairing that six-way board with hexadecimal numbering turns powers of two into compact, rhythmic patterns—`1, 2, 4, 8` repeating cleanly across each digit rather than sprawling into long four- or five-digit numbers. Every tile tier also gets its own distinct color step, so you can read the board at a glance even during a fast streak of moves.
 
 ## Why it's interesting
 
 - **Six directions reshape every tactic.**
-  With six ways to slide, tiles can slip around bottlenecks that would immediately lock up a square grid. At the same time, anchoring your highest tile in one of the six corners requires careful attention to all three axes, because a careless diagonal slide can pull your anchor into the middle of the board.
+  With six ways to slide, tiles can slip around bottlenecks that would immediately lock up a square board. At the same time, keeping your biggest tile tucked into one of the six corners takes extra care, because a single careless diagonal slide can pull your anchor right into the middle of the board.
 
 - **Four board sizes to master.**
-  The default radius-2 board has 19 cells—tight, tactical, and brisk. Open the help menu (`?`) to switch between radius 1 (7 cells, a brutal micro-puzzle), radius 2 (19 cells), radius 3 (37 cells), and radius 4 (61 cells) for longer marathons. Each board size tracks its own saved game and personal best score separately.
+  The default radius-2 board has 19 spaces—tight, tactical, and brisk. Open the help menu (`?`) to switch between radius 1 (7 spaces, a punchy micro-puzzle), radius 2 (19 spaces), radius 3 (37 spaces), and radius 4 (61 spaces) for longer marathons. Each board size tracks its own saved game and personal best score separately.
 
 - **Forgiving undo with a purity star.**
   Up to ten moves of undo are always at hand (`U`, `Ctrl+Z`, or the center button on the hex pad), so you can test a risky line or recover from a misclick. Undos are counted right on the status bar, and any run kept at zero undos earns a ★ badge.
 
-- **Deterministic seeds and live telemetry.**
-  Every run uses a deterministic hex seed shown in the status bar, paired with a compact terminal-style move log and an active timer that pauses whenever you step away or open an overlay. Because the game saves automatically after every move, you can close the tab and pick up right where you left off.
+- **Repeatable runs and automatic saves.**
+  Every game uses a repeatable seed code shown in the status bar, paired with a compact move log and a timer that pauses whenever you step away or open a menu. Because the game saves automatically after every move, you can close the tab and pick up right where you left off.
 
 ## Who might enjoy this
 
-- Fans of 2048 and Threes! looking for a genuinely different spatial twist rather than a cosmetic reskin.
+- Fans of sliding-tile puzzles (like 2048 or Threes!) looking for a genuinely different spatial twist rather than a cosmetic reskin.
 
-- Puzzle players who enjoy hexagonal grids, compact tactics, and chasing clean zero-undo high scores.
+- Puzzle players who enjoy honeycomb boards, compact tactics, and chasing clean zero-undo high scores.
 
-- Programmers and math-curious players who get a quiet kick out of seeing `0x400 + 0x400 = 0x800` light up the board.
+- Curious players who love crisp number patterns and get a quiet kick out of watching `400 + 400 = 800` light up the board.
 
-- Anyone wanting a fast, offline-friendly browser puzzle for a five-minute break—or an hour-long radius-4 session.
+- Anyone wanting a fast, offline-friendly browser puzzle for a five-minute break—or a relaxed, hour-long session on the largest board.
 
 ## Playing a game
 
@@ -50,12 +50,16 @@ Paired with hexadecimal notation, powers of two become compact, rhythmic pattern
 
 - **Display & Themes:** Click the **SCORE** panel to toggle between HEX and DEC counters, and use the theme picker (or the top Games bar) to switch between light, dark, and high-contrast palettes.
 
-- **Shareable URLs:** Your board size, score base, and game seed are synced to the page URL, so you can bookmark a favorite setup or share an exact seeded run with a friend.
+- **Shareable URLs:** Your board size, score display, and game seed are synced to the page URL, so you can bookmark a favorite setup or share an exact run with a friend.
 
 ### A few quick tips
 
 - Pick one of the six corners as your home base and favor the three directions that push tiles toward it.
-- Keep your second- and third-largest tiles adjacent to your corner tile so chains of merges cascade cleanly in a single slide.
-- Watch the status log if you want to track exactly where each new `0x1` or `0x2` spawned on the axial `(q, r)` grid.
-- Try radius 1 (`7` cells) for a quick, intense warm-up, or radius 3 (`37` cells) if you want room to explore high hex powers like `0x1000` and `0x2000`.
-- Remember that clicking **SCORE** toggles HEX and DEC on the fly, so you can check your decimal score whenever you want to compare against classic 2048 runs.
+- Keep your second- and third-largest tiles next to your corner tile so chains of merges cascade cleanly in a single slide.
+- Glance at the move log if you want to see exactly where each new `1` or `2` appeared on the board.
+- Try radius 1 (`7` spaces) for a quick, intense warm-up, or radius 3 (`37` spaces) if you want room to explore high tiles like `1000` and `2000`.
+- Remember that clicking **SCORE** toggles HEX and DEC on the fly, so you can check your everyday decimal score anytime.
+
+## Have an idea? Make it real on GitHub
+
+0x800 is open source on [GitHub](https://github.com/Simiacryptus/0x800). Whether you spotted a bug, want to share feedback, have a wild idea for a new board shape or game mode, or want to fork the project and build your own twist, you're warmly invited to jump in—opening an issue with a rough idea is just as welcome as a pull request, no coding background required.

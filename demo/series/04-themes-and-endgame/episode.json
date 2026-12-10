@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-endgame",
+  "title": "Episode 4 — ThemeCAD Palettes & The 0x800 Endgame",
+  "projectName": "0x800",
+  "generatedAt": "2026-12-10T18:47:53.711Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 65.92,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 4: ThemeCAD theme switching, 0x800 victory merge & game-over stats",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400.",
+          "imageRelPath": "screenshots/01-rich-board-mainmenu.png",
+          "alt": "Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400."
+        },
+        {
+          "kind": "screenshot",
+          "text": "New Game light paper theme preserving legibility across every hex power.",
+          "imageRelPath": "screenshots/02-theme-newgame.png",
+          "alt": "New Game light paper theme preserving legibility across every hex power."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Synthwave dark neon palette with luminous OKLCH accents.",
+          "imageRelPath": "screenshots/03-theme-synthwave.png",
+          "alt": "Synthwave dark neon palette with luminous OKLCH accents."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Merging 0x400 + 0x400 triggers the golden 0x800 REACHED victory overlay with purity star.",
+          "imageRelPath": "screenshots/04-victory-0x800.png",
+          "alt": "Merging 0x400 + 0x400 triggers the golden 0x800 REACHED victory overlay with purity star."
+        },
+        {
+          "kind": "screenshot",
+          "text": "SEGMENTATION FAULT game-over summary with full telemetry and Undo Last Move recovery.",
+          "imageRelPath": "screenshots/05-segmentation-fault.png",
+          "alt": "SEGMENTATION FAULT game-over summary with full telemetry and Undo Last Move recovery."
+        }
+      ],
+      "durationMs": 65576
+    }
+  ]
+}
