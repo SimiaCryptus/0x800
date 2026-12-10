@@ -6,6 +6,15 @@
     "readme": "README.md",
     "video": "demo/demo.mp4",
     "thumbnail": "logo.svg",
+    "screenshots": [
+        "demo/series/04-themes-and-endgame/screenshots/01-rich-board-mainmenu.png",
+        "demo/series/02-six-directions-and-undo/screenshots/02-cascade-merges.png",
+        "demo/series/03-board-sizes-and-controls/screenshots/03-radius-3-board.png",
+        "demo/series/03-board-sizes-and-controls/screenshots/04-radius-4-board.png",
+        "demo/series/04-themes-and-endgame/screenshots/03-theme-synthwave.png",
+        "demo/series/04-themes-and-endgame/screenshots/02-theme-newgame.png"
+    ],
+    "display": "catalog-display.js",
     "order": 6,
     "section": "games",
     "icon": "800",
