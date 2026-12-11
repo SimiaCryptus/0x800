@@ -1,62 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="mainMenu" data-default-theme="mainMenu">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Episode 2 — Six Directions, Swipes &amp; Undo</title>
-  <meta name="demo-duration" content="68.2s" />
-  <meta name="demo-tts-provider" content="elevenlabs" />
-  <meta name="demo-cue-count" content="5" />
-  <meta name="demo-timeline" content="timeline.json" />
-  <link rel="stylesheet" href="../../themes.css" />
-  <link rel="stylesheet" href="../../demo.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <div class="site-header-top">
-        <nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>
-        
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Episode 2 — Six Directions, Swipes &amp; Undo</title>
+    <meta name="demo-duration" content="68.2s" />
+    <meta name="demo-tts-provider" content="elevenlabs" />
+    <meta name="demo-cue-count" content="5" />
+    <meta name="demo-timeline" content="timeline.json" />
+    <link rel="stylesheet" href="../../themes.css" />
+    <link rel="stylesheet" href="../../demo.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-header-top">
+          <nav class="breadcrumbs">
+            <a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a>
+          </nav>
+        </div>
+        <h1>Episode 2 — Six Directions, Swipes &amp; Undo</h1>
+        <ul class="meta-list">
+          <li><strong>Generated:</strong> 2026-12-10T18:44:42.032Z</li>
+          <li><strong>Tests:</strong> 1/1 passed</li>
+          <li><strong>Screenshots:</strong> 4</li>
+          <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+          <li>
+            <strong>Video:</strong> <a href="video.mp4">video.mp4</a> (68.2s, 5 cues via
+            <code>elevenlabs</code>)
+          </li>
+          <li>
+            <strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a>
+          </li>
+        </ul>
       </div>
-      <h1>Episode 2 — Six Directions, Swipes &amp; Undo</h1>
-      <ul class="meta-list">
-        <li><strong>Generated:</strong> 2026-12-10T18:44:42.032Z</li>
-        <li><strong>Tests:</strong> 1/1 passed</li>
-        <li><strong>Screenshots:</strong> 4</li>
-        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
-        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (68.2s, 5 cues via <code>elevenlabs</code>)</li>
-        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <section class="video-section">
-      <h2>Narrated Video</h2>
-      <video class="video-player" controls preload="metadata" src="video.mp4">
-        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-      </video>
-      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
-    </section>
-    <section class="report-section">
-      <h2>1. Episode 2: Six-direction swipes, cascading merges, undo &amp; purity star <span class="status-badge passed">PASS (67.8s)</span></h2>
+    </header>
+    <main>
+      <section class="video-section">
+        <h2>Narrated Video</h2>
+        <video class="video-player" controls preload="metadata" src="video.mp4">
+          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+        </video>
+        <p class="video-links">
+          Download: <a href="video.mp4">video.mp4</a> · Subtitles:
+          <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a>
+        </p>
+      </section>
+      <section class="report-section">
+        <h2>
+          1. Episode 2: Six-direction swipes, cascading merges, undo &amp; purity star
+          <span class="status-badge passed">PASS (67.8s)</span>
+        </h2>
         <figure class="screenshot-card">
-          <figcaption>Mid-game hexagonal board anchored at the eastern corner with the zero-undo purity star (★).</figcaption>
-          <img src="screenshots/01-purity-star-board.png" alt="Mid-game hexagonal board anchored at the eastern corner with the zero-undo purity star (★)." loading="lazy" />
+          <figcaption>
+            Mid-game hexagonal board anchored at the eastern corner with the zero-undo purity star
+            (★).
+          </figcaption>
+          <img
+            src="screenshots/01-purity-star-board.png"
+            alt="Mid-game hexagonal board anchored at the eastern corner with the zero-undo purity star (★)."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Pointer swipes along horizontal and diagonal axes chain merges up to 0x80.</figcaption>
-          <img src="screenshots/02-cascade-merges.png" alt="Pointer swipes along horizontal and diagonal axes chain merges up to 0x80." loading="lazy" />
+          <figcaption>
+            Pointer swipes along horizontal and diagonal axes chain merges up to 0x80.
+          </figcaption>
+          <img
+            src="screenshots/02-cascade-merges.png"
+            alt="Pointer swipes along horizontal and diagonal axes chain merges up to 0x80."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Rewinding a risky slide with Undo restores the previous board and updates the undo counter.</figcaption>
-          <img src="screenshots/03-after-undo.png" alt="Rewinding a risky slide with Undo restores the previous board and updates the undo counter." loading="lazy" />
+          <figcaption>
+            Rewinding a risky slide with Undo restores the previous board and updates the undo
+            counter.
+          </figcaption>
+          <img
+            src="screenshots/03-after-undo.png"
+            alt="Rewinding a risky slide with Undo restores the previous board and updates the undo counter."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>New-game confirmation dialog protects active runs from accidental resets.</figcaption>
-          <img src="screenshots/04-confirm-new-game.png" alt="New-game confirmation dialog protects active runs from accidental resets." loading="lazy" />
+          <figcaption>
+            New-game confirmation dialog protects active runs from accidental resets.
+          </figcaption>
+          <img
+            src="screenshots/04-confirm-new-game.png"
+            alt="New-game confirmation dialog protects active runs from accidental resets."
+            loading="lazy"
+          />
         </figure>
-    </section>
-  </main>
-  <footer class="site-footer">Generated by <code>0x800</code> Playwright demo suite.</footer>
-</body>
+      </section>
+    </main>
+    <footer class="site-footer">Generated by <code>0x800</code> Playwright demo suite.</footer>
+  </body>
 </html>

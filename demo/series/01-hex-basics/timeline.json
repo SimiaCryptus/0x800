@@ -65,11 +65,7 @@
         "badge": "Episode 1",
         "title": "Hexagonal Basics & Core Loop",
         "subtitle": "Six-way sliding, base-16 tiles, the hex pad, and live HEX / DEC counters.",
-        "commands": [
-          "W E / A D / Z C",
-          "Hex Pad",
-          "SCORE Toggle"
-        ],
+        "commands": ["W E / A D / Z C", "Hex Pad", "SCORE Toggle"],
         "theme": "system"
       },
       "id": 1,

@@ -65,11 +65,7 @@
         "badge": "Episode 3",
         "title": "Board Sizes & Linkable Presets",
         "subtitle": "From 7-cell micro-puzzles to 61-cell marathons, plus shareable URL seeds.",
-        "commands": [
-          "Help (?)",
-          "r1 · r2 · r3 · r4",
-          "?r=2&base=dec&seed=800"
-        ],
+        "commands": ["Help (?)", "r1 · r2 · r3 · r4", "?r=2&base=dec&seed=800"],
         "theme": "system"
       },
       "id": 1,

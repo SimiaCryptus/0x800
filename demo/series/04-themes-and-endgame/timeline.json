@@ -65,11 +65,7 @@
         "badge": "Episode 4",
         "title": "ThemeCAD Palettes & Endgame",
         "subtitle": "Perceptual OKLab themes, the golden 0x800 merge, and Segmentation Fault recovery.",
-        "commands": [
-          "Theme Picker",
-          "0x400 + 0x400 = 0x800",
-          "Keep Going"
-        ],
+        "commands": ["Theme Picker", "0x400 + 0x400 = 0x800", "Keep Going"],
         "theme": "system"
       },
       "id": 1,

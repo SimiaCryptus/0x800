@@ -65,11 +65,7 @@
         "badge": "Episode 2",
         "title": "Six Directions, Swipes & Undo",
         "subtitle": "Diagonal cascades, pointer swipe gestures, 10-step undo, and the purity star.",
-        "commands": [
-          "Pointer Swipe",
-          "Undo (U)",
-          "New Game Guard"
-        ],
+        "commands": ["Pointer Swipe", "Undo (U)", "New Game Guard"],
         "theme": "system"
       },
       "id": 1,
@@ -149,14 +145,8 @@
         "tag": "canvas"
       },
       "data": {
-        "fromNorm": [
-          0.3,
-          0.5
-        ],
-        "toNorm": [
-          0.72,
-          0.5
-        ],
+        "fromNorm": [0.3, 0.5],
+        "toNorm": [0.72, 0.5],
         "glideStartMs": 15238
       },
       "id": 5,
@@ -194,14 +184,8 @@
         "tag": "canvas"
       },
       "data": {
-        "fromNorm": [
-          0.3,
-          0.5
-        ],
-        "toNorm": [
-          0.72,
-          0.5
-        ],
+        "fromNorm": [0.3, 0.5],
+        "toNorm": [0.72, 0.5],
         "glideStartMs": 16720
       },
       "id": 6,
@@ -239,14 +223,8 @@
         "tag": "canvas"
       },
       "data": {
-        "fromNorm": [
-          0.35,
-          0.3
-        ],
-        "toNorm": [
-          0.65,
-          0.72
-        ],
+        "fromNorm": [0.35, 0.3],
+        "toNorm": [0.65, 0.72],
         "glideStartMs": 18144
       },
       "id": 7,
@@ -284,14 +262,8 @@
         "tag": "canvas"
       },
       "data": {
-        "fromNorm": [
-          0.35,
-          0.7
-        ],
-        "toNorm": [
-          0.65,
-          0.3
-        ],
+        "fromNorm": [0.35, 0.7],
+        "toNorm": [0.65, 0.3],
         "glideStartMs": 19570
       },
       "id": 8,
