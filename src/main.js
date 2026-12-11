@@ -14,7 +14,9 @@ import { createUrlSettings } from './urlSettings.js';
 const UNDO_DEPTH = 10;
 
 const parseHexSeed = (raw) => {
-  const cleaned = String(raw || '').trim().replace(/^0x/i, '');
+  const cleaned = String(raw || '')
+    .trim()
+    .replace(/^0x/i, '');
   if (!/^[0-9a-f]{1,8}$/i.test(cleaned)) return null;
   return Number.parseInt(cleaned, 16) >>> 0;
 };
@@ -51,7 +53,7 @@ const urlSettings = createUrlSettings({
       key: 'seed',
       default: null,
       parse: parseHexSeed,
-      serialize: (v) => (v == null ? null : hex(v >>> 0)),
+      serialize: (v) => (v === null || v === undefined ? null : hex(v >>> 0)),
     },
   },
 });
@@ -81,8 +83,7 @@ const resolveHexMode = () => {
   return prefs.hexScore !== false;
 };
 
-const bypassWelcome =
-  rawUrlParams.get('autostart') === '1' || rawUrlParams.has('room');
+const bypassWelcome = rawUrlParams.get('autostart') === '1' || rawUrlParams.has('room');
 
 const ui = new UI({ hexMode: resolveHexMode() });
 ui.initThemePicker(setTheme);
@@ -252,7 +253,11 @@ function switchRadius(radius) {
 
 function switchMode(classic, { keepWelcome = false, keepHelp = false } = {}) {
   const nextClassic = Boolean(classic);
-  if (nextClassic === activeClassic && state && (state.mode || 'hex') === (nextClassic ? 'classic' : 'hex')) {
+  if (
+    nextClassic === activeClassic &&
+    state &&
+    (state.mode || 'hex') === (nextClassic ? 'classic' : 'hex')
+  ) {
     if (keepWelcome) showWelcome();
     else if (keepHelp) showHelp(true);
     return;
@@ -340,7 +345,9 @@ function logEvents(d, res) {
   if (sp) ui.log(`> spawn ${fmtTile(sp.value)} @ (${sp.to.q},${sp.to.r})`);
   const mergedText = merges.length
     ? ', merged ' +
-      merges.map((m) => `${fmtTile(m.from)} and ${fmtTile(m.from)} into ${fmtTile(m.value)}`).join(', ')
+      merges
+        .map((m) => `${fmtTile(m.from)} and ${fmtTile(m.from)} into ${fmtTile(m.value)}`)
+        .join(', ')
     : '';
   ui.announce(`moved ${d.label}${mergedText}, score ${ui.fmt(res.state.score)}`);
 }

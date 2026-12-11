@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from './harness.js';
+import { test } from 'node:test';
 import {
   DIRS,
   dir,

@@ -331,7 +331,7 @@ export class UI {
     const desc = getTheme(resolvedId) ?? this.resolvedThemeDescriptor(this.theme);
     if (this.el.themeChips) fillSwatches(this.el.themeChips, desc?.swatches);
     if (this.el.themeLabel) {
-      const name = this.theme === 'auto' ? 'auto' : desc?.label.toLowerCase() ?? this.theme;
+      const name = this.theme === 'auto' ? 'auto' : (desc?.label.toLowerCase() ?? this.theme);
       this.el.themeLabel.textContent = `theme: ${name}`;
     } else if (this.el.themeBtn) {
       this.el.themeBtn.textContent = `theme: ${this.theme}`;
@@ -499,7 +499,7 @@ export class UI {
       c.dataset.helpTheme = t;
       c.append(
         buildSwatches(desc?.swatches),
-        document.createTextNode(t === 'auto' ? 'auto' : desc?.label.toLowerCase() ?? t)
+        document.createTextNode(t === 'auto' ? 'auto' : (desc?.label.toLowerCase() ?? t))
       );
       c.setAttribute('aria-pressed', String(t === theme));
       c.addEventListener('click', () => {

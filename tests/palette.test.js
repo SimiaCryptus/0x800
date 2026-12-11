@@ -1,7 +1,7 @@
 // Every tile fg/bg pair (and key UI text pairs) in every ThemeCAD theme must
 // reach WCAG AA/AAA contrast.
 import assert from 'node:assert/strict';
-import { test } from './harness.js';
+import { test } from 'node:test';
 import { themes } from '../src/themes.js';
 
 const TILE_KEYS = [
@@ -49,9 +49,7 @@ function luminance(color) {
       const c = v / 255;
       return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
     };
-    return (
-      0.2126 * chan((n >> 16) & 255) + 0.7152 * chan((n >> 8) & 255) + 0.0722 * chan(n & 255)
-    );
+    return 0.2126 * chan((n >> 16) & 255) + 0.7152 * chan((n >> 8) & 255) + 0.0722 * chan(n & 255);
   }
   const m = /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*\)$/i.exec(s);
   if (!m) throw new Error(`Unsupported color syntax: ${color}`);

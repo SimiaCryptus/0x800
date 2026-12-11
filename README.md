@@ -1,65 +1,82 @@
 # 0x800
 
-**A sliding-tile puzzle on a honeycomb board: shift tiles in six directions, merge matching pairs, and climb all the way to the golden 800 tile.**
+[![CI](https://github.com/Simiacryptus/0x800/actions/workflows/ci.yml/badge.svg)](https://github.com/Simiacryptus/0x800/actions/workflows/ci.yml)
+[![Play on GitHub Pages](https://img.shields.io/badge/Play-GitHub%20Pages-brightgreen)](https://Simiacryptus.github.io/0x800/)
+[![Cognotik Games](https://img.shields.io/badge/Arcade-Cognotik%20Games-blue)](https://games.cognotik.com/games/0x800/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-yellow.svg)](LICENSE)
 
-## What is this?
+> **Slide numbered tiles in six directions across a honeycomb board, merging matching pairs to double their value all the way to the golden `800` tile.**
 
-0x800 is a sliding-tile puzzle played on a honeycomb board—a large hexagon made of smaller hexagonal spaces. Each turn, you slide every tile on the board in one of six directions: left, right, or any of the four diagonals. Whenever two matching tiles bump into each other along the slide, they merge into a single tile worth twice as much, and a fresh `1` (most of the time) or `2` (occasionally) appears on an empty space.
+![0x800 screenshot](demo/series/04-themes-and-endgame/screenshots/01-rich-board-mainmenu.png)
 
-What gives the game its name is how the tiles count up. Instead of rolling over at 10 like everyday numbers, each tile uses hexadecimal—a 16-symbol counting system where doubling follows a crisp, repeating rhythm: `1`, `2`, `4`, `8`, then `10`, `20`, `40`, `80`, then `100`, `200`, `400`, and finally the shimmering gold `800` (which equals 2,048 in everyday numbers). Building the `800` tile wins the run, though you are free to keep going past it toward `1000`, `2000`, `4000`, and `8000` until the board fills with no legal merges left.
+## Play Online
 
-Prefer everyday numbers for your totals? Click the **SCORE** panel at the top of the screen at any time to flip your score, personal best, move count, and undo counter between **HEX** and **DEC** (everyday decimal) without interrupting your game.
+- **Play this repo (GitHub Pages):** https://Simiacryptus.github.io/0x800/
+- **Play in the arcade:** https://games.cognotik.com/games/0x800/
+- **Player guide & game overview:** See [`COGNOTIK.md`](COGNOTIK.md).
 
-## The idea in brief
+## Quick Start (Local Development)
 
-Classic sliding-number puzzles like 2048 live on a square grid where you can only slide up, down, left, or right, so most strategies revolve around parking your largest tile in one corner and stacking smaller tiles along an edge. Moving the puzzle onto a honeycomb board changes the shape of every move: each middle space now touches six neighbors instead of four, and rows stretch longer across the center and shorter near the edges.
+Requires **Node.js 20+** ([download here](https://nodejs.org/)).
 
-Pairing that six-way board with hexadecimal numbering turns powers of two into compact, rhythmic patterns—`1, 2, 4, 8` repeating cleanly across each digit rather than sprawling into long four- or five-digit numbers. Every tile tier also gets its own distinct color step, so you can read the board at a glance even during a fast streak of moves.
+```bash
+git clone https://github.com/Simiacryptus/0x800.git
+cd 0x800
+./setup
+./serve
+```
 
-## Why it's interesting
+Open **http://localhost:8080** in your browser.
+_(On Windows PowerShell/CMD, run `npm run setup` and `npm run serve`.)_
 
-- **Six directions reshape every tactic.**
-  With six ways to slide, tiles can slip around bottlenecks that would immediately lock up a square board. At the same time, keeping your biggest tile tucked into one of the six corners takes extra care, because a single careless diagonal slide can pull your anchor right into the middle of the board.
+## Fork & Make It Yours
 
-- **Four board sizes to master.**
-  The default radius-2 board has 19 spaces—tight, tactical, and brisk. Open the help menu (`?`) to switch between radius 1 (7 spaces, a punchy micro-puzzle), radius 2 (19 spaces), radius 3 (37 spaces), and radius 4 (61 spaces) for longer marathons. Each board size tracks its own saved game and personal best score separately.
+This repo is designed to be forked, customized, and self-hosted for free on GitHub Pages:
 
-- **Forgiving undo with a purity star.**
-  Up to ten moves of undo are always at hand (`U`, `Ctrl+Z`, or the center button on the hex pad), so you can test a risky line or recover from a misclick. Undos are counted right on the status bar, and any run kept at zero undos earns a ★ badge.
+1. Click **Fork** at the top right of this repository.
+2. In your fork, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push any change to `main` — your live playable version will automatically deploy to `https://<your-username>.github.io/0x800/`!
 
-- **Repeatable runs and automatic saves.**
-  Every game uses a repeatable seed code shown in the status bar, paired with a compact move log and a timer that pauses whenever you step away or open a menu. Because the game saves automatically after every move, you can close the tab and pick up right where you left off.
+### Easy First Tweaks (5-Minute Experiments)
 
-## Who might enjoy this
+- **Change the colors:** Edit [`theme.themecad.js`](theme.themecad.js) and run `npm run solve:theme` to regenerate `tokens.css` and `src/themes.js`.
+- **Tweak win target or tile spawn odds:** Adjust `WIN_VALUE` (`0x800`) or `SPAWN_TWO_CHANCE` (`0.1`) at the top of [`src/game.js`](src/game.js).
+- **Customize hex grid geometry or Classic 4×4 size:** Explore `CLASSIC_SIZE` and axial coordinate helpers in [`src/hex.js`](src/hex.js).
+- **Add a new rule or unit test:** Add pure logic tests in [`tests/game.test.js`](tests/game.test.js) and run `./test` to verify in milliseconds.
 
-- Fans of sliding-tile puzzles (like 2048 or Threes!) looking for a genuinely different spatial twist rather than a cosmetic reskin.
+## Project Map
 
-- Puzzle players who enjoy honeycomb boards, compact tactics, and chasing clean zero-undo high scores.
+```text
+├── index.html          # Main entry page & zero-FOUC theme boot
+├── src/
+│   ├── game.js         # Pure game state, sliding, merging & scoring (unit-tested)
+│   ├── hex.js          # Hexagonal grid & Classic 4×4 coordinate math
+│   ├── render.js       # Canvas/SVG board rendering & tile animations
+│   ├── input.js        # Keyboard, swipe & 6-direction pointer controls
+│   ├── ui.js           # HUD, menus, board-size & theme controls
+│   ├── urlSettings.js  # Linkable URL query parameter persistence
+│   └── main.js         # App bootstrap & game loop wiring
+├── tests/              # Fast unit tests (run with ./test)
+├── e2e/                # Playwright browser tests & demo scripts
+├── theme.themecad.js   # ThemeCAD color palette definitions
+├── COGNOTIK.md         # Player-facing arcade description
+├── scripts/build.mjs   # Zero-dependency static bundler for dist/
+├── setup / serve / build / test / check  # Standard lifecycle scripts
+└── .github/workflows/  # CI validation & GitHub Pages auto-deploy
+```
 
-- Curious players who love crisp number patterns and get a quiet kick out of watching `400 + 400 = 800` light up the board.
+## Scripts
 
-- Anyone wanting a fast, offline-friendly browser puzzle for a five-minute break—or a relaxed, hour-long session on the largest board.
+| Command   | Windows / npm   | What it does                                            |
+| :-------- | :-------------- | :------------------------------------------------------ |
+| `./setup` | `npm run setup` | Checks Node version and installs dev dependencies       |
+| `./serve` | `npm run serve` | Starts local dev server at `http://localhost:8080`      |
+| `./test`  | `npm test`      | Runs fast unit tests (`./test --coverage` for coverage) |
+| `./build` | `npm run build` | Builds standalone static bundle in `dist/`              |
+| `./check` | `npm run check` | Runs format, lint, ThemeCAD check, tests, and build     |
 
-## Playing a game
+## Contributing & License
 
-0x800 runs directly in your browser with zero installs, no accounts, and full offline support.
+Ideas, bug reports, custom themes, and pull requests are all welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for a beginner-friendly walkthrough.
 
-- **Keyboard:** Use `W E / A D / Z C` (a physical hexagon around `S`, mapped by key position so it works on any keyboard layout), the numpad (`7 9 / 4 6 / 1 3`), or arrow keys (`← → ↑ ↓`, with `Shift+↑` for NE and `Shift+↓` for SW). Press `U` (or `Ctrl+Z`) to undo, `R` for a new game, `?` (or `F1`) for help and board sizes, and `Esc` to close any overlay.
-
-- **Touch & Mouse:** Swipe anywhere on the board in any of the six directions, or tap the hexagonal control pad below the board (with undo in the center).
-
-- **Display & Themes:** Click the **SCORE** panel to toggle between HEX and DEC counters, and use the theme picker (or the top Games bar) to switch between light, dark, and high-contrast palettes.
-
-- **Shareable URLs:** Your board size, score display, and game seed are synced to the page URL, so you can bookmark a favorite setup or share an exact run with a friend.
-
-### A few quick tips
-
-- Pick one of the six corners as your home base and favor the three directions that push tiles toward it.
-- Keep your second- and third-largest tiles next to your corner tile so chains of merges cascade cleanly in a single slide.
-- Glance at the move log if you want to see exactly where each new `1` or `2` appeared on the board.
-- Try radius 1 (`7` spaces) for a quick, intense warm-up, or radius 3 (`37` spaces) if you want room to explore high tiles like `1000` and `2000`.
-- Remember that clicking **SCORE** toggles HEX and DEC on the fly, so you can check your everyday decimal score anytime.
-
-## Have an idea? Make it real on GitHub
-
-0x800 is open source on [GitHub](https://github.com/Simiacryptus/0x800). Whether you spotted a bug, want to share feedback, have a wild idea for a new board shape or game mode, or want to fork the project and build your own twist, you're warmly invited to jump in—opening an issue with a rough idea is just as welcome as a pull request, no coding background required.
+Licensed under the [Apache License 2.0](LICENSE).
