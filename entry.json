@@ -1,6 +1,10 @@
 {
   "id": "0x800",
   "title": "0x800",
+  "tags": [
+    "Puzzle & Math",
+    "Educational"
+  ],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
