@@ -56,7 +56,13 @@ function spawn(s, events) {
   if (empty.length === 0) return null;
   const cell = empty[Math.floor(rand(s) * empty.length)];
   const classic = isClassic(s);
-  const value = rand(s) < SPAWN_TWO_CHANCE ? (classic ? 4 : 2) : classic ? 2 : 1;
+  const highChance = s.spawnHighChance ?? SPAWN_TWO_CHANCE;
+  const thirdChance = s.spawnThirdChance ?? 0;
+  const roll = rand(s);
+  let value;
+  if (roll < thirdChance) value = classic ? 8 : 4;
+  else if (roll < thirdChance + highChance) value = classic ? 4 : 2;
+  else value = classic ? 2 : 1;
   const tile = { id: s.nextTileId++, value, q: cell.q, r: cell.r };
   s.tiles.push(tile);
   s.spawnedTotal += value;
@@ -66,12 +72,26 @@ function spawn(s, events) {
 
 /** @typedef {{ id:number, value:number, q:number, r:number }} Tile */
 
-export function createGame({ radius = 2, mode = 'hex', seed, best = 0, now = Date.now() } = {}) {
+export function createGame({
+  radius = 2,
+  mode = 'hex',
+  seed,
+  best = 0,
+  now = Date.now(),
+  difficulty = 'grade-10',
+  winValue = WIN_VALUE,
+  spawnHighChance = SPAWN_TWO_CHANCE,
+  spawnThirdChance = 0,
+} = {}) {
   const resolvedMode = mode === 'classic' ? 'classic' : 'hex';
   const state = {
     version: VERSION,
     mode: resolvedMode,
     radius: resolvedMode === 'classic' ? CLASSIC_SIZE : radius,
+    difficulty,
+    winValue,
+    spawnHighChance,
+    spawnThirdChance,
     seed: (seed ?? randomSeed()) >>> 0,
     rngCalls: 0,
     tiles: /** @type {Tile[]} */ ([]),
@@ -170,7 +190,8 @@ export function move(state, dirName) {
   next.moves += 1;
   if (next.score > next.best) next.best = next.score;
 
-  if (!next.won && next.tiles.some((t) => t.value >= WIN_VALUE)) {
+  const target = next.winValue ?? WIN_VALUE;
+  if (!next.won && next.tiles.some((t) => t.value >= target)) {
     next.won = true;
     events.push({ type: 'win' });
   }

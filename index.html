@@ -152,6 +152,7 @@
   <body>
     <div class="app" id="app">
       <header class="top">
+        <span class="diff-badge" id="diff-badge" hidden aria-label="Active difficulty"></span>
         <span class="classic-badge" id="classic-badge" hidden aria-label="Classic 2048 mode active"
           >CLASSIC</span
         >
@@ -197,6 +198,12 @@
       <div class="controls">
         <div class="pad" id="pad" role="group" aria-label="move controls"></div>
         <div class="actions">
+          <select
+            class="btn diff-select"
+            id="diff-select"
+            aria-label="Difficulty level"
+            title="Difficulty level"
+          ></select>
           <button
             class="btn"
             id="btn-classic"

@@ -5,10 +5,14 @@ import { serialize, deserialize } from './game.js';
 
 const NS = '0x800';
 export const PREFS_KEY = `${NS}:prefs`;
-export const stateKey = (radius, mode = 'hex') =>
-  mode === 'classic' ? `${NS}:state:classic` : `${NS}:state:r${radius}`;
-export const bestKey = (radius, mode = 'hex') =>
-  mode === 'classic' ? `${NS}:best:classic` : `${NS}:best:r${radius}`;
+export const stateKey = (radius, mode = 'hex', difficulty = 'grade-10') => {
+  const base = mode === 'classic' ? `${NS}:state:classic` : `${NS}:state:r${radius}`;
+  return !difficulty || difficulty === 'grade-10' ? base : `${base}:${difficulty}`;
+};
+export const bestKey = (radius, mode = 'hex', difficulty = 'grade-10') => {
+  const base = mode === 'classic' ? `${NS}:best:classic` : `${NS}:best:r${radius}`;
+  return !difficulty || difficulty === 'grade-10' ? base : `${base}:${difficulty}`;
+};
 
 export const DEFAULT_PREFS = Object.freeze({
   hexScore: true,
@@ -41,8 +45,8 @@ const del = (k) => {
   }
 };
 
-export function loadState(radius, mode = 'hex') {
-  const raw = get(stateKey(radius, mode));
+export function loadState(radius, mode = 'hex', difficulty = 'grade-10') {
+  const raw = get(stateKey(radius, mode, difficulty));
   if (!raw) return null;
   const s = deserialize(raw);
   if (!s) return null;
@@ -52,20 +56,24 @@ export function loadState(radius, mode = 'hex') {
 }
 
 export function saveState(state) {
-  return set(stateKey(state.radius, state.mode || 'hex'), serialize(state));
+  return set(
+    stateKey(state.radius, state.mode || 'hex', state.difficulty || 'grade-10'),
+    serialize(state)
+  );
 }
 
-export function clearState(radius, mode = 'hex') {
-  del(stateKey(radius, mode));
+export function clearState(radius, mode = 'hex', difficulty = 'grade-10') {
+  del(stateKey(radius, mode, difficulty));
 }
 
-export function loadBest(radius, mode = 'hex') {
-  const n = Number(get(bestKey(radius, mode)));
+export function loadBest(radius, mode = 'hex', difficulty = 'grade-10') {
+  const n = Number(get(bestKey(radius, mode, difficulty)));
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
-export function saveBest(radius, best, mode = 'hex') {
-  if (best > loadBest(radius, mode)) set(bestKey(radius, mode), String(best));
+export function saveBest(radius, best, mode = 'hex', difficulty = 'grade-10') {
+  if (best > loadBest(radius, mode, difficulty))
+    set(bestKey(radius, mode, difficulty), String(best));
 }
 
 export function loadPrefs() {

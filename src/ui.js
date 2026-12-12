@@ -70,6 +70,8 @@ export class UI {
       actions: $('ov-actions'),
       scorePanel: $('score-panel'),
       classicBadge: $('classic-badge'),
+      diffBadge: $('diff-badge'),
+      diffSelect: $('diff-select'),
       classicBtn: $('btn-classic'),
       themePicker: $('theme-picker'),
       themeBtn: $('btn-theme'),
@@ -108,13 +110,17 @@ export class UI {
 
   /* ---- panels ---- */
 
-  update(state) {
+  update(state, diffCfg = null) {
     const classic = isClassic(state);
     this.el.score.textContent = this.fmt(state.score);
     this.el.best.textContent = this.fmt(state.best);
     this.el.moves.textContent = `moves ${this.fmt(state.moves)}`;
-    const star = state.undos === 0 && state.moves > 0 ? ' ★' : '';
-    this.el.undos.textContent = `undos ${this.fmt(state.undos)}${star}`;
+    if (diffCfg && diffCfg.undoDepth === 0) {
+      this.el.undos.textContent = 'undos off';
+    } else {
+      const star = state.undos === 0 && state.moves > 0 ? ' ★' : '';
+      this.el.undos.textContent = `undos ${this.fmt(state.undos)}${star}`;
+    }
     this.updateTime(state);
     this.el.scorePanel.title = `${this.hexMode ? 'HEX' : 'DEC'} — click to toggle`;
     if (this.el.classicBadge) this.el.classicBadge.hidden = !classic;
@@ -123,6 +129,35 @@ export class UI {
       this.el.classicBtn.classList.toggle('active-mode', classic);
     }
     this.describe(state);
+  }
+
+  initDifficultyPicker(populateSelect, onDifficulty) {
+    this._populateDifficultySelect = populateSelect;
+    this._onDifficulty = onDifficulty;
+    const sel = this.el.diffSelect;
+    if (!sel) return;
+    populateSelect(sel);
+    sel.addEventListener('change', () => {
+      onDifficulty(sel.value);
+    });
+  }
+
+  setDifficulty(info) {
+    if (!info) return;
+    if (this.el.diffSelect && this.el.diffSelect.value !== info.id) {
+      this.el.diffSelect.value = info.id;
+    }
+    if (this.el.diffBadge) {
+      const isNormal = info.id === 'grade-10';
+      this.el.diffBadge.hidden = isNormal;
+      this.el.diffBadge.textContent = info.shortLabel;
+      this.el.diffBadge.title = `Difficulty: ${info.label}`;
+      this.el.diffBadge.setAttribute('aria-label', `Difficulty: ${info.label}`);
+    }
+    const overlaySel = this.el.body?.querySelector('[data-difficulty-select]');
+    if (overlaySel && overlaySel.value !== info.id) {
+      overlaySel.value = info.id;
+    }
   }
 
   updateTime(state) {
@@ -354,7 +389,7 @@ export class UI {
 
   /* ---- welcome & help overlay content ---- */
 
-  welcomeContent({ classic, best, moves, radius, onMode }) {
+  welcomeContent({ classic, best, moves, radius, diffCfg, onMode, onDifficulty }) {
     const frag = document.createDocumentFragment();
 
     const modeGroup = document.createElement('div');
@@ -381,20 +416,51 @@ export class UI {
     modeGroup.append(sigBtn, clsBtn);
     frag.append(modeGroup);
 
+    if (this._populateDifficultySelect && onDifficulty) {
+      const diffRow = document.createElement('div');
+      diffRow.className = 'overlay-diff-row';
+      const lbl = document.createElement('label');
+      lbl.htmlFor = 'welcome-diff-select';
+      lbl.textContent = 'Difficulty';
+      const sel = document.createElement('select');
+      sel.id = 'welcome-diff-select';
+      sel.className = 'btn diff-select';
+      sel.dataset.difficultySelect = 'welcome';
+      this._populateDifficultySelect(sel);
+      if (diffCfg) sel.value = diffCfg.id;
+      sel.addEventListener('change', () => onDifficulty(sel.value));
+      diffRow.append(lbl, sel);
+      frag.append(diffRow);
+    }
+
     const hint = document.createElement('p');
     hint.className = 'welcome-meta';
+    const winVal = diffCfg?.winValue ?? 0x800;
+    const useDecimal = classic || !this.hexMode;
+    const targetText = useDecimal ? String(winVal) : `0x${hex(winVal)}`;
     const modeSummary = classic
-      ? '4×4 square grid · 4 directions · decimal 2048'
-      : `Hex grid r${radius} · 6 directions · hexadecimal 0x800`;
+      ? `4×4 square grid · 4 directions · target ${targetText}`
+      : `Hex grid r${radius} · 6 directions · target ${targetText}`;
+    const diffLabel = diffCfg ? `${diffCfg.shortLabel} · ` : '';
     const bestLabel = best > 0 ? ` · best ${this.fmt(best)}` : '';
     const resumeLabel = moves > 0 ? ` · saved run (${this.fmt(moves)} moves)` : '';
-    hint.textContent = `${modeSummary}${bestLabel}${resumeLabel}`;
+    hint.textContent = `${diffLabel}${modeSummary}${bestLabel}${resumeLabel}`;
     frag.append(hint);
 
     return frag;
   }
 
-  helpContent({ classic, radius, theme, onMode, onRadius, onTheme, onResetDefaults }) {
+  helpContent({
+    classic,
+    radius,
+    theme,
+    diffCfg,
+    onMode,
+    onRadius,
+    onTheme,
+    onDifficulty,
+    onResetDefaults,
+  }) {
     const frag = document.createDocumentFragment();
     const h3 = (txt) => {
       const h = document.createElement('h3');
@@ -407,12 +473,38 @@ export class UI {
       return e;
     };
 
+    const winVal = diffCfg?.winValue ?? 0x800;
+    const highPct = Math.round((diffCfg?.spawnHighChance ?? 0.1) * 100);
+    const thirdPct = Math.round((diffCfg?.spawnThirdChance ?? 0) * 100);
+    const basePct = 100 - highPct - thirdPct;
+    const useDecimal = classic || !this.hexMode;
+    const targetLabel = useDecimal ? String(winVal) : `0x${hex(winVal)}`;
+    const spawnDesc = classic
+      ? thirdPct > 0
+        ? `<code>2</code> (${basePct}%), <code>4</code> (${highPct}%), or <code>8</code> (${thirdPct}%)`
+        : highPct > 0
+          ? `<code>2</code> (${basePct}%) or a <code>4</code> (${highPct}%)`
+          : `<code>2</code> (100%)`
+      : thirdPct > 0
+        ? `<code>1</code> (${basePct}%), <code>2</code> (${highPct}%), or <code>4</code> (${thirdPct}%)`
+        : highPct > 0
+          ? `<code>1</code> (${basePct}%) or a <code>2</code> (${highPct}%)`
+          : `<code>1</code> (100%)`;
+
     if (classic) {
       frag.append(
         p(
           '<b>Classic 2048:</b> Slide tiles in <b>four</b> directions on a standard 4×4 square grid. ' +
             'Equal tiles merge and double: <code>2 4 8 16 32 64 128 256 512 1024 2048</code>. ' +
-            'Build <b class="gold">2048</b> to win. Every move spawns a <code>2</code> (90%) or a <code>4</code> (10%).'
+            `Build <b class="gold">${targetLabel}</b> to win. Every move spawns a ${spawnDesc}.`
+        )
+      );
+    } else if (useDecimal) {
+      frag.append(
+        p(
+          'Slide tiles in <b>six</b> directions. Equal tiles touching along the slide merge and double: ' +
+            '<code>1 2 4 8 16 32 64 128 256 512 1024 2048</code>. ' +
+            `Build <b class="gold">${targetLabel}</b> to win. Every move spawns a ${spawnDesc}.`
         )
       );
     } else {
@@ -420,9 +512,25 @@ export class UI {
         p(
           'Slide tiles in <b>six</b> directions. Equal tiles touching along the slide merge and double. ' +
             'Values are written in <b>hexadecimal</b>: <code>1 2 4 8 10 20 40 80 100 200 400 800</code>. ' +
-            'Build <b class="gold">0x800</b> (2048) to win. Every move spawns a <code>1</code> (90%) or a <code>2</code> (10%).'
+            `Build <b class="gold">${targetLabel}</b> (${winVal}) to win. Every move spawns a ${spawnDesc}.`
         )
       );
+    }
+
+    if (this._populateDifficultySelect && onDifficulty) {
+      frag.append(h3('difficulty'));
+      const diffRow = document.createElement('div');
+      diffRow.className = 'overlay-diff-row';
+      const sel = document.createElement('select');
+      sel.id = 'help-diff-select';
+      sel.className = 'btn diff-select';
+      sel.dataset.difficultySelect = 'help';
+      sel.setAttribute('aria-label', 'Difficulty level');
+      this._populateDifficultySelect(sel);
+      if (diffCfg) sel.value = diffCfg.id;
+      sel.addEventListener('change', () => onDifficulty(sel.value));
+      diffRow.append(sel);
+      frag.append(diffRow);
     }
 
     frag.append(h3('keys'));
@@ -523,10 +631,12 @@ export class UI {
       frag.append(resetWrap);
     }
 
+    const undoNote =
+      diffCfg && diffCfg.undoDepth === 0
+        ? 'Undo is disabled on Insane.'
+        : 'Undo is free but counted; a run with zero undos earns a ★.';
     frag.append(
-      p(
-        '<small>Click the SCORE panel to switch between HEX and DEC. Undo is free but counted; a run with zero undos earns a ★.</small>'
-      )
+      p(`<small>Click the SCORE panel to switch between HEX and DEC. ${undoNote}</small>`)
     );
     return frag;
   }

@@ -192,7 +192,8 @@ kbd {
   min-height: var(--cognotik-safe-top, 0px);
 }
 
-.classic-badge {
+.classic-badge,
+.diff-badge {
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
@@ -206,7 +207,8 @@ kbd {
   text-transform: uppercase;
   white-space: nowrap;
 }
-.classic-badge[hidden] {
+.classic-badge[hidden],
+.diff-badge[hidden] {
   display: none;
 }
 
@@ -715,6 +717,35 @@ button.panel {
   border: 1px solid currentColor;
   border-radius: 4px;
   opacity: 0.55;
+}
+.diff-select {
+  font: inherit;
+  font-size: 13px;
+  padding-right: 12px;
+  max-width: 100%;
+}
+.diff-select option,
+.diff-select optgroup {
+  background: var(--card);
+  color: var(--fg);
+}
+.overlay-diff-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 8px;
+}
+.overlay-diff-row label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.overlay-diff-row .diff-select {
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 6px 10px;
 }
 
 /* on pointer devices the pad fades until you reach for it */

@@ -1,17 +1,17 @@
 // main.js — wiring: load state → render → input loop. The only module that
 // knows about all the others.
 
-import { createGame, move, keepGoing, hex, isClassic } from './game.js';
+import { createGame, move, keepGoing, hex, isClassic, WIN_VALUE } from './game.js';
 import { dir, CLASSIC_SIZE } from './hex.js';
 import { Renderer } from './render.js';
 import { attachInput, buildPad } from './input.js';
 import * as store from './storage.js';
 import { themes as THEME_LIST } from './themes.js';
 import { createThemeSync } from './themeSync.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY, normalizeDifficulty } from './difficultySync.js';
+import { getDifficultyConfig } from './difficultyConfig.js';
 import { UI, RADII } from './ui.js';
 import { createUrlSettings } from './urlSettings.js';
-
-const UNDO_DEPTH = 10;
 
 const parseHexSeed = (raw) => {
   const cleaned = String(raw || '')
@@ -55,12 +55,31 @@ const urlSettings = createUrlSettings({
       parse: parseHexSeed,
       serialize: (v) => (v === null || v === undefined ? null : hex(v >>> 0)),
     },
+    difficulty: {
+      key: 'difficulty',
+      default: DEFAULT_DIFFICULTY,
+      parse: (raw) => normalizeDifficulty(raw),
+      serialize: (v) => (v === DEFAULT_DIFFICULTY ? null : v),
+    },
   },
 });
 
 const rawUrlParams = new URLSearchParams(window.location.search);
 const initialUrl = urlSettings.read();
 const prefs = store.loadPrefs();
+
+let currentDiffInfo = null;
+let currentDiff = getDifficultyConfig(DEFAULT_DIFFICULTY);
+let booted = false;
+
+const difficultySync = createDifficultySync({
+  onApply(info, { source }) {
+    currentDiffInfo = info;
+    currentDiff = getDifficultyConfig(info.id);
+    if (!booted) return;
+    handleDifficultyChange(info, source);
+  },
+});
 
 const urlHasClassicAlias = rawUrlParams.get('mode') === 'classic';
 let activeClassic =
@@ -74,19 +93,28 @@ let activeRadius = rawUrlParams.has('r')
     ? prefs.radius
     : 2;
 
-const defaultHexForMode = (classic) => !classic;
+const defaultHexForMode = (classic) => (classic ? false : currentDiff.defaultHex);
 
 let explicitHexOverride = rawUrlParams.has('base') ? initialUrl.hexScore : null;
 const resolveHexMode = () => {
   if (explicitHexOverride !== null) return explicitHexOverride;
   if (activeClassic) return false;
+  if (!currentDiff.defaultHex) return false;
   return prefs.hexScore !== false;
 };
+
+const shouldUseDecimalTiles = (mode = currentMode()) =>
+  (mode === 'classic' || !currentDiff.defaultHex) && !ui.hexMode;
 
 const bypassWelcome = rawUrlParams.get('autostart') === '1' || rawUrlParams.has('room');
 
 const ui = new UI({ hexMode: resolveHexMode() });
 ui.initThemePicker(setTheme);
+ui.initDifficultyPicker(
+  (selectEl) => difficultySync.populateSelect(selectEl),
+  (nextId) => difficultySync.set(nextId)
+);
+ui.setDifficulty(currentDiffInfo);
 const themeSync = createThemeSync({
   gameId: '0x800',
   themes: THEME_LIST,
@@ -122,6 +150,7 @@ function syncUrl({ seed } = {}) {
     classic: activeClassic,
     radius: activeClassic ? 2 : activeRadius,
     hexScore: baseParam,
+    difficulty: difficultySync.get(),
   };
   if (seed !== undefined) payload.seed = seed;
   urlSettings.write(payload);
@@ -134,15 +163,35 @@ function persist(immediate = false) {
   const save = () => {
     if (!state) return;
     store.saveState(state);
-    store.saveBest(state.radius, state.best, state.mode || 'hex');
+    store.saveBest(state.radius, state.best, state.mode || 'hex', state.difficulty || 'grade-10');
   };
   if (immediate) save();
   else saveTimer = setTimeout(save, 250);
 }
 
 function refresh() {
-  ui.update(state);
-  pad.setUndoEnabled(history.length > 0);
+  ui.update(state, currentDiff);
+  pad.setUndoEnabled(currentDiff.undoDepth > 0 && history.length > 0);
+}
+
+function handleDifficultyChange(info, source) {
+  ui.setDifficulty(info);
+  if (state) persist(true);
+  ui.setHexMode(resolveHexMode());
+  syncUrl({ seed: null });
+  const wasWelcome = ui.overlayKind() === 'welcome';
+  const wasHelp = ui.overlayKind() === 'help';
+  boot(activeClassic ? CLASSIC_SIZE : activeRadius, {
+    mode: currentMode(),
+    openWelcome: wasWelcome,
+  });
+  if (wasHelp) showHelp(true);
+  const targetLabel =
+    activeClassic || !ui.hexMode ? String(currentDiff.winValue) : `0x${hex(currentDiff.winValue)}`;
+  ui.log(`> difficulty: ${info.label} · target ${targetLabel}`);
+  if (source !== 'storage') {
+    ui.announce(`difficulty ${info.label}`);
+  }
 }
 
 /* ---------------- lifecycle ---------------- */
@@ -155,18 +204,28 @@ function boot(radius, { mode = currentMode(), seed = null, openWelcome = false }
 
   const resolvedMode = mode === 'classic' ? 'classic' : 'hex';
   const boardRadius = resolvedMode === 'classic' ? CLASSIC_SIZE : radius;
-  const best = store.loadBest(boardRadius, resolvedMode);
-  const saved = store.loadState(boardRadius, resolvedMode);
+  const diffId = currentDiff.id;
+  const best = store.loadBest(boardRadius, resolvedMode, diffId);
+  const saved = store.loadState(boardRadius, resolvedMode, diffId);
   const canResume = saved && (seed === null || saved.seed === seed);
   state = canResume
     ? saved
-    : createGame({ radius: boardRadius, mode: resolvedMode, seed: seed ?? undefined, best });
+    : createGame({
+        radius: boardRadius,
+        mode: resolvedMode,
+        seed: seed ?? undefined,
+        best,
+        difficulty: diffId,
+        winValue: currentDiff.winValue,
+        spawnHighChance: currentDiff.spawnHighChance,
+        spawnThirdChance: currentDiff.spawnThirdChance,
+      });
   if (state.best < best) state = { ...state, best };
 
   pad.setMode(resolvedMode);
   ui.hideOverlay();
   renderer.render(state);
-  renderer.setDecimalTiles(resolvedMode === 'classic' && !ui.hexMode);
+  renderer.setDecimalTiles(shouldUseDecimalTiles(resolvedMode));
   fit();
   refresh();
   ui.setSeed(state.seed);
@@ -192,11 +251,19 @@ function startNew() {
   pending = null;
   history = [];
   const mode = state.mode || 'hex';
-  state = createGame({ radius: state.radius, mode, best: state.best });
+  state = createGame({
+    radius: state.radius,
+    mode,
+    best: state.best,
+    difficulty: currentDiff.id,
+    winValue: currentDiff.winValue,
+    spawnHighChance: currentDiff.spawnHighChance,
+    spawnThirdChance: currentDiff.spawnThirdChance,
+  });
   syncUrl({ seed: null });
   ui.hideOverlay();
   renderer.render(state);
-  renderer.setDecimalTiles(mode === 'classic' && !ui.hexMode);
+  renderer.setDecimalTiles(shouldUseDecimalTiles(mode));
   refresh();
   ui.setSeed(state.seed);
   ui.log(`> new game · seed 0x${hex(state.seed)}`);
@@ -286,9 +353,13 @@ function resetDefaults() {
   prefs.radius = 2;
   prefs.hexScore = true;
   store.savePrefs(prefs);
-  ui.setHexMode(true);
-  syncUrl({ seed: null });
-  boot(2, { mode: 'hex' });
+  if (difficultySync.get() !== DEFAULT_DIFFICULTY) {
+    difficultySync.set(DEFAULT_DIFFICULTY);
+  } else {
+    ui.setHexMode(true);
+    syncUrl({ seed: null });
+    boot(2, { mode: 'hex' });
+  }
   ui.log('> settings reset to defaults');
 }
 
@@ -313,8 +384,12 @@ function requestMove(dirName) {
     return;
   }
 
-  history.push(state);
-  if (history.length > UNDO_DEPTH) history.shift();
+  if (currentDiff.undoDepth > 0) {
+    history.push(state);
+    if (history.length > currentDiff.undoDepth) history.shift();
+  } else {
+    history = [];
+  }
   state = res.state;
 
   logEvents(d, res);
@@ -336,8 +411,8 @@ function requestMove(dirName) {
 }
 
 function logEvents(d, res) {
-  const classic = isClassic(res.state);
-  const fmtTile = (v) => (classic && !ui.hexMode ? String(v) : `0x${hex(v)}`);
+  const useDec = shouldUseDecimalTiles(res.state.mode || 'hex');
+  const fmtTile = (v) => (useDec ? String(v) : `0x${hex(v)}`);
   const merges = res.events.filter((e) => e.type === 'merge');
   for (const m of merges.slice(-3))
     ui.log(`> merged ${fmtTile(m.from)} + ${fmtTile(m.from)} = ${fmtTile(m.value)}`);
@@ -353,7 +428,7 @@ function logEvents(d, res) {
 }
 
 function undo(force = false) {
-  if (animating || history.length === 0) return;
+  if (animating || currentDiff.undoDepth === 0 || history.length === 0) return;
   if (ui.isOverlayOpen() && !force) return;
   const prev = history.pop();
   state = {
@@ -365,7 +440,7 @@ function undo(force = false) {
   };
   ui.hideOverlay();
   renderer.render(state);
-  renderer.setDecimalTiles(isClassic(state) && !ui.hexMode);
+  renderer.setDecimalTiles(shouldUseDecimalTiles(state.mode || 'hex'));
   refresh();
   ui.log('> undo');
   ui.announce(`undo, score ${ui.fmt(state.score)}`);
@@ -377,19 +452,23 @@ function undo(force = false) {
 function showWelcome() {
   const classic = isClassic(state);
   const hasSavedRun = state.moves > 0 && !state.over;
+  const winVal = state.winValue ?? currentDiff.winValue ?? WIN_VALUE;
+  const targetLabel = classic || !ui.hexMode ? String(winVal) : `0x${hex(winVal)}`;
   ui.showOverlay({
     kind: 'welcome',
     kicker: classic ? 'classic 2048' : 'hex 2048',
     title: classic ? 'Classic 2048' : '0x800',
     sub: classic
-      ? 'Slide tiles on a 4×4 square grid and merge powers of two to build 2048.'
-      : 'Slide hex tiles in six directions and merge powers of two to build 0x800.',
+      ? `Slide tiles on a 4×4 square grid and merge powers of two to build ${targetLabel}.`
+      : `Slide hex tiles in six directions and merge powers of two to build ${targetLabel}.`,
     body: ui.welcomeContent({
       classic,
       best: state.best,
       moves: state.moves,
       radius: activeRadius,
+      diffCfg: currentDiff,
       onMode: (isCls) => switchMode(isCls, { keepWelcome: true }),
+      onDifficulty: (nextId) => difficultySync.set(nextId),
     }),
     buttons: [
       {
@@ -454,7 +533,10 @@ function showPause() {
 
 function showWin() {
   const classic = isClassic(state);
-  const targetLabel = classic ? '2048' : '0x800';
+  const winVal = state.winValue ?? WIN_VALUE;
+  const useDec = classic || !ui.hexMode;
+  const fmtTarget = (v) => (useDec ? String(v) : `0x${hex(v)}`);
+  const targetLabel = fmtTarget(winVal);
   ui.log(`> ${targetLabel} REACHED`);
   ui.announce(`you built ${targetLabel}. you win.`);
   const proceed = () => {
@@ -466,8 +548,8 @@ function showWin() {
     kind: 'win',
     kicker: 'you win',
     title: `${targetLabel} REACHED`,
-    sub: `${classic ? 'Classic 4×4' : '2048'} · ${ui.fmt(state.moves)} moves · ${ui.formatTime(state.elapsedMs)}`,
-    body: `score ${ui.fmt(state.score)}${state.undos === 0 ? ' ★' : ''}\nnext stop: ${classic ? '4096 … 32768' : '0x1000 … 0x8000'}`,
+    sub: `${classic ? 'Classic 4×4' : String(winVal)} · ${ui.fmt(state.moves)} moves · ${ui.formatTime(state.elapsedMs)}`,
+    body: `score ${ui.fmt(state.score)}${state.undos === 0 ? ' ★' : ''}\nnext stop: ${fmtTarget(winVal * 2)} … ${fmtTarget(winVal * 16)}`,
     buttons: [
       {
         label: 'keep going',
@@ -490,7 +572,7 @@ function showGameOver() {
   ui.announce(`game over. board full. score ${ui.fmt(state.score)}`);
   const star = state.undos === 0 ? ' ★' : '';
   const buttons = [{ label: 'new game', key: 'R', primary: true, onClick: startNew }];
-  if (history.length)
+  if (currentDiff.undoDepth > 0 && history.length)
     buttons.push({ label: 'undo last move', key: 'U', onClick: () => undo(true) });
   buttons.push({ label: 'change mode', onClick: () => showWelcome() });
   ui.showOverlay({
@@ -523,9 +605,11 @@ function showHelp(forceOpen = false) {
       classic: activeClassic,
       radius: activeRadius,
       theme: themeSync.getChoice(),
+      diffCfg: currentDiff,
       onMode: (isCls) => switchMode(isCls, { keepHelp: true }),
       onRadius: switchRadius,
       onTheme: setTheme,
+      onDifficulty: (nextId) => difficultySync.set(nextId),
       onResetDefaults: () => {
         resetDefaults();
         showHelp(true);
@@ -582,7 +666,7 @@ document.getElementById('score-panel').addEventListener('click', () => {
     prefs.hexScore = nextHex;
     store.savePrefs(prefs);
   }
-  renderer.setDecimalTiles(activeClassic && !nextHex);
+  renderer.setDecimalTiles(shouldUseDecimalTiles());
   syncUrl();
   refresh();
   ui.log(`> display: ${ui.hexMode ? 'HEX' : 'DEC'}`);
@@ -595,6 +679,10 @@ document.getElementById('btn-help').addEventListener('click', () => showHelp());
 
 urlSettings.onNavigate((next) => {
   const params = new URLSearchParams(window.location.search);
+  if (next.difficulty !== difficultySync.get()) {
+    difficultySync.set(next.difficulty);
+    return;
+  }
   const nextClassic = next.classic || params.get('mode') === 'classic';
   if (nextClassic !== activeClassic) {
     activeClassic = nextClassic;
@@ -608,7 +696,7 @@ urlSettings.onNavigate((next) => {
   const desiredHex = params.has('base') ? next.hexScore : defaultHexForMode(activeClassic);
   if (desiredHex !== null && desiredHex !== ui.hexMode) {
     ui.setHexMode(desiredHex);
-    renderer.setDecimalTiles(activeClassic && !desiredHex);
+    renderer.setDecimalTiles(shouldUseDecimalTiles());
     refresh();
   }
   if (
@@ -636,6 +724,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', () => persist(true));
 
 syncUrl({ seed: initialUrl.seed });
+booted = true;
 boot(activeClassic ? CLASSIC_SIZE : activeRadius, {
   mode: currentMode(),
   seed: initialUrl.seed,
