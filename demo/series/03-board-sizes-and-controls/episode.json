@@ -3,7 +3,7 @@
   "slug": "03-board-sizes-and-controls",
   "title": "Episode 3 — Board Sizes, Help & Linkable Presets",
   "projectName": "0x800",
-  "generatedAt": "2026-12-10T18:46:22.354Z",
+  "generatedAt": "2026-12-14T11:21:21.794Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -58,7 +58,7 @@
           "alt": "Linkable URL preset (?r=2&base=dec&seed=800) restoring board size, decimal base, and seed."
         }
       ],
-      "durationMs": 73252
+      "durationMs": 73338
     }
   ]
 }

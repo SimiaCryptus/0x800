@@ -3,8 +3,8 @@
   "slug": "03-board-sizes-and-controls",
   "title": "Episode 3 — Board Sizes, Help & Linkable Presets",
   "projectName": "0x800",
-  "generatedAt": "2026-12-10T18:46:22.353Z",
-  "clockOriginEpochMs": 1796928301342,
+  "generatedAt": "2026-12-14T11:21:21.792Z",
+  "clockOriginEpochMs": 1797247202314,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -18,21 +18,21 @@
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2512,
-      "durationMs": 2510,
+      "startMs": 9,
+      "endMs": 2550,
+      "durationMs": 2541,
       "label": "Board Sizes & Linkable Presets"
     },
     "gameplay": {
-      "startMs": 2512,
-      "endMs": 69302,
-      "durationMs": 66790,
+      "startMs": 2550,
+      "endMs": 69341,
+      "durationMs": 66791,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 69302,
-      "endMs": 73183,
-      "durationMs": 3881,
+      "startMs": 69341,
+      "endMs": 73227,
+      "durationMs": 3886,
       "label": "Explore 0x800"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Help overlay, r1–r4 board sizes, and linkable URL presets",
         "status": "passed",
         "startMs": 0,
-        "endMs": 73184,
-        "durationMs": 73252
+        "endMs": 73230,
+        "durationMs": 73338
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Board Sizes & Linkable Presets",
-      "startMs": 2,
-      "endMs": 2512,
+      "startMs": 9,
+      "endMs": 2550,
       "box": {
         "x": 165.1,
         "y": 326.1,
@@ -65,17 +65,21 @@
         "badge": "Episode 3",
         "title": "Board Sizes & Linkable Presets",
         "subtitle": "From 7-cell micro-puzzles to 61-cell marathons, plus shareable URL seeds.",
-        "commands": ["Help (?)", "r1 · r2 · r3 · r4", "?r=2&base=dec&seed=800"],
+        "commands": [
+          "Help (?)",
+          "r1 · r2 · r3 · r4",
+          "?r=2&base=dec&seed=800"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2510
+      "durationMs": 2541
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2675,
-      "endMs": 12995,
+      "startMs": 2822,
+      "endMs": 13142,
       "durationMs": 10320,
       "data": {
         "cueIndex": 1,
@@ -88,23 +92,23 @@
     {
       "kind": "click",
       "label": "btn-help",
-      "startMs": 3424,
-      "endMs": 3819,
+      "startMs": 3813,
+      "endMs": 4254,
       "point": {
-        "x": 1097.2,
-        "y": 335.6,
-        "normX": 0.762,
-        "normY": 0.3356
+        "x": 1143.5,
+        "y": 389.6,
+        "normX": 0.7941,
+        "normY": 0.3896
       },
       "box": {
-        "x": 1055.6,
-        "y": 315.6,
+        "x": 1101.9,
+        "y": 367.6,
         "width": 83.2,
-        "height": 40,
-        "normX": 0.7331,
-        "normY": 0.3156,
+        "height": 44,
+        "normX": 0.7652,
+        "normY": 0.3676,
         "normWidth": 0.0578,
-        "normHeight": 0.04
+        "normHeight": 0.044
       },
       "target": {
         "tag": "button",
@@ -114,16 +118,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2675
+        "glideStartMs": 2823
       },
       "id": 3,
-      "durationMs": 395
+      "durationMs": 441
     },
     {
       "kind": "screenshot",
       "label": "help-overlay",
-      "startMs": 13465,
-      "endMs": 13634,
+      "startMs": 13617,
+      "endMs": 13789,
       "data": {
         "slug": "help-overlay",
         "narrative": "Help overlay displaying the hexagonal key diagram, board-size selectors, and theme chips.",
@@ -131,13 +135,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 169
+      "durationMs": 172
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13634,
-      "endMs": 25954,
+      "startMs": 13789,
+      "endMs": 26109,
       "durationMs": 12320,
       "data": {
         "cueIndex": 2,
@@ -150,23 +154,23 @@
     {
       "kind": "click",
       "label": "r1 · 7 cells",
-      "startMs": 14590,
-      "endMs": 14990,
+      "startMs": 14727,
+      "endMs": 15112,
       "point": {
         "x": 433.2,
-        "y": 541.8,
+        "y": 707.2,
         "normX": 0.3008,
-        "normY": 0.5418
+        "normY": 0.7072
       },
       "box": {
         "x": 377,
-        "y": 524.8,
+        "y": 687.2,
         "width": 112.4,
-        "height": 34,
+        "height": 40,
         "normX": 0.2618,
-        "normY": 0.5248,
+        "normY": 0.6872,
         "normWidth": 0.0781,
-        "normHeight": 0.034
+        "normHeight": 0.04
       },
       "target": {
         "tag": "button",
@@ -175,49 +179,49 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13634
+        "glideStartMs": 13789
       },
       "id": 6,
-      "durationMs": 400
+      "durationMs": 385
     },
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 15049,
-      "endMs": 15245,
+      "startMs": 15160,
+      "endMs": 15359,
       "data": {
         "key": "KeyD"
       },
       "id": 7,
-      "durationMs": 196
+      "durationMs": 199
     },
     {
       "kind": "key",
       "label": "KeyC",
-      "startMs": 15535,
-      "endMs": 15733,
+      "startMs": 15646,
+      "endMs": 15839,
       "data": {
         "key": "KeyC"
       },
       "id": 8,
-      "durationMs": 198
+      "durationMs": 193
     },
     {
       "kind": "key",
       "label": "KeyA",
-      "startMs": 16020,
-      "endMs": 16215,
+      "startMs": 16127,
+      "endMs": 16324,
       "data": {
         "key": "KeyA"
       },
       "id": 9,
-      "durationMs": 195
+      "durationMs": 197
     },
     {
       "kind": "screenshot",
       "label": "radius-1-micro",
-      "startMs": 26427,
-      "endMs": 26614,
+      "startMs": 26581,
+      "endMs": 26774,
       "data": {
         "slug": "radius-1-micro",
         "narrative": "Radius-1 micro-board (7 cells) for rapid, high-tension hexagonal puzzles.",
@@ -225,13 +229,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 187
+      "durationMs": 193
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 26614,
-      "endMs": 39254,
+      "startMs": 26774,
+      "endMs": 39414,
       "durationMs": 12640,
       "data": {
         "cueIndex": 3,
@@ -244,23 +248,23 @@
     {
       "kind": "click",
       "label": "btn-help",
-      "startMs": 27270,
-      "endMs": 27534,
+      "startMs": 27428,
+      "endMs": 27690,
       "point": {
-        "x": 1097.2,
-        "y": 335.6,
-        "normX": 0.762,
-        "normY": 0.3356
+        "x": 1143.5,
+        "y": 389.6,
+        "normX": 0.7941,
+        "normY": 0.3896
       },
       "box": {
-        "x": 1055.6,
-        "y": 315.6,
+        "x": 1101.9,
+        "y": 367.6,
         "width": 83.2,
-        "height": 40,
-        "normX": 0.7331,
-        "normY": 0.3156,
+        "height": 44,
+        "normX": 0.7652,
+        "normY": 0.3676,
         "normWidth": 0.0578,
-        "normHeight": 0.04
+        "normHeight": 0.044
       },
       "target": {
         "tag": "button",
@@ -270,31 +274,31 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26615
+        "glideStartMs": 26775
       },
       "id": 12,
-      "durationMs": 264
+      "durationMs": 262
     },
     {
       "kind": "click",
       "label": "r3 · 37 cells",
-      "startMs": 28539,
-      "endMs": 28943,
+      "startMs": 28632,
+      "endMs": 29015,
       "point": {
         "x": 436.8,
-        "y": 581.8,
+        "y": 753.2,
         "normX": 0.3033,
-        "normY": 0.5818
+        "normY": 0.7532
       },
       "box": {
-        "x": 376.7,
-        "y": 564.8,
-        "width": 119.8,
-        "height": 34.1,
-        "normX": 0.2616,
-        "normY": 0.5648,
-        "normWidth": 0.0832,
-        "normHeight": 0.0341
+        "x": 377,
+        "y": 733.2,
+        "width": 119.6,
+        "height": 40,
+        "normX": 0.2618,
+        "normY": 0.7332,
+        "normWidth": 0.0831,
+        "normHeight": 0.04
       },
       "target": {
         "tag": "button",
@@ -303,38 +307,38 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27542
+        "glideStartMs": 27699
       },
       "id": 13,
-      "durationMs": 404
+      "durationMs": 383
     },
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 29018,
-      "endMs": 29214,
+      "startMs": 29101,
+      "endMs": 29296,
       "data": {
         "key": "KeyD"
       },
       "id": 14,
-      "durationMs": 196
+      "durationMs": 195
     },
     {
       "kind": "key",
       "label": "KeyE",
-      "startMs": 29500,
-      "endMs": 29699,
+      "startMs": 29584,
+      "endMs": 29787,
       "data": {
         "key": "KeyE"
       },
       "id": 15,
-      "durationMs": 199
+      "durationMs": 203
     },
     {
       "kind": "screenshot",
       "label": "radius-3-board",
-      "startMs": 39717,
-      "endMs": 39909,
+      "startMs": 39879,
+      "endMs": 40038,
       "data": {
         "slug": "radius-3-board",
         "narrative": "Radius-3 board (37 cells) offering room for high-tier hex chains.",
@@ -342,28 +346,28 @@
         "index": 3
       },
       "id": 16,
-      "durationMs": 192
+      "durationMs": 159
     },
     {
       "kind": "click",
       "label": "btn-help",
-      "startMs": 40590,
-      "endMs": 40839,
+      "startMs": 40729,
+      "endMs": 40986,
       "point": {
-        "x": 1097.2,
-        "y": 335.6,
-        "normX": 0.762,
-        "normY": 0.3356
+        "x": 1143.5,
+        "y": 389.6,
+        "normX": 0.7941,
+        "normY": 0.3896
       },
       "box": {
-        "x": 1055.6,
-        "y": 315.6,
+        "x": 1101.9,
+        "y": 367.6,
         "width": 83.2,
-        "height": 40,
-        "normX": 0.7331,
-        "normY": 0.3156,
+        "height": 44,
+        "normX": 0.7652,
+        "normY": 0.3676,
         "normWidth": 0.0578,
-        "normHeight": 0.04
+        "normHeight": 0.044
       },
       "target": {
         "tag": "button",
@@ -373,31 +377,31 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 39909
+        "glideStartMs": 40038
       },
       "id": 17,
-      "durationMs": 249
+      "durationMs": 257
     },
     {
       "kind": "click",
       "label": "r4 · 61 cells",
-      "startMs": 41922,
-      "endMs": 42342,
+      "startMs": 42010,
+      "endMs": 42407,
       "point": {
         "x": 562.4,
-        "y": 581.8,
+        "y": 753.2,
         "normX": 0.3906,
-        "normY": 0.5818
+        "normY": 0.7532
       },
       "box": {
         "x": 502.5,
-        "y": 564.8,
-        "width": 119.8,
-        "height": 34.1,
-        "normX": 0.349,
-        "normY": 0.5648,
-        "normWidth": 0.0832,
-        "normHeight": 0.0341
+        "y": 733.8,
+        "width": 120,
+        "height": 40.1,
+        "normX": 0.3489,
+        "normY": 0.7338,
+        "normWidth": 0.0833,
+        "normHeight": 0.0401
       },
       "target": {
         "tag": "button",
@@ -406,16 +410,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40852
+        "glideStartMs": 40994
       },
       "id": 18,
-      "durationMs": 420
+      "durationMs": 397
     },
     {
       "kind": "key",
       "label": "KeyC",
-      "startMs": 42418,
-      "endMs": 42611,
+      "startMs": 42467,
+      "endMs": 42660,
       "data": {
         "key": "KeyC"
       },
@@ -425,8 +429,8 @@
     {
       "kind": "screenshot",
       "label": "radius-4-board",
-      "startMs": 42912,
-      "endMs": 43081,
+      "startMs": 42958,
+      "endMs": 43146,
       "data": {
         "slug": "radius-4-board",
         "narrative": "Radius-4 grand hexagon (61 cells) with automatic responsive hex-size scaling.",
@@ -434,13 +438,13 @@
         "index": 4
       },
       "id": 20,
-      "durationMs": 169
+      "durationMs": 188
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 43081,
-      "endMs": 55241,
+      "startMs": 43146,
+      "endMs": 55306,
       "durationMs": 12160,
       "data": {
         "cueIndex": 4,
@@ -453,30 +457,30 @@
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 43240,
-      "endMs": 43435,
+      "startMs": 43347,
+      "endMs": 43536,
       "data": {
         "key": "KeyD"
       },
       "id": 22,
-      "durationMs": 195
+      "durationMs": 189
     },
     {
       "kind": "key",
       "label": "KeyC",
-      "startMs": 43722,
-      "endMs": 43919,
+      "startMs": 43822,
+      "endMs": 44012,
       "data": {
         "key": "KeyC"
       },
       "id": 23,
-      "durationMs": 197
+      "durationMs": 190
     },
     {
       "kind": "screenshot",
       "label": "url-preset",
-      "startMs": 55711,
-      "endMs": 55873,
+      "startMs": 55785,
+      "endMs": 55897,
       "data": {
         "slug": "url-preset",
         "narrative": "Linkable URL preset (?r=2&base=dec&seed=800) restoring board size, decimal base, and seed.",
@@ -484,13 +488,13 @@
         "index": 5
       },
       "id": 24,
-      "durationMs": 162
+      "durationMs": 112
     },
     {
       "kind": "key",
       "label": "Escape",
-      "startMs": 55873,
-      "endMs": 55878,
+      "startMs": 55897,
+      "endMs": 55902,
       "data": {
         "key": "Escape"
       },
@@ -500,8 +504,8 @@
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 55878,
-      "endMs": 68838,
+      "startMs": 55902,
+      "endMs": 68862,
       "durationMs": 12960,
       "data": {
         "cueIndex": 5,
@@ -514,8 +518,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore 0x800",
-      "startMs": 69302,
-      "endMs": 73183,
+      "startMs": 69341,
+      "endMs": 73227,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -532,18 +536,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "mainMenu",
         "qrBox": {
-          "x": 949.5,
-          "y": 373.2,
-          "width": 253.2,
-          "height": 279.9,
-          "normX": 0.6593,
-          "normY": 0.3732,
-          "normWidth": 0.1758,
-          "normHeight": 0.2799
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
         }
       },
       "id": 27,
-      "durationMs": 3881
+      "durationMs": 3886
     }
   ]
 }
