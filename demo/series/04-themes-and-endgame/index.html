@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Episode 4 — ThemeCAD Palettes &amp; The 0x800 Endgame</title>
+  <meta name="demo-duration" content="66.3s" />
+  <meta name="demo-tts-provider" content="elevenlabs" />
+  <meta name="demo-cue-count" content="5" />
   <meta name="demo-timeline" content="timeline.json" />
   <link rel="stylesheet" href="../../themes.css" />
   <link rel="stylesheet" href="../../demo.css" />
@@ -17,16 +20,25 @@
       </div>
       <h1>Episode 4 — ThemeCAD Palettes &amp; The 0x800 Endgame</h1>
       <ul class="meta-list">
-        <li><strong>Generated:</strong> 2026-12-17T02:25:19.224Z</li>
-        <li><strong>Tests:</strong> 0/1 passed, 1 failed</li>
-        <li><strong>Screenshots:</strong> 3</li>
+        <li><strong>Generated:</strong> 2026-12-17T12:44:41.738Z</li>
+        <li><strong>Tests:</strong> 1/1 passed</li>
+        <li><strong>Screenshots:</strong> 5</li>
         <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (66.3s, 5 cues via <code>elevenlabs</code>)</li>
+        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
       </ul>
     </div>
   </header>
   <main>
+    <section class="video-section">
+      <h2>Narrated Video</h2>
+      <video class="video-player" controls preload="metadata" src="video.mp4">
+        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+      </video>
+      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
+    </section>
     <section class="report-section">
-      <h2>1. Episode 4: ThemeCAD theme switching, 0x800 victory merge &amp; game-over stats <span class="status-badge failed">FAIL (56.4s)</span></h2>
+      <h2>1. Episode 4: ThemeCAD theme switching, 0x800 victory merge &amp; game-over stats <span class="status-badge passed">PASS (66.0s)</span></h2>
         <figure class="screenshot-card">
           <figcaption>Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400.</figcaption>
           <img src="screenshots/01-rich-board-mainmenu.png" alt="Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400." loading="lazy" />
@@ -38,6 +50,14 @@
         <figure class="screenshot-card">
           <figcaption>Synthwave dark neon palette with luminous OKLCH accents.</figcaption>
           <img src="screenshots/03-theme-synthwave.png" alt="Synthwave dark neon palette with luminous OKLCH accents." loading="lazy" />
+        </figure>
+        <figure class="screenshot-card">
+          <figcaption>Merging 0x400 + 0x400 triggers the golden 0x800 REACHED victory overlay with purity star.</figcaption>
+          <img src="screenshots/04-victory-0x800.png" alt="Merging 0x400 + 0x400 triggers the golden 0x800 REACHED victory overlay with purity star." loading="lazy" />
+        </figure>
+        <figure class="screenshot-card">
+          <figcaption>SEGMENTATION FAULT game-over summary with full telemetry and Undo Last Move recovery.</figcaption>
+          <img src="screenshots/05-segmentation-fault.png" alt="SEGMENTATION FAULT game-over summary with full telemetry and Undo Last Move recovery." loading="lazy" />
         </figure>
     </section>
   </main>

@@ -3,36 +3,45 @@
   "slug": "02-six-directions-and-undo",
   "title": "Episode 2 — Six Directions, Swipes & Undo",
   "projectName": "0x800",
-  "generatedAt": "2026-12-17T02:22:58.198Z",
-  "clockOriginEpochMs": 1797474150690,
+  "generatedAt": "2026-12-17T12:42:10.603Z",
+  "clockOriginEpochMs": 1797511256758,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 27508
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 68520,
+    "rawVideoDurationMs": 68000
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2552,
-      "durationMs": 2543,
+      "startMs": 1,
+      "endMs": 2499,
+      "durationMs": 2498,
       "label": "Six Directions, Swipes & Undo"
     },
     "gameplay": {
-      "startMs": 2552,
-      "endMs": 27508,
-      "durationMs": 24956,
+      "startMs": 2499,
+      "endMs": 64150,
+      "durationMs": 61651,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 64150,
+      "endMs": 68030,
+      "durationMs": 3880,
+      "label": "Explore 0x800"
+    },
     "sections": [
       {
         "title": "Episode 2: Six-direction swipes, cascading merges, undo & purity star",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 26875,
-        "durationMs": 26980
+        "endMs": 68032,
+        "durationMs": 68096
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Six Directions, Swipes & Undo",
-      "startMs": 9,
-      "endMs": 2552,
+      "startMs": 1,
+      "endMs": 2499,
       "box": {
-        "x": 164.3,
-        "y": 306.3,
-        "width": 1111.5,
-        "height": 405.6,
-        "normX": 0.1141,
-        "normY": 0.3063,
-        "normWidth": 0.7718,
-        "normHeight": 0.4056
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.7,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 2",
@@ -64,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2543
+      "durationMs": 2498
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2855,
-      "endMs": 14695,
+      "startMs": 3025,
+      "endMs": 14865,
       "durationMs": 11840,
       "data": {
         "cueIndex": 1,
@@ -83,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "purity-star-board",
-      "startMs": 15169,
-      "endMs": 15288,
+      "startMs": 15336,
+      "endMs": 15507,
       "data": {
         "slug": "purity-star-board",
         "narrative": "Mid-game hexagonal board anchored at the eastern corner with the zero-undo purity star (★).",
@@ -92,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 119
+      "durationMs": 171
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 15288,
-      "endMs": 26408,
+      "startMs": 15507,
+      "endMs": 26627,
       "durationMs": 11120,
       "data": {
         "cueIndex": 2,
@@ -111,8 +120,8 @@
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 15844,
-      "endMs": 16482,
+      "startMs": 15920,
+      "endMs": 16680,
       "from": {
         "x": 434,
         "y": 530.6,
@@ -148,16 +157,16 @@
           0.72,
           0.5
         ],
-        "glideStartMs": 15299
+        "glideStartMs": 15517
       },
       "id": 5,
-      "durationMs": 638
+      "durationMs": 760
     },
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 17494,
-      "endMs": 18095,
+      "startMs": 17544,
+      "endMs": 18247,
       "from": {
         "x": 434,
         "y": 530.6,
@@ -193,16 +202,16 @@
           0.72,
           0.5
         ],
-        "glideStartMs": 16943
+        "glideStartMs": 17146
       },
       "id": 6,
-      "durationMs": 601
+      "durationMs": 703
     },
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 19124,
-      "endMs": 19729,
+      "startMs": 19114,
+      "endMs": 19850,
       "from": {
         "x": 464,
         "y": 346.8,
@@ -238,16 +247,16 @@
           0.65,
           0.72
         ],
-        "glideStartMs": 18556
+        "glideStartMs": 18720
       },
       "id": 7,
-      "durationMs": 605
+      "durationMs": 736
     },
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 20578,
-      "endMs": 21114,
+      "startMs": 20700,
+      "endMs": 21417,
       "from": {
         "x": 464,
         "y": 714.4,
@@ -283,10 +292,218 @@
           0.65,
           0.3
         ],
-        "glideStartMs": 20191
+        "glideStartMs": 20317
       },
       "id": 8,
-      "durationMs": 536
+      "durationMs": 717
+    },
+    {
+      "kind": "screenshot",
+      "label": "cascade-merges",
+      "startMs": 27099,
+      "endMs": 27284,
+      "data": {
+        "slug": "cascade-merges",
+        "narrative": "Pointer swipes along horizontal and diagonal axes chain merges up to 0x80.",
+        "imageRelPath": "screenshots/02-cascade-merges.png",
+        "index": 2
+      },
+      "id": 9,
+      "durationMs": 185
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 27284,
+      "endMs": 39444,
+      "durationMs": 12160,
+      "data": {
+        "cueIndex": 3,
+        "text": "Made a risky slide or pulled your anchor tile out of its corner? Press U or tap the center undo button to step back up to ten moves — undos are free, though using one clears the purity star.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "key",
+      "label": "KeyA",
+      "startMs": 27284,
+      "endMs": 27485,
+      "data": {
+        "key": "KeyA"
+      },
+      "id": 11,
+      "durationMs": 201
+    },
+    {
+      "kind": "click",
+      "label": "undo last move",
+      "startMs": 28776,
+      "endMs": 29146,
+      "point": {
+        "x": 1036,
+        "y": 225.9,
+        "normX": 0.7194,
+        "normY": 0.2259
+      },
+      "box": {
+        "x": 1012,
+        "y": 198.4,
+        "width": 48,
+        "height": 55,
+        "normX": 0.7028,
+        "normY": 0.1984,
+        "normWidth": 0.0333,
+        "normHeight": 0.055
+      },
+      "target": {
+        "tag": "button",
+        "className": "undo",
+        "ariaLabel": "undo last move",
+        "text": "↶ U"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28081
+      },
+      "id": 12,
+      "durationMs": 370
+    },
+    {
+      "kind": "screenshot",
+      "label": "after-undo",
+      "startMs": 39921,
+      "endMs": 40099,
+      "data": {
+        "slug": "after-undo",
+        "narrative": "Rewinding a risky slide with Undo restores the previous board and updates the undo counter.",
+        "imageRelPath": "screenshots/03-after-undo.png",
+        "index": 3
+      },
+      "id": 13,
+      "durationMs": 178
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 40099,
+      "endMs": 51059,
+      "durationMs": 10960,
+      "data": {
+        "cueIndex": 4,
+        "text": "Once you have points on the board, pressing R or clicking new game opens a confirmation guard so an accidental tap never wipes a strong run. Press Escape to jump right back in.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "btn-new",
+      "startMs": 40803,
+      "endMs": 41177,
+      "point": {
+        "x": 1036.7,
+        "y": 389.6,
+        "normX": 0.7199,
+        "normY": 0.3896
+      },
+      "box": {
+        "x": 979.5,
+        "y": 367.6,
+        "width": 114.4,
+        "height": 44,
+        "normX": 0.6802,
+        "normY": 0.3676,
+        "normWidth": 0.0795,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-new",
+        "className": "btn",
+        "text": "new game R"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40099
+      },
+      "id": 15,
+      "durationMs": 374
+    },
+    {
+      "kind": "screenshot",
+      "label": "confirm-new-game",
+      "startMs": 51526,
+      "endMs": 51690,
+      "data": {
+        "slug": "confirm-new-game",
+        "narrative": "New-game confirmation dialog protects active runs from accidental resets.",
+        "imageRelPath": "screenshots/04-confirm-new-game.png",
+        "index": 4
+      },
+      "id": 16,
+      "durationMs": 164
+    },
+    {
+      "kind": "key",
+      "label": "Escape",
+      "startMs": 51690,
+      "endMs": 51904,
+      "data": {
+        "key": "Escape"
+      },
+      "id": 17,
+      "durationMs": 214
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 51917,
+      "endMs": 63677,
+      "durationMs": 11760,
+      "data": {
+        "cueIndex": 5,
+        "text": "With six directions, tactile swipes, and ten-move undo history, every turn stays fast and forgiving. Next, let's explore all four board sizes and linkable URL presets.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 18
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore 0x800",
+      "startMs": 64150,
+      "endMs": 68030,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore 0x800",
+        "repoUrl": "https://games.cognotik.com/games/0x800/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 19,
+      "durationMs": 3880
     }
   ]
 }
