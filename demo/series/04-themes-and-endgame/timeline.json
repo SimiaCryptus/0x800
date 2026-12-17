@@ -3,26 +3,26 @@
   "slug": "04-themes-and-endgame",
   "title": "Episode 4 — ThemeCAD Palettes & The 0x800 Endgame",
   "projectName": "0x800",
-  "generatedAt": "2026-12-14T11:22:22.558Z",
-  "clockOriginEpochMs": 1797247281902,
+  "generatedAt": "2026-12-17T02:25:19.223Z",
+  "clockOriginEpochMs": 1797474258854,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 60656
+    "durationMs": 60369
   },
   "segments": {
     "introSplash": {
-      "startMs": 5,
-      "endMs": 2524,
-      "durationMs": 2519,
+      "startMs": 1,
+      "endMs": 2505,
+      "durationMs": 2504,
       "label": "ThemeCAD Palettes & Endgame"
     },
     "gameplay": {
-      "startMs": 2524,
-      "endMs": 60656,
-      "durationMs": 58132,
+      "startMs": 2505,
+      "endMs": 60369,
+      "durationMs": 57864,
       "label": "gameplay"
     },
     "outroSplash": null,
@@ -31,8 +31,8 @@
         "title": "Episode 4: ThemeCAD theme switching, 0x800 victory merge & game-over stats",
         "status": "failed",
         "startMs": 0,
-        "endMs": 56473,
-        "durationMs": 56543
+        "endMs": 56325,
+        "durationMs": 56394
       }
     ]
   },
@@ -40,8 +40,8 @@
     {
       "kind": "splash_intro",
       "label": "ThemeCAD Palettes & Endgame",
-      "startMs": 5,
-      "endMs": 2524,
+      "startMs": 1,
+      "endMs": 2505,
       "box": {
         "x": 166.1,
         "y": 311,
@@ -64,13 +64,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2519
+      "durationMs": 2504
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2855,
-      "endMs": 11735,
+      "startMs": 2774,
+      "endMs": 11654,
       "durationMs": 8880,
       "data": {
         "cueIndex": 1,
@@ -83,8 +83,8 @@
     {
       "kind": "screenshot",
       "label": "rich-board-mainmenu",
-      "startMs": 12199,
-      "endMs": 12316,
+      "startMs": 12122,
+      "endMs": 12244,
       "data": {
         "slug": "rich-board-mainmenu",
         "narrative": "Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400.",
@@ -92,13 +92,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 117
+      "durationMs": 122
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12316,
-      "endMs": 22636,
+      "startMs": 12244,
+      "endMs": 22564,
       "durationMs": 10320,
       "data": {
         "cueIndex": 2,
@@ -111,8 +111,8 @@
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 13190,
-      "endMs": 13505,
+      "startMs": 13091,
+      "endMs": 13401,
       "point": {
         "x": 1036,
         "y": 441.6,
@@ -138,16 +138,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12316
+        "glideStartMs": 12244
       },
       "id": 5,
-      "durationMs": 315
+      "durationMs": 310
     },
     {
       "kind": "click",
       "label": "New Game",
-      "startMs": 14507,
-      "endMs": 14889,
+      "startMs": 14378,
+      "endMs": 14802,
       "point": {
         "x": 1032.4,
         "y": 128.8,
@@ -172,16 +172,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13514
+        "glideStartMs": 13409
       },
       "id": 6,
-      "durationMs": 382
+      "durationMs": 424
     },
     {
       "kind": "screenshot",
       "label": "theme-newgame",
-      "startMs": 15815,
-      "endMs": 15978,
+      "startMs": 15730,
+      "endMs": 15891,
       "data": {
         "slug": "theme-newgame",
         "narrative": "New Game light paper theme preserving legibility across every hex power.",
@@ -189,13 +189,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 163
+      "durationMs": 161
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 16889,
-      "endMs": 17189,
+      "startMs": 16811,
+      "endMs": 17123,
       "point": {
         "x": 1036,
         "y": 441.6,
@@ -221,16 +221,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15978
+        "glideStartMs": 15891
       },
       "id": 8,
-      "durationMs": 300
+      "durationMs": 312
     },
     {
       "kind": "click",
       "label": "Synthwave",
-      "startMs": 18213,
-      "endMs": 18593,
+      "startMs": 18142,
+      "endMs": 18529,
       "point": {
         "x": 1028.5,
         "y": 369.4,
@@ -255,16 +255,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 17197
+        "glideStartMs": 17133
       },
       "id": 9,
-      "durationMs": 380
+      "durationMs": 387
     },
     {
       "kind": "screenshot",
       "label": "theme-synthwave",
-      "startMs": 19516,
-      "endMs": 19665,
+      "startMs": 19455,
+      "endMs": 19608,
       "data": {
         "slug": "theme-synthwave",
         "narrative": "Synthwave dark neon palette with luminous OKLCH accents.",
@@ -272,13 +272,13 @@
         "index": 3
       },
       "id": 10,
-      "durationMs": 149
+      "durationMs": 153
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 20613,
-      "endMs": 20867,
+      "startMs": 20517,
+      "endMs": 20821,
       "point": {
         "x": 1036,
         "y": 441.6,
@@ -304,16 +304,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 19665
+        "glideStartMs": 19608
       },
       "id": 11,
-      "durationMs": 254
+      "durationMs": 304
     },
     {
       "kind": "click",
       "label": "Hardcore Mode",
-      "startMs": 21900,
-      "endMs": 22284,
+      "startMs": 21775,
+      "endMs": 22151,
       "point": {
         "x": 1032.4,
         "y": 389.8,
@@ -338,16 +338,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 20874
+        "glideStartMs": 20828
       },
       "id": 12,
-      "durationMs": 384
+      "durationMs": 376
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 24006,
-      "endMs": 24312,
+      "startMs": 23885,
+      "endMs": 24193,
       "point": {
         "x": 1036,
         "y": 493.6,
@@ -373,16 +373,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23100
+        "glideStartMs": 23021
       },
       "id": 13,
-      "durationMs": 306
+      "durationMs": 308
     },
     {
       "kind": "click",
       "label": "Hydro Zone",
-      "startMs": 25284,
-      "endMs": 25666,
+      "startMs": 25134,
+      "endMs": 25514,
       "point": {
         "x": 1049,
         "y": 287.8,
@@ -407,16 +407,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24321
+        "glideStartMs": 24200
       },
       "id": 14,
-      "durationMs": 382
+      "durationMs": 380
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 25979,
-      "endMs": 40139,
+      "startMs": 25823,
+      "endMs": 39983,
       "durationMs": 14160,
       "data": {
         "cueIndex": 3,
@@ -429,13 +429,13 @@
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 25979,
-      "endMs": 26170,
+      "startMs": 25823,
+      "endMs": 26013,
       "data": {
         "key": "KeyD"
       },
       "id": 16,
-      "durationMs": 191
+      "durationMs": 190
     }
   ]
 }

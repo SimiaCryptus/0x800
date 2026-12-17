@@ -3,36 +3,45 @@
   "slug": "01-hex-basics",
   "title": "Episode 1 — Hexagonal Basics & Core Loop",
   "projectName": "0x800",
-  "generatedAt": "2026-12-14T11:19:32.574Z",
-  "clockOriginEpochMs": 1797247139291,
+  "generatedAt": "2026-12-17T10:55:53.483Z",
+  "clockOriginEpochMs": 1797504876389,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 33283
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 71400,
+    "rawVideoDurationMs": 70880
   },
   "segments": {
     "introSplash": {
-      "startMs": 11,
-      "endMs": 2551,
-      "durationMs": 2540,
+      "startMs": 9,
+      "endMs": 2557,
+      "durationMs": 2548,
       "label": "Hexagonal Basics & Core Loop"
     },
     "gameplay": {
-      "startMs": 2551,
-      "endMs": 33283,
-      "durationMs": 30732,
+      "startMs": 2557,
+      "endMs": 67081,
+      "durationMs": 64524,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 67081,
+      "endMs": 70952,
+      "durationMs": 3871,
+      "label": "Explore 0x800"
+    },
     "sections": [
       {
         "title": "Episode 1: Hexagonal basics, keyboard & pad controls, and HEX/DEC toggle",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 30446,
-        "durationMs": 30570
+        "endMs": 70955,
+        "durationMs": 71060
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Hexagonal Basics & Core Loop",
-      "startMs": 11,
-      "endMs": 2551,
+      "startMs": 9,
+      "endMs": 2557,
       "box": {
-        "x": 165.1,
-        "y": 326.1,
-        "width": 1109.7,
-        "height": 369.8,
-        "normX": 0.1147,
-        "normY": 0.3261,
-        "normWidth": 0.7706,
-        "normHeight": 0.3698
+        "x": 164.3,
+        "y": 323.9,
+        "width": 1111.5,
+        "height": 370.4,
+        "normX": 0.1141,
+        "normY": 0.3239,
+        "normWidth": 0.7718,
+        "normHeight": 0.3704
       },
       "data": {
         "badge": "Episode 1",
@@ -64,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2540
+      "durationMs": 2548
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2830,
-      "endMs": 13230,
+      "startMs": 3163,
+      "endMs": 13563,
       "durationMs": 10400,
       "data": {
         "cueIndex": 1,
@@ -83,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "opening",
-      "startMs": 13707,
-      "endMs": 13818,
+      "startMs": 14046,
+      "endMs": 14197,
       "data": {
         "slug": "opening",
         "narrative": "Standard radius-2 hexagonal board (19 cells) booted with deterministic seed 0xCAFE.",
@@ -92,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 111
+      "durationMs": 151
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13819,
-      "endMs": 29979,
+      "startMs": 14197,
+      "endMs": 30357,
       "durationMs": 16160,
       "data": {
         "cueIndex": 2,
@@ -111,90 +120,414 @@
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 13819,
-      "endMs": 14012,
+      "startMs": 14197,
+      "endMs": 14399,
       "data": {
         "key": "KeyD"
       },
       "id": 5,
-      "durationMs": 193
+      "durationMs": 202
     },
     {
       "kind": "key",
       "label": "KeyC",
-      "startMs": 14301,
-      "endMs": 14495,
+      "startMs": 14687,
+      "endMs": 14894,
       "data": {
         "key": "KeyC"
       },
       "id": 6,
-      "durationMs": 194
+      "durationMs": 207
     },
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 14786,
-      "endMs": 14976,
+      "startMs": 15186,
+      "endMs": 15388,
       "data": {
         "key": "KeyD"
       },
       "id": 7,
-      "durationMs": 190
+      "durationMs": 202
     },
     {
       "kind": "key",
       "label": "KeyC",
-      "startMs": 15260,
-      "endMs": 15450,
+      "startMs": 15676,
+      "endMs": 15875,
       "data": {
         "key": "KeyC"
       },
       "id": 8,
-      "durationMs": 190
+      "durationMs": 199
     },
     {
       "kind": "key",
       "label": "KeyZ",
-      "startMs": 15736,
-      "endMs": 15931,
+      "startMs": 16164,
+      "endMs": 16364,
       "data": {
         "key": "KeyZ"
       },
       "id": 9,
-      "durationMs": 195
+      "durationMs": 200
     },
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 16218,
-      "endMs": 16409,
+      "startMs": 16655,
+      "endMs": 16854,
       "data": {
         "key": "KeyD"
       },
       "id": 10,
-      "durationMs": 191
+      "durationMs": 199
     },
     {
       "kind": "key",
       "label": "KeyE",
-      "startMs": 16697,
-      "endMs": 16888,
+      "startMs": 17143,
+      "endMs": 17343,
       "data": {
         "key": "KeyE"
       },
       "id": 11,
-      "durationMs": 191
+      "durationMs": 200
     },
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 17175,
-      "endMs": 17367,
+      "startMs": 17634,
+      "endMs": 17836,
       "data": {
         "key": "KeyD"
       },
       "id": 12,
-      "durationMs": 192
+      "durationMs": 202
+    },
+    {
+      "kind": "screenshot",
+      "label": "first-merges",
+      "startMs": 30832,
+      "endMs": 30987,
+      "data": {
+        "slug": "first-merges",
+        "narrative": "After keyboard slides across multiple axes, tiles merge into higher hexadecimal powers.",
+        "imageRelPath": "screenshots/02-first-merges.png",
+        "index": 2
+      },
+      "id": 13,
+      "durationMs": 155
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 30987,
+      "endMs": 41867,
+      "durationMs": 10880,
+      "data": {
+        "cueIndex": 3,
+        "text": "You can also tap the hexagonal control pad right beneath the board. Every move updates the live terminal log, showing each merge and the exact axial coordinates where the next tile spawns.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "move south-east",
+      "startMs": 31682,
+      "endMs": 31920,
+      "point": {
+        "x": 1065,
+        "y": 276.1,
+        "normX": 0.7396,
+        "normY": 0.2761
+      },
+      "box": {
+        "x": 1041,
+        "y": 248.6,
+        "width": 48,
+        "height": 55,
+        "normX": 0.7229,
+        "normY": 0.2486,
+        "normWidth": 0.0333,
+        "normHeight": 0.055
+      },
+      "target": {
+        "tag": "button",
+        "className": "dir",
+        "ariaLabel": "move south-east",
+        "text": "↘ C"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 30988
+      },
+      "id": 15,
+      "durationMs": 238
+    },
+    {
+      "kind": "click",
+      "label": "move east",
+      "startMs": 32934,
+      "endMs": 33165,
+      "point": {
+        "x": 1094,
+        "y": 225.9,
+        "normX": 0.7597,
+        "normY": 0.2259
+      },
+      "box": {
+        "x": 1070,
+        "y": 198.4,
+        "width": 48,
+        "height": 55,
+        "normX": 0.7431,
+        "normY": 0.1984,
+        "normWidth": 0.0333,
+        "normHeight": 0.055
+      },
+      "target": {
+        "tag": "button",
+        "className": "dir",
+        "ariaLabel": "move east",
+        "text": "→ D"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32210
+      },
+      "id": 16,
+      "durationMs": 231
+    },
+    {
+      "kind": "click",
+      "label": "move north-east",
+      "startMs": 34137,
+      "endMs": 34369,
+      "point": {
+        "x": 1065,
+        "y": 175.7,
+        "normX": 0.7396,
+        "normY": 0.1757
+      },
+      "box": {
+        "x": 1041,
+        "y": 148.2,
+        "width": 48,
+        "height": 55,
+        "normX": 0.7229,
+        "normY": 0.1482,
+        "normWidth": 0.0333,
+        "normHeight": 0.055
+      },
+      "target": {
+        "tag": "button",
+        "className": "dir",
+        "ariaLabel": "move north-east",
+        "text": "↗ E"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33454
+      },
+      "id": 17,
+      "durationMs": 232
+    },
+    {
+      "kind": "click",
+      "label": "move south-west",
+      "startMs": 35345,
+      "endMs": 35579,
+      "point": {
+        "x": 1007,
+        "y": 276.1,
+        "normX": 0.6993,
+        "normY": 0.2761
+      },
+      "box": {
+        "x": 983,
+        "y": 248.6,
+        "width": 48,
+        "height": 55,
+        "normX": 0.6826,
+        "normY": 0.2486,
+        "normWidth": 0.0333,
+        "normHeight": 0.055
+      },
+      "target": {
+        "tag": "button",
+        "className": "dir",
+        "ariaLabel": "move south-west",
+        "text": "↙ Z"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34656
+      },
+      "id": 18,
+      "durationMs": 234
+    },
+    {
+      "kind": "screenshot",
+      "label": "pad-and-log",
+      "startMs": 42343,
+      "endMs": 42512,
+      "data": {
+        "slug": "pad-and-log",
+        "narrative": "Hexagonal control pad clicks and live terminal move log tracking merges and spawns.",
+        "imageRelPath": "screenshots/03-pad-and-log.png",
+        "index": 3
+      },
+      "id": 19,
+      "durationMs": 169
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 42512,
+      "endMs": 53632,
+      "durationMs": 11120,
+      "data": {
+        "cueIndex": 4,
+        "text": "Want to check your score in familiar decimal? Click the score panel at the top to flip score, personal best, moves, and undos between hexadecimal and decimal without interrupting your run.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 20
+    },
+    {
+      "kind": "click",
+      "label": "score-panel",
+      "startMs": 43193,
+      "endMs": 43663,
+      "point": {
+        "x": 725,
+        "y": 36.6,
+        "normX": 0.5035,
+        "normY": 0.0366
+      },
+      "box": {
+        "x": 684,
+        "y": 10,
+        "width": 82,
+        "height": 53.2,
+        "normX": 0.475,
+        "normY": 0.01,
+        "normWidth": 0.0569,
+        "normHeight": 0.0532
+      },
+      "target": {
+        "tag": "button",
+        "id": "score-panel",
+        "className": "panel",
+        "ariaLabel": "score, click to toggle hexadecimal or decimal display",
+        "text": "SCORE 0x12 +0x2"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 42512
+      },
+      "id": 21,
+      "durationMs": 470
+    },
+    {
+      "kind": "screenshot",
+      "label": "decimal-toggle",
+      "startMs": 54101,
+      "endMs": 54267,
+      "data": {
+        "slug": "decimal-toggle",
+        "narrative": "Clicking the SCORE panel flips all HUD counters from hexadecimal to decimal on the fly.",
+        "imageRelPath": "screenshots/04-decimal-toggle.png",
+        "index": 4
+      },
+      "id": 22,
+      "durationMs": 166
+    },
+    {
+      "kind": "click",
+      "label": "score-panel",
+      "startMs": 54916,
+      "endMs": 55238,
+      "point": {
+        "x": 725,
+        "y": 36.6,
+        "normX": 0.5035,
+        "normY": 0.0366
+      },
+      "box": {
+        "x": 684,
+        "y": 10,
+        "width": 82,
+        "height": 53.2,
+        "normX": 0.475,
+        "normY": 0.01,
+        "normWidth": 0.0569,
+        "normHeight": 0.0532
+      },
+      "target": {
+        "tag": "button",
+        "id": "score-panel",
+        "className": "panel",
+        "ariaLabel": "score, click to toggle hexadecimal or decimal display",
+        "text": "SCORE 18 +0x2"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 54267
+      },
+      "id": 23,
+      "durationMs": 322
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 55246,
+      "endMs": 66606,
+      "durationMs": 11360,
+      "data": {
+        "cueIndex": 5,
+        "text": "Every run uses a deterministic seed and saves automatically after each move. Next up, we explore all six slide axes, touch swipes, and the forgiving undo system.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 24
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore 0x800",
+      "startMs": 67081,
+      "endMs": 70952,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore 0x800",
+        "repoUrl": "https://games.cognotik.com/games/0x800/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 25,
+      "durationMs": 3871
     }
   ]
 }

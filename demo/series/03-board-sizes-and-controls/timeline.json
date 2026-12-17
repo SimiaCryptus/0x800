@@ -3,8 +3,8 @@
   "slug": "03-board-sizes-and-controls",
   "title": "Episode 3 — Board Sizes, Help & Linkable Presets",
   "projectName": "0x800",
-  "generatedAt": "2026-12-14T11:21:21.792Z",
-  "clockOriginEpochMs": 1797247202314,
+  "generatedAt": "2026-12-17T02:24:18.744Z",
+  "clockOriginEpochMs": 1797474179457,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,25 +13,25 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 73640,
-    "rawVideoDurationMs": 73120
+    "durationMs": 73520,
+    "rawVideoDurationMs": 73000
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2550,
-      "durationMs": 2541,
+      "startMs": 10,
+      "endMs": 2556,
+      "durationMs": 2546,
       "label": "Board Sizes & Linkable Presets"
     },
     "gameplay": {
-      "startMs": 2550,
-      "endMs": 69341,
-      "durationMs": 66791,
+      "startMs": 2556,
+      "endMs": 69218,
+      "durationMs": 66662,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 69341,
-      "endMs": 73227,
+      "startMs": 69218,
+      "endMs": 73104,
       "durationMs": 3886,
       "label": "Explore 0x800"
     },
@@ -40,8 +40,8 @@
         "title": "Episode 3: Help overlay, r1–r4 board sizes, and linkable URL presets",
         "status": "passed",
         "startMs": 0,
-        "endMs": 73230,
-        "durationMs": 73338
+        "endMs": 73106,
+        "durationMs": 73213
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Board Sizes & Linkable Presets",
-      "startMs": 9,
-      "endMs": 2550,
+      "startMs": 10,
+      "endMs": 2556,
       "box": {
         "x": 165.1,
         "y": 326.1,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2541
+      "durationMs": 2546
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2822,
-      "endMs": 13142,
+      "startMs": 2824,
+      "endMs": 13144,
       "durationMs": 10320,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "click",
       "label": "btn-help",
-      "startMs": 3813,
-      "endMs": 4254,
+      "startMs": 3812,
+      "endMs": 4246,
       "point": {
         "x": 1143.5,
         "y": 389.6,
@@ -118,16 +118,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2823
+        "glideStartMs": 2825
       },
       "id": 3,
-      "durationMs": 441
+      "durationMs": 434
     },
     {
       "kind": "screenshot",
       "label": "help-overlay",
-      "startMs": 13617,
-      "endMs": 13789,
+      "startMs": 13618,
+      "endMs": 13773,
       "data": {
         "slug": "help-overlay",
         "narrative": "Help overlay displaying the hexagonal key diagram, board-size selectors, and theme chips.",
@@ -135,13 +135,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 172
+      "durationMs": 155
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13789,
-      "endMs": 26109,
+      "startMs": 13773,
+      "endMs": 26093,
       "durationMs": 12320,
       "data": {
         "cueIndex": 2,
@@ -154,8 +154,8 @@
     {
       "kind": "click",
       "label": "r1 · 7 cells",
-      "startMs": 14727,
-      "endMs": 15112,
+      "startMs": 14668,
+      "endMs": 15046,
       "point": {
         "x": 433.2,
         "y": 707.2,
@@ -179,49 +179,49 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13789
+        "glideStartMs": 13773
       },
       "id": 6,
-      "durationMs": 385
+      "durationMs": 378
     },
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 15160,
-      "endMs": 15359,
+      "startMs": 15093,
+      "endMs": 15295,
       "data": {
         "key": "KeyD"
       },
       "id": 7,
-      "durationMs": 199
+      "durationMs": 202
     },
     {
       "kind": "key",
       "label": "KeyC",
-      "startMs": 15646,
-      "endMs": 15839,
+      "startMs": 15582,
+      "endMs": 15781,
       "data": {
         "key": "KeyC"
       },
       "id": 8,
-      "durationMs": 193
+      "durationMs": 199
     },
     {
       "kind": "key",
       "label": "KeyA",
-      "startMs": 16127,
-      "endMs": 16324,
+      "startMs": 16069,
+      "endMs": 16265,
       "data": {
         "key": "KeyA"
       },
       "id": 9,
-      "durationMs": 197
+      "durationMs": 196
     },
     {
       "kind": "screenshot",
       "label": "radius-1-micro",
-      "startMs": 26581,
-      "endMs": 26774,
+      "startMs": 26563,
+      "endMs": 26735,
       "data": {
         "slug": "radius-1-micro",
         "narrative": "Radius-1 micro-board (7 cells) for rapid, high-tension hexagonal puzzles.",
@@ -229,13 +229,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 193
+      "durationMs": 172
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 26774,
-      "endMs": 39414,
+      "startMs": 26735,
+      "endMs": 39375,
       "durationMs": 12640,
       "data": {
         "cueIndex": 3,
@@ -248,8 +248,8 @@
     {
       "kind": "click",
       "label": "btn-help",
-      "startMs": 27428,
-      "endMs": 27690,
+      "startMs": 27395,
+      "endMs": 27677,
       "point": {
         "x": 1143.5,
         "y": 389.6,
@@ -274,16 +274,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26775
+        "glideStartMs": 26735
       },
       "id": 12,
-      "durationMs": 262
+      "durationMs": 282
     },
     {
       "kind": "click",
       "label": "r3 · 37 cells",
-      "startMs": 28632,
-      "endMs": 29015,
+      "startMs": 28626,
+      "endMs": 29001,
       "point": {
         "x": 436.8,
         "y": 753.2,
@@ -307,38 +307,38 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27699
+        "glideStartMs": 27684
       },
       "id": 13,
-      "durationMs": 383
+      "durationMs": 375
     },
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 29101,
-      "endMs": 29296,
+      "startMs": 29070,
+      "endMs": 29263,
       "data": {
         "key": "KeyD"
       },
       "id": 14,
-      "durationMs": 195
+      "durationMs": 193
     },
     {
       "kind": "key",
       "label": "KeyE",
-      "startMs": 29584,
-      "endMs": 29787,
+      "startMs": 29552,
+      "endMs": 29746,
       "data": {
         "key": "KeyE"
       },
       "id": 15,
-      "durationMs": 203
+      "durationMs": 194
     },
     {
       "kind": "screenshot",
       "label": "radius-3-board",
-      "startMs": 39879,
-      "endMs": 40038,
+      "startMs": 39841,
+      "endMs": 39996,
       "data": {
         "slug": "radius-3-board",
         "narrative": "Radius-3 board (37 cells) offering room for high-tier hex chains.",
@@ -346,13 +346,13 @@
         "index": 3
       },
       "id": 16,
-      "durationMs": 159
+      "durationMs": 155
     },
     {
       "kind": "click",
       "label": "btn-help",
-      "startMs": 40729,
-      "endMs": 40986,
+      "startMs": 40701,
+      "endMs": 40937,
       "point": {
         "x": 1143.5,
         "y": 389.6,
@@ -377,16 +377,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40038
+        "glideStartMs": 39996
       },
       "id": 17,
-      "durationMs": 257
+      "durationMs": 236
     },
     {
       "kind": "click",
       "label": "r4 · 61 cells",
-      "startMs": 42010,
-      "endMs": 42407,
+      "startMs": 41916,
+      "endMs": 42315,
       "point": {
         "x": 562.4,
         "y": 753.2,
@@ -394,14 +394,14 @@
         "normY": 0.7532
       },
       "box": {
-        "x": 502.5,
-        "y": 733.8,
-        "width": 120,
-        "height": 40.1,
-        "normX": 0.3489,
-        "normY": 0.7338,
-        "normWidth": 0.0833,
-        "normHeight": 0.0401
+        "x": 502.6,
+        "y": 733.2,
+        "width": 119.6,
+        "height": 40,
+        "normX": 0.349,
+        "normY": 0.7332,
+        "normWidth": 0.0831,
+        "normHeight": 0.04
       },
       "target": {
         "tag": "button",
@@ -410,27 +410,27 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40994
+        "glideStartMs": 40945
       },
       "id": 18,
-      "durationMs": 397
+      "durationMs": 399
     },
     {
       "kind": "key",
       "label": "KeyC",
-      "startMs": 42467,
-      "endMs": 42660,
+      "startMs": 42387,
+      "endMs": 42578,
       "data": {
         "key": "KeyC"
       },
       "id": 19,
-      "durationMs": 193
+      "durationMs": 191
     },
     {
       "kind": "screenshot",
       "label": "radius-4-board",
-      "startMs": 42958,
-      "endMs": 43146,
+      "startMs": 42879,
+      "endMs": 43024,
       "data": {
         "slug": "radius-4-board",
         "narrative": "Radius-4 grand hexagon (61 cells) with automatic responsive hex-size scaling.",
@@ -438,13 +438,13 @@
         "index": 4
       },
       "id": 20,
-      "durationMs": 188
+      "durationMs": 145
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 43146,
-      "endMs": 55306,
+      "startMs": 43024,
+      "endMs": 55184,
       "durationMs": 12160,
       "data": {
         "cueIndex": 4,
@@ -457,30 +457,30 @@
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 43347,
-      "endMs": 43536,
+      "startMs": 43221,
+      "endMs": 43411,
       "data": {
         "key": "KeyD"
       },
       "id": 22,
-      "durationMs": 189
+      "durationMs": 190
     },
     {
       "kind": "key",
       "label": "KeyC",
-      "startMs": 43822,
-      "endMs": 44012,
+      "startMs": 43697,
+      "endMs": 43893,
       "data": {
         "key": "KeyC"
       },
       "id": 23,
-      "durationMs": 190
+      "durationMs": 196
     },
     {
       "kind": "screenshot",
       "label": "url-preset",
-      "startMs": 55785,
-      "endMs": 55897,
+      "startMs": 55665,
+      "endMs": 55775,
       "data": {
         "slug": "url-preset",
         "narrative": "Linkable URL preset (?r=2&base=dec&seed=800) restoring board size, decimal base, and seed.",
@@ -488,24 +488,24 @@
         "index": 5
       },
       "id": 24,
-      "durationMs": 112
+      "durationMs": 110
     },
     {
       "kind": "key",
       "label": "Escape",
-      "startMs": 55897,
-      "endMs": 55902,
+      "startMs": 55775,
+      "endMs": 55779,
       "data": {
         "key": "Escape"
       },
       "id": 25,
-      "durationMs": 5
+      "durationMs": 4
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 55902,
-      "endMs": 68862,
+      "startMs": 55779,
+      "endMs": 68739,
       "durationMs": 12960,
       "data": {
         "cueIndex": 5,
@@ -518,8 +518,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore 0x800",
-      "startMs": 69341,
-      "endMs": 73227,
+      "startMs": 69218,
+      "endMs": 73104,
       "box": {
         "x": 168.4,
         "y": 276.8,

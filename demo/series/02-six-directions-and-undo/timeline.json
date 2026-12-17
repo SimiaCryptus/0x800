@@ -3,26 +3,26 @@
   "slug": "02-six-directions-and-undo",
   "title": "Episode 2 — Six Directions, Swipes & Undo",
   "projectName": "0x800",
-  "generatedAt": "2026-12-14T11:20:01.045Z",
-  "clockOriginEpochMs": 1797247173575,
+  "generatedAt": "2026-12-17T02:22:58.198Z",
+  "clockOriginEpochMs": 1797474150690,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 27470
+    "durationMs": 27508
   },
   "segments": {
     "introSplash": {
       "startMs": 9,
-      "endMs": 2553,
-      "durationMs": 2544,
+      "endMs": 2552,
+      "durationMs": 2543,
       "label": "Six Directions, Swipes & Undo"
     },
     "gameplay": {
-      "startMs": 2553,
-      "endMs": 27470,
-      "durationMs": 24917,
+      "startMs": 2552,
+      "endMs": 27508,
+      "durationMs": 24956,
       "label": "gameplay"
     },
     "outroSplash": null,
@@ -31,8 +31,8 @@
         "title": "Episode 2: Six-direction swipes, cascading merges, undo & purity star",
         "status": "failed",
         "startMs": 0,
-        "endMs": 26830,
-        "durationMs": 26941
+        "endMs": 26875,
+        "durationMs": 26980
       }
     ]
   },
@@ -41,16 +41,16 @@
       "kind": "splash_intro",
       "label": "Six Directions, Swipes & Undo",
       "startMs": 9,
-      "endMs": 2553,
+      "endMs": 2552,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 164.3,
+        "y": 306.3,
+        "width": 1111.5,
+        "height": 405.6,
+        "normX": 0.1141,
+        "normY": 0.3063,
+        "normWidth": 0.7718,
+        "normHeight": 0.4056
       },
       "data": {
         "badge": "Episode 2",
@@ -64,13 +64,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2544
+      "durationMs": 2543
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2812,
-      "endMs": 14652,
+      "startMs": 2855,
+      "endMs": 14695,
       "durationMs": 11840,
       "data": {
         "cueIndex": 1,
@@ -83,8 +83,8 @@
     {
       "kind": "screenshot",
       "label": "purity-star-board",
-      "startMs": 15128,
-      "endMs": 15242,
+      "startMs": 15169,
+      "endMs": 15288,
       "data": {
         "slug": "purity-star-board",
         "narrative": "Mid-game hexagonal board anchored at the eastern corner with the zero-undo purity star (★).",
@@ -92,13 +92,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 114
+      "durationMs": 119
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 15242,
-      "endMs": 26362,
+      "startMs": 15288,
+      "endMs": 26408,
       "durationMs": 11120,
       "data": {
         "cueIndex": 2,
@@ -111,8 +111,8 @@
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 15814,
-      "endMs": 16479,
+      "startMs": 15844,
+      "endMs": 16482,
       "from": {
         "x": 434,
         "y": 530.6,
@@ -148,16 +148,16 @@
           0.72,
           0.5
         ],
-        "glideStartMs": 15252
+        "glideStartMs": 15299
       },
       "id": 5,
-      "durationMs": 665
+      "durationMs": 638
     },
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 17466,
-      "endMs": 18141,
+      "startMs": 17494,
+      "endMs": 18095,
       "from": {
         "x": 434,
         "y": 530.6,
@@ -193,16 +193,16 @@
           0.72,
           0.5
         ],
-        "glideStartMs": 16940
+        "glideStartMs": 16943
       },
       "id": 6,
-      "durationMs": 675
+      "durationMs": 601
     },
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 19150,
-      "endMs": 19809,
+      "startMs": 19124,
+      "endMs": 19729,
       "from": {
         "x": 464,
         "y": 346.8,
@@ -238,16 +238,16 @@
           0.65,
           0.72
         ],
-        "glideStartMs": 18603
+        "glideStartMs": 18556
       },
       "id": 7,
-      "durationMs": 659
+      "durationMs": 605
     },
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 20657,
-      "endMs": 21203,
+      "startMs": 20578,
+      "endMs": 21114,
       "from": {
         "x": 464,
         "y": 714.4,
@@ -283,10 +283,10 @@
           0.65,
           0.3
         ],
-        "glideStartMs": 20271
+        "glideStartMs": 20191
       },
       "id": 8,
-      "durationMs": 546
+      "durationMs": 536
     }
   ]
 }

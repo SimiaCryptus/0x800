@@ -103,6 +103,16 @@ export async function waitForBoardReady(page: Page, expectedCells?: number): Pro
       expectedCells,
     );
   }
+  const welcomeOverlay = page.locator('#overlay[data-kind="welcome"]:not([hidden])');
+  if (await welcomeOverlay.isVisible().catch(() => false)) {
+    const playBtn = welcomeOverlay.locator("button.primary").first();
+    if (await playBtn.isVisible().catch(() => false)) {
+      await playBtn.click();
+    } else {
+      await page.keyboard.press("Escape");
+    }
+    await welcomeOverlay.waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
+  }
   await page.evaluate(
     () =>
       new Promise<void>((resolve) =>

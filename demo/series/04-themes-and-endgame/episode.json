@@ -3,7 +3,7 @@
   "slug": "04-themes-and-endgame",
   "title": "Episode 4 — ThemeCAD Palettes & The 0x800 Endgame",
   "projectName": "0x800",
-  "generatedAt": "2026-12-14T11:22:22.559Z",
+  "generatedAt": "2026-12-17T02:25:19.224Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -37,7 +37,7 @@
           "alt": "Synthwave dark neon palette with luminous OKLCH accents."
         }
       ],
-      "durationMs": 56543
+      "durationMs": 56394
     }
   ]
 }

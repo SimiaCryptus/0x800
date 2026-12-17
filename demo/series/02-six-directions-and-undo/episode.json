@@ -3,7 +3,7 @@
   "slug": "02-six-directions-and-undo",
   "title": "Episode 2 — Six Directions, Swipes & Undo",
   "projectName": "0x800",
-  "generatedAt": "2026-12-14T11:20:01.046Z",
+  "generatedAt": "2026-12-17T02:22:58.199Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -25,7 +25,7 @@
           "alt": "Mid-game hexagonal board anchored at the eastern corner with the zero-undo purity star (★)."
         }
       ],
-      "durationMs": 26941
+      "durationMs": 26980
     }
   ]
 }
