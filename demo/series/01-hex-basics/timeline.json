@@ -97,7 +97,7 @@
       "data": {
         "slug": "opening",
         "narrative": "Standard radius-2 hexagonal board (19 cells) booted with deterministic seed 0xCAFE.",
-        "imageRelPath": "screenshots/01-opening.png",
+        "imageRelPath": "screenshots/01-opening.webp",
         "index": 1
       },
       "id": 3,
@@ -213,7 +213,7 @@
       "data": {
         "slug": "first-merges",
         "narrative": "After keyboard slides across multiple axes, tiles merge into higher hexadecimal powers.",
-        "imageRelPath": "screenshots/02-first-merges.png",
+        "imageRelPath": "screenshots/02-first-merges.webp",
         "index": 2
       },
       "id": 13,
@@ -377,7 +377,7 @@
       "data": {
         "slug": "pad-and-log",
         "narrative": "Hexagonal control pad clicks and live terminal move log tracking merges and spawns.",
-        "imageRelPath": "screenshots/03-pad-and-log.png",
+        "imageRelPath": "screenshots/03-pad-and-log.webp",
         "index": 3
       },
       "id": 19,
@@ -440,7 +440,7 @@
       "data": {
         "slug": "decimal-toggle",
         "narrative": "Clicking the SCORE panel flips all HUD counters from hexadecimal to decimal on the fly.",
-        "imageRelPath": "screenshots/04-decimal-toggle.png",
+        "imageRelPath": "screenshots/04-decimal-toggle.webp",
         "index": 4
       },
       "id": 22,

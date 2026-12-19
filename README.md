@@ -7,7 +7,7 @@
 
 > **Slide numbered tiles in six directions across a honeycomb board, merging matching pairs to double their value all the way to the golden `800` tile.**
 
-![0x800 screenshot](demo/series/04-themes-and-endgame/screenshots/01-rich-board-mainmenu.png)
+![0x800 screenshot](demo/series/04-themes-and-endgame/screenshots/01-rich-board-mainmenu.webp)
 
 ## Play Online
 

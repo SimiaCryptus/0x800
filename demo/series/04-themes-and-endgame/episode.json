@@ -30,31 +30,31 @@
         {
           "kind": "screenshot",
           "text": "Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400.",
-          "imageRelPath": "screenshots/01-rich-board-mainmenu.png",
+          "imageRelPath": "screenshots/01-rich-board-mainmenu.webp",
           "alt": "Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400."
         },
         {
           "kind": "screenshot",
           "text": "New Game light paper theme preserving legibility across every hex power.",
-          "imageRelPath": "screenshots/02-theme-newgame.png",
+          "imageRelPath": "screenshots/02-theme-newgame.webp",
           "alt": "New Game light paper theme preserving legibility across every hex power."
         },
         {
           "kind": "screenshot",
           "text": "Synthwave dark neon palette with luminous OKLCH accents.",
-          "imageRelPath": "screenshots/03-theme-synthwave.png",
+          "imageRelPath": "screenshots/03-theme-synthwave.webp",
           "alt": "Synthwave dark neon palette with luminous OKLCH accents."
         },
         {
           "kind": "screenshot",
           "text": "Merging 0x400 + 0x400 triggers the golden 0x800 REACHED victory overlay with purity star.",
-          "imageRelPath": "screenshots/04-victory-0x800.png",
+          "imageRelPath": "screenshots/04-victory-0x800.webp",
           "alt": "Merging 0x400 + 0x400 triggers the golden 0x800 REACHED victory overlay with purity star."
         },
         {
           "kind": "screenshot",
           "text": "SEGMENTATION FAULT game-over summary with full telemetry and Undo Last Move recovery.",
-          "imageRelPath": "screenshots/05-segmentation-fault.png",
+          "imageRelPath": "screenshots/05-segmentation-fault.webp",
           "alt": "SEGMENTATION FAULT game-over summary with full telemetry and Undo Last Move recovery."
         }
       ],

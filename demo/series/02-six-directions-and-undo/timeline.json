@@ -97,7 +97,7 @@
       "data": {
         "slug": "purity-star-board",
         "narrative": "Mid-game hexagonal board anchored at the eastern corner with the zero-undo purity star (★).",
-        "imageRelPath": "screenshots/01-purity-star-board.png",
+        "imageRelPath": "screenshots/01-purity-star-board.webp",
         "index": 1
       },
       "id": 3,
@@ -305,7 +305,7 @@
       "data": {
         "slug": "cascade-merges",
         "narrative": "Pointer swipes along horizontal and diagonal axes chain merges up to 0x80.",
-        "imageRelPath": "screenshots/02-cascade-merges.png",
+        "imageRelPath": "screenshots/02-cascade-merges.webp",
         "index": 2
       },
       "id": 9,
@@ -378,7 +378,7 @@
       "data": {
         "slug": "after-undo",
         "narrative": "Rewinding a risky slide with Undo restores the previous board and updates the undo counter.",
-        "imageRelPath": "screenshots/03-after-undo.png",
+        "imageRelPath": "screenshots/03-after-undo.webp",
         "index": 3
       },
       "id": 13,
@@ -440,7 +440,7 @@
       "data": {
         "slug": "confirm-new-game",
         "narrative": "New-game confirmation dialog protects active runs from accidental resets.",
-        "imageRelPath": "screenshots/04-confirm-new-game.png",
+        "imageRelPath": "screenshots/04-confirm-new-game.webp",
         "index": 4
       },
       "id": 16,

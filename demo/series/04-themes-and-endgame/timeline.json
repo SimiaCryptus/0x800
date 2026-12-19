@@ -97,7 +97,7 @@
       "data": {
         "slug": "rich-board-mainmenu",
         "narrative": "Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400.",
-        "imageRelPath": "screenshots/01-rich-board-mainmenu.png",
+        "imageRelPath": "screenshots/01-rich-board-mainmenu.webp",
         "index": 1
       },
       "id": 3,
@@ -194,7 +194,7 @@
       "data": {
         "slug": "theme-newgame",
         "narrative": "New Game light paper theme preserving legibility across every hex power.",
-        "imageRelPath": "screenshots/02-theme-newgame.png",
+        "imageRelPath": "screenshots/02-theme-newgame.webp",
         "index": 2
       },
       "id": 7,
@@ -277,7 +277,7 @@
       "data": {
         "slug": "theme-synthwave",
         "narrative": "Synthwave dark neon palette with luminous OKLCH accents.",
-        "imageRelPath": "screenshots/03-theme-synthwave.png",
+        "imageRelPath": "screenshots/03-theme-synthwave.webp",
         "index": 3
       },
       "id": 10,
@@ -454,7 +454,7 @@
       "data": {
         "slug": "victory-0x800",
         "narrative": "Merging 0x400 + 0x400 triggers the golden 0x800 REACHED victory overlay with purity star.",
-        "imageRelPath": "screenshots/04-victory-0x800.png",
+        "imageRelPath": "screenshots/04-victory-0x800.webp",
         "index": 4
       },
       "id": 17,
@@ -526,7 +526,7 @@
       "data": {
         "slug": "segmentation-fault",
         "narrative": "SEGMENTATION FAULT game-over summary with full telemetry and Undo Last Move recovery.",
-        "imageRelPath": "screenshots/05-segmentation-fault.png",
+        "imageRelPath": "screenshots/05-segmentation-fault.webp",
         "index": 5
       },
       "id": 21,

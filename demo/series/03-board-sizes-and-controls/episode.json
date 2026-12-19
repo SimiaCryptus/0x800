@@ -30,31 +30,31 @@
         {
           "kind": "screenshot",
           "text": "Help overlay displaying the hexagonal key diagram, board-size selectors, and theme chips.",
-          "imageRelPath": "screenshots/01-help-overlay.png",
+          "imageRelPath": "screenshots/01-help-overlay.webp",
           "alt": "Help overlay displaying the hexagonal key diagram, board-size selectors, and theme chips."
         },
         {
           "kind": "screenshot",
           "text": "Radius-1 micro-board (7 cells) for rapid, high-tension hexagonal puzzles.",
-          "imageRelPath": "screenshots/02-radius-1-micro.png",
+          "imageRelPath": "screenshots/02-radius-1-micro.webp",
           "alt": "Radius-1 micro-board (7 cells) for rapid, high-tension hexagonal puzzles."
         },
         {
           "kind": "screenshot",
           "text": "Radius-3 board (37 cells) offering room for high-tier hex chains.",
-          "imageRelPath": "screenshots/03-radius-3-board.png",
+          "imageRelPath": "screenshots/03-radius-3-board.webp",
           "alt": "Radius-3 board (37 cells) offering room for high-tier hex chains."
         },
         {
           "kind": "screenshot",
           "text": "Radius-4 grand hexagon (61 cells) with automatic responsive hex-size scaling.",
-          "imageRelPath": "screenshots/04-radius-4-board.png",
+          "imageRelPath": "screenshots/04-radius-4-board.webp",
           "alt": "Radius-4 grand hexagon (61 cells) with automatic responsive hex-size scaling."
         },
         {
           "kind": "screenshot",
           "text": "Linkable URL preset (?r=2&base=dec&seed=800) restoring board size, decimal base, and seed.",
-          "imageRelPath": "screenshots/05-url-preset.png",
+          "imageRelPath": "screenshots/05-url-preset.webp",
           "alt": "Linkable URL preset (?r=2&base=dec&seed=800) restoring board size, decimal base, and seed."
         }
       ],

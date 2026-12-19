@@ -131,7 +131,7 @@
       "data": {
         "slug": "help-overlay",
         "narrative": "Help overlay displaying the hexagonal key diagram, board-size selectors, and theme chips.",
-        "imageRelPath": "screenshots/01-help-overlay.png",
+        "imageRelPath": "screenshots/01-help-overlay.webp",
         "index": 1
       },
       "id": 4,
@@ -225,7 +225,7 @@
       "data": {
         "slug": "radius-1-micro",
         "narrative": "Radius-1 micro-board (7 cells) for rapid, high-tension hexagonal puzzles.",
-        "imageRelPath": "screenshots/02-radius-1-micro.png",
+        "imageRelPath": "screenshots/02-radius-1-micro.webp",
         "index": 2
       },
       "id": 10,
@@ -342,7 +342,7 @@
       "data": {
         "slug": "radius-3-board",
         "narrative": "Radius-3 board (37 cells) offering room for high-tier hex chains.",
-        "imageRelPath": "screenshots/03-radius-3-board.png",
+        "imageRelPath": "screenshots/03-radius-3-board.webp",
         "index": 3
       },
       "id": 16,
@@ -434,7 +434,7 @@
       "data": {
         "slug": "radius-4-board",
         "narrative": "Radius-4 grand hexagon (61 cells) with automatic responsive hex-size scaling.",
-        "imageRelPath": "screenshots/04-radius-4-board.png",
+        "imageRelPath": "screenshots/04-radius-4-board.webp",
         "index": 4
       },
       "id": 20,
@@ -484,7 +484,7 @@
       "data": {
         "slug": "url-preset",
         "narrative": "Linkable URL preset (?r=2&base=dec&seed=800) restoring board size, decimal base, and seed.",
-        "imageRelPath": "screenshots/05-url-preset.png",
+        "imageRelPath": "screenshots/05-url-preset.webp",
         "index": 5
       },
       "id": 24,
