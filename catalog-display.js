@@ -8,7 +8,7 @@ function makeHexTileSprite(THREE, label, fillHex) {
   const c = document.createElement('canvas');
   c.width = 160;
   c.height = 160;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', { willReadFrequently: true });
 
   ctx.beginPath();
   for (let i = 0; i < 6; i++) {
