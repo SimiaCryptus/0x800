@@ -3,8 +3,8 @@
   "slug": "02-six-directions-and-undo",
   "title": "Episode 2 — Six Directions, Swipes & Undo",
   "projectName": "0x800",
-  "generatedAt": "2026-12-17T12:42:10.603Z",
-  "clockOriginEpochMs": 1797511256758,
+  "generatedAt": "2026-12-25T02:16:28.084Z",
+  "clockOriginEpochMs": 1798164909556,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 68520,
-    "rawVideoDurationMs": 68000
+    "durationMs": 70480,
+    "rawVideoDurationMs": 69960
   },
   "segments": {
     "introSplash": {
-      "startMs": 1,
-      "endMs": 2499,
-      "durationMs": 2498,
+      "startMs": 5,
+      "endMs": 2546,
+      "durationMs": 2541,
       "label": "Six Directions, Swipes & Undo"
     },
     "gameplay": {
-      "startMs": 2499,
-      "endMs": 64150,
-      "durationMs": 61651,
+      "startMs": 2546,
+      "endMs": 66175,
+      "durationMs": 63629,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 64150,
-      "endMs": 68030,
-      "durationMs": 3880,
+      "startMs": 66175,
+      "endMs": 70045,
+      "durationMs": 3870,
       "label": "Explore 0x800"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Six-direction swipes, cascading merges, undo & purity star",
         "status": "passed",
         "startMs": 0,
-        "endMs": 68032,
-        "durationMs": 68096
+        "endMs": 70045,
+        "durationMs": 70143
       }
     ]
   },
@@ -49,12 +49,12 @@
     {
       "kind": "splash_intro",
       "label": "Six Directions, Swipes & Undo",
-      "startMs": 1,
-      "endMs": 2499,
+      "startMs": 5,
+      "endMs": 2546,
       "box": {
         "x": 166.1,
         "y": 311,
-        "width": 1107.7,
+        "width": 1107.8,
         "height": 404.3,
         "normX": 0.1154,
         "normY": 0.311,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2498
+      "durationMs": 2541
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3025,
-      "endMs": 14865,
+      "startMs": 3429,
+      "endMs": 15269,
       "durationMs": 11840,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "purity-star-board",
-      "startMs": 15336,
-      "endMs": 15507,
+      "startMs": 15735,
+      "endMs": 16286,
       "data": {
         "slug": "purity-star-board",
         "narrative": "Mid-game hexagonal board anchored at the eastern corner with the zero-undo purity star (★).",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 171
+      "durationMs": 551
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 15507,
-      "endMs": 26627,
+      "startMs": 16286,
+      "endMs": 27406,
       "durationMs": 11120,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 15920,
-      "endMs": 16680,
+      "startMs": 16729,
+      "endMs": 17380,
       "from": {
         "x": 434,
         "y": 530.6,
@@ -157,16 +157,16 @@
           0.72,
           0.5
         ],
-        "glideStartMs": 15517
+        "glideStartMs": 16296
       },
       "id": 5,
-      "durationMs": 760
+      "durationMs": 651
     },
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 17544,
-      "endMs": 18247,
+      "startMs": 18263,
+      "endMs": 18913,
       "from": {
         "x": 434,
         "y": 530.6,
@@ -202,16 +202,16 @@
           0.72,
           0.5
         ],
-        "glideStartMs": 17146
+        "glideStartMs": 17844
       },
       "id": 6,
-      "durationMs": 703
+      "durationMs": 650
     },
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 19114,
-      "endMs": 19850,
+      "startMs": 19789,
+      "endMs": 20476,
       "from": {
         "x": 464,
         "y": 346.8,
@@ -247,16 +247,16 @@
           0.65,
           0.72
         ],
-        "glideStartMs": 18720
+        "glideStartMs": 19378
       },
       "id": 7,
-      "durationMs": 736
+      "durationMs": 687
     },
     {
       "kind": "drag",
       "label": "#stage",
-      "startMs": 20700,
-      "endMs": 21417,
+      "startMs": 21329,
+      "endMs": 21940,
       "from": {
         "x": 464,
         "y": 714.4,
@@ -292,16 +292,16 @@
           0.65,
           0.3
         ],
-        "glideStartMs": 20317
+        "glideStartMs": 20937
       },
       "id": 8,
-      "durationMs": 717
+      "durationMs": 611
     },
     {
       "kind": "screenshot",
       "label": "cascade-merges",
-      "startMs": 27099,
-      "endMs": 27284,
+      "startMs": 27874,
+      "endMs": 28496,
       "data": {
         "slug": "cascade-merges",
         "narrative": "Pointer swipes along horizontal and diagonal axes chain merges up to 0x80.",
@@ -309,13 +309,13 @@
         "index": 2
       },
       "id": 9,
-      "durationMs": 185
+      "durationMs": 622
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 27284,
-      "endMs": 39444,
+      "startMs": 28496,
+      "endMs": 40656,
       "durationMs": 12160,
       "data": {
         "cueIndex": 3,
@@ -328,19 +328,19 @@
     {
       "kind": "key",
       "label": "KeyA",
-      "startMs": 27284,
-      "endMs": 27485,
+      "startMs": 28496,
+      "endMs": 28691,
       "data": {
         "key": "KeyA"
       },
       "id": 11,
-      "durationMs": 201
+      "durationMs": 195
     },
     {
       "kind": "click",
       "label": "undo last move",
-      "startMs": 28776,
-      "endMs": 29146,
+      "startMs": 30030,
+      "endMs": 30415,
       "point": {
         "x": 1036,
         "y": 225.9,
@@ -365,16 +365,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28081
+        "glideStartMs": 29283
       },
       "id": 12,
-      "durationMs": 370
+      "durationMs": 385
     },
     {
       "kind": "screenshot",
       "label": "after-undo",
-      "startMs": 39921,
-      "endMs": 40099,
+      "startMs": 41126,
+      "endMs": 41701,
       "data": {
         "slug": "after-undo",
         "narrative": "Rewinding a risky slide with Undo restores the previous board and updates the undo counter.",
@@ -382,13 +382,13 @@
         "index": 3
       },
       "id": 13,
-      "durationMs": 178
+      "durationMs": 575
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 40099,
-      "endMs": 51059,
+      "startMs": 41701,
+      "endMs": 52661,
       "durationMs": 10960,
       "data": {
         "cueIndex": 4,
@@ -401,8 +401,8 @@
     {
       "kind": "click",
       "label": "btn-new",
-      "startMs": 40803,
-      "endMs": 41177,
+      "startMs": 42413,
+      "endMs": 42796,
       "point": {
         "x": 1036.7,
         "y": 389.6,
@@ -427,16 +427,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40099
+        "glideStartMs": 41701
       },
       "id": 15,
-      "durationMs": 374
+      "durationMs": 383
     },
     {
       "kind": "screenshot",
       "label": "confirm-new-game",
-      "startMs": 51526,
-      "endMs": 51690,
+      "startMs": 53129,
+      "endMs": 53733,
       "data": {
         "slug": "confirm-new-game",
         "narrative": "New-game confirmation dialog protects active runs from accidental resets.",
@@ -444,24 +444,24 @@
         "index": 4
       },
       "id": 16,
-      "durationMs": 164
+      "durationMs": 604
     },
     {
       "kind": "key",
       "label": "Escape",
-      "startMs": 51690,
-      "endMs": 51904,
+      "startMs": 53733,
+      "endMs": 53946,
       "data": {
         "key": "Escape"
       },
       "id": 17,
-      "durationMs": 214
+      "durationMs": 213
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 51917,
-      "endMs": 63677,
+      "startMs": 53953,
+      "endMs": 65713,
       "durationMs": 11760,
       "data": {
         "cueIndex": 5,
@@ -474,8 +474,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore 0x800",
-      "startMs": 64150,
-      "endMs": 68030,
+      "startMs": 66175,
+      "endMs": 70045,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -503,7 +503,7 @@
         }
       },
       "id": 19,
-      "durationMs": 3880
+      "durationMs": 3870
     }
   ]
 }

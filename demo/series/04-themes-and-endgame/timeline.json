@@ -3,8 +3,8 @@
   "slug": "04-themes-and-endgame",
   "title": "Episode 4 — ThemeCAD Palettes & The 0x800 Endgame",
   "projectName": "0x800",
-  "generatedAt": "2026-12-17T12:44:41.736Z",
-  "clockOriginEpochMs": 1797511410380,
+  "generatedAt": "2026-12-25T02:19:12.003Z",
+  "clockOriginEpochMs": 1798165074479,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 66320,
-    "rawVideoDurationMs": 65800
+    "durationMs": 67600,
+    "rawVideoDurationMs": 67080
   },
   "segments": {
     "introSplash": {
-      "startMs": 3,
-      "endMs": 2514,
-      "durationMs": 2511,
+      "startMs": 1,
+      "endMs": 2472,
+      "durationMs": 2471,
       "label": "ThemeCAD Palettes & Endgame"
     },
     "gameplay": {
-      "startMs": 2514,
-      "endMs": 62022,
-      "durationMs": 59508,
+      "startMs": 2472,
+      "endMs": 63254,
+      "durationMs": 60782,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 62022,
-      "endMs": 65906,
-      "durationMs": 3884,
+      "startMs": 63254,
+      "endMs": 67128,
+      "durationMs": 3874,
       "label": "Explore 0x800"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: ThemeCAD theme switching, 0x800 victory merge & game-over stats",
         "status": "passed",
         "startMs": 0,
-        "endMs": 65907,
-        "durationMs": 65968
+        "endMs": 67129,
+        "durationMs": 67203
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "ThemeCAD Palettes & Endgame",
-      "startMs": 3,
-      "endMs": 2514,
+      "startMs": 1,
+      "endMs": 2472,
       "box": {
-        "x": 166.1,
-        "y": 311,
-        "width": 1107.7,
-        "height": 404.3,
-        "normX": 0.1154,
-        "normY": 0.311,
-        "normWidth": 0.7693,
-        "normHeight": 0.4043
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
       },
       "data": {
         "badge": "Episode 4",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2511
+      "durationMs": 2471
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3148,
-      "endMs": 12028,
+      "startMs": 3035,
+      "endMs": 11915,
       "durationMs": 8880,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "rich-board-mainmenu",
-      "startMs": 12499,
-      "endMs": 12650,
+      "startMs": 12378,
+      "endMs": 12949,
       "data": {
         "slug": "rich-board-mainmenu",
         "narrative": "Late-game board in Main Menu theme showcasing contrast-verified tile tiers from 0x1 to 0x400.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 151
+      "durationMs": 571
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12650,
-      "endMs": 22970,
+      "startMs": 12949,
+      "endMs": 23269,
       "durationMs": 10320,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 13364,
-      "endMs": 13637,
+      "startMs": 13719,
+      "endMs": 13986,
       "point": {
         "x": 1036,
         "y": 441.6,
@@ -147,16 +147,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12650
+        "glideStartMs": 12949
       },
       "id": 5,
-      "durationMs": 273
+      "durationMs": 267
     },
     {
       "kind": "click",
       "label": "New Game",
-      "startMs": 14380,
-      "endMs": 14725,
+      "startMs": 14762,
+      "endMs": 15095,
       "point": {
         "x": 1032.4,
         "y": 128.8,
@@ -181,16 +181,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13646
+        "glideStartMs": 13998
       },
       "id": 6,
-      "durationMs": 345
+      "durationMs": 333
     },
     {
       "kind": "screenshot",
       "label": "theme-newgame",
-      "startMs": 15661,
-      "endMs": 15819,
+      "startMs": 16022,
+      "endMs": 16588,
       "data": {
         "slug": "theme-newgame",
         "narrative": "New Game light paper theme preserving legibility across every hex power.",
@@ -198,13 +198,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 158
+      "durationMs": 566
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 16532,
-      "endMs": 16815,
+      "startMs": 17348,
+      "endMs": 17613,
       "point": {
         "x": 1036,
         "y": 441.6,
@@ -230,16 +230,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15820
+        "glideStartMs": 16588
       },
       "id": 8,
-      "durationMs": 283
+      "durationMs": 265
     },
     {
       "kind": "click",
       "label": "Synthwave",
-      "startMs": 17540,
-      "endMs": 17890,
+      "startMs": 18382,
+      "endMs": 18714,
       "point": {
         "x": 1028.5,
         "y": 369.4,
@@ -264,16 +264,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16828
+        "glideStartMs": 17624
       },
       "id": 9,
-      "durationMs": 350
+      "durationMs": 332
     },
     {
       "kind": "screenshot",
       "label": "theme-synthwave",
-      "startMs": 18820,
-      "endMs": 18975,
+      "startMs": 19636,
+      "endMs": 20232,
       "data": {
         "slug": "theme-synthwave",
         "narrative": "Synthwave dark neon palette with luminous OKLCH accents.",
@@ -281,13 +281,13 @@
         "index": 3
       },
       "id": 10,
-      "durationMs": 155
+      "durationMs": 596
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 19674,
-      "endMs": 19934,
+      "startMs": 20977,
+      "endMs": 21219,
       "point": {
         "x": 1036,
         "y": 441.6,
@@ -313,16 +313,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18975
+        "glideStartMs": 20232
       },
       "id": 11,
-      "durationMs": 260
+      "durationMs": 242
     },
     {
       "kind": "click",
       "label": "Hardcore Mode",
-      "startMs": 20678,
-      "endMs": 21027,
+      "startMs": 22003,
+      "endMs": 22338,
       "point": {
         "x": 1032.4,
         "y": 389.8,
@@ -347,16 +347,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 19942
+        "glideStartMs": 21225
       },
       "id": 12,
-      "durationMs": 349
+      "durationMs": 335
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 24144,
-      "endMs": 24416,
+      "startMs": 24443,
+      "endMs": 24698,
       "point": {
         "x": 1036,
         "y": 493.6,
@@ -382,16 +382,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23433
+        "glideStartMs": 23724
       },
       "id": 13,
-      "durationMs": 272
+      "durationMs": 255
     },
     {
       "kind": "click",
       "label": "Hydro Zone",
-      "startMs": 25130,
-      "endMs": 25470,
+      "startMs": 25440,
+      "endMs": 25768,
       "point": {
         "x": 1049,
         "y": 287.8,
@@ -416,16 +416,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24426
+        "glideStartMs": 24707
       },
       "id": 14,
-      "durationMs": 340
+      "durationMs": 328
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 25788,
-      "endMs": 39948,
+      "startMs": 26079,
+      "endMs": 40239,
       "durationMs": 14160,
       "data": {
         "cueIndex": 3,
@@ -438,19 +438,19 @@
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 25788,
-      "endMs": 25993,
+      "startMs": 26079,
+      "endMs": 26280,
       "data": {
         "key": "KeyD"
       },
       "id": 16,
-      "durationMs": 205
+      "durationMs": 201
     },
     {
       "kind": "screenshot",
       "label": "victory-0x800",
-      "startMs": 40416,
-      "endMs": 40587,
+      "startMs": 40703,
+      "endMs": 41373,
       "data": {
         "slug": "victory-0x800",
         "narrative": "Merging 0x400 + 0x400 triggers the golden 0x800 REACHED victory overlay with purity star.",
@@ -458,13 +458,13 @@
         "index": 4
       },
       "id": 17,
-      "durationMs": 171
+      "durationMs": 670
     },
     {
       "kind": "click",
       "label": "keep going Esc",
-      "startMs": 41571,
-      "endMs": 41975,
+      "startMs": 42457,
+      "endMs": 42843,
       "point": {
         "x": 448,
         "y": 611.6,
@@ -488,16 +488,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40587
+        "glideStartMs": 41373
       },
       "id": 18,
-      "durationMs": 404
+      "durationMs": 386
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 41992,
-      "endMs": 52712,
+      "startMs": 42865,
+      "endMs": 53585,
       "durationMs": 10720,
       "data": {
         "cueIndex": 4,
@@ -510,19 +510,19 @@
     {
       "kind": "key",
       "label": "KeyA",
-      "startMs": 42432,
-      "endMs": 42637,
+      "startMs": 43430,
+      "endMs": 43625,
       "data": {
         "key": "KeyA"
       },
       "id": 20,
-      "durationMs": 205
+      "durationMs": 195
     },
     {
       "kind": "screenshot",
       "label": "segmentation-fault",
-      "startMs": 53192,
-      "endMs": 53310,
+      "startMs": 54050,
+      "endMs": 54551,
       "data": {
         "slug": "segmentation-fault",
         "narrative": "SEGMENTATION FAULT game-over summary with full telemetry and Undo Last Move recovery.",
@@ -530,13 +530,13 @@
         "index": 5
       },
       "id": 21,
-      "durationMs": 118
+      "durationMs": 501
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 53310,
-      "endMs": 61550,
+      "startMs": 54551,
+      "endMs": 62791,
       "durationMs": 8240,
       "data": {
         "cueIndex": 5,
@@ -549,8 +549,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore 0x800",
-      "startMs": 62022,
-      "endMs": 65906,
+      "startMs": 63254,
+      "endMs": 67128,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -578,7 +578,7 @@
         }
       },
       "id": 23,
-      "durationMs": 3884
+      "durationMs": 3874
     }
   ]
 }

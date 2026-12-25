@@ -1,20 +1,20 @@
 1
-00:00:03,148 --> 00:00:12,028
+00:00:03,035 --> 00:00:11,915
 Every tile tier in zero x eight hundred has its own perceptual color step solved with ThemeCAD, so you can read a crowded late-game board at a glance.
 
 2
-00:00:12,650 --> 00:00:22,970
+00:00:12,949 --> 00:00:23,269
 Open the theme picker to switch between eleven contrast-verified palettes — from warm paper light mode, to neon Synthwave, to pure high-contrast Hardcore Mode.
 
 3
-00:00:25,788 --> 00:00:39,948
+00:00:26,079 --> 00:00:40,239
 Now watch the final merge: sliding east combines two four-hundred tiles into a shimmering gold zero x eight hundred — two thousand forty-eight! Click keep going to push past victory toward one thousand and beyond.
 
 4
-00:00:41,992 --> 00:00:52,712
+00:00:42,865 --> 00:00:53,585
 When the board fills with no legal merges remaining, zero x eight hundred calls a Segmentation Fault with full run stats — and even lets you undo your last move to try another line.
 
 5
-00:00:53,310 --> 00:01:01,550
+00:00:54,551 --> 00:01:02,791
 Zero installs, zero dependencies, and full offline support. Jump into zero x eight hundred and see how high you can climb.
 

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "0x800",
-  "generatedAt": "2026-12-17T12:44:41.961Z",
+  "generatedAt": "2026-12-25T02:19:12.371Z",
   "episodes": [
     {
       "slug": "01-hex-basics",
       "title": "Episode 1 — Hexagonal Basics & Core Loop",
-      "duration": "71.5s",
-      "durationSec": 71.52,
+      "duration": "73.0s",
+      "durationSec": 73,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-six-directions-and-undo",
       "title": "Episode 2 — Six Directions, Swipes & Undo",
-      "duration": "68.5s",
-      "durationSec": 68.52,
+      "duration": "70.5s",
+      "durationSec": 70.48,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-board-sizes-and-controls",
       "title": "Episode 3 — Board Sizes, Help & Linkable Presets",
-      "duration": "74.0s",
-      "durationSec": 74,
+      "duration": "76.2s",
+      "durationSec": 76.24,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-themes-and-endgame",
       "title": "Episode 4 — ThemeCAD Palettes & The 0x800 Endgame",
-      "duration": "66.3s",
-      "durationSec": 66.32,
+      "duration": "67.6s",
+      "durationSec": 67.6,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,

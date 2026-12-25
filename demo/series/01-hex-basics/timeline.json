@@ -3,8 +3,8 @@
   "slug": "01-hex-basics",
   "title": "Episode 1 — Hexagonal Basics & Core Loop",
   "projectName": "0x800",
-  "generatedAt": "2026-12-17T12:40:56.653Z",
-  "clockOriginEpochMs": 1797511179543,
+  "generatedAt": "2026-12-25T02:15:09.387Z",
+  "clockOriginEpochMs": 1798164828022,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 71520,
-    "rawVideoDurationMs": 71000
+    "durationMs": 73000,
+    "rawVideoDurationMs": 72480
   },
   "segments": {
     "introSplash": {
-      "startMs": 10,
-      "endMs": 2554,
-      "durationMs": 2544,
+      "startMs": 12,
+      "endMs": 2532,
+      "durationMs": 2520,
       "label": "Hexagonal Basics & Core Loop"
     },
     "gameplay": {
-      "startMs": 2554,
-      "endMs": 67115,
-      "durationMs": 64561,
+      "startMs": 2532,
+      "endMs": 68710,
+      "durationMs": 66178,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 67115,
-      "endMs": 71034,
-      "durationMs": 3919,
+      "startMs": 68710,
+      "endMs": 72601,
+      "durationMs": 3891,
       "label": "Explore 0x800"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Hexagonal basics, keyboard & pad controls, and HEX/DEC toggle",
         "status": "passed",
         "startMs": 0,
-        "endMs": 71035,
-        "durationMs": 71152
+        "endMs": 72602,
+        "durationMs": 72715
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Hexagonal Basics & Core Loop",
-      "startMs": 10,
-      "endMs": 2554,
+      "startMs": 12,
+      "endMs": 2532,
       "box": {
-        "x": 165.1,
-        "y": 326.1,
-        "width": 1109.7,
-        "height": 369.8,
-        "normX": 0.1147,
-        "normY": 0.3261,
-        "normWidth": 0.7706,
-        "normHeight": 0.3698
+        "x": 166.1,
+        "y": 328.5,
+        "width": 1107.8,
+        "height": 369.2,
+        "normX": 0.1154,
+        "normY": 0.3285,
+        "normWidth": 0.7693,
+        "normHeight": 0.3692
       },
       "data": {
         "badge": "Episode 1",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2544
+      "durationMs": 2520
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3152,
-      "endMs": 13552,
+      "startMs": 3047,
+      "endMs": 13447,
       "durationMs": 10400,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "opening",
-      "startMs": 14038,
-      "endMs": 14179,
+      "startMs": 13915,
+      "endMs": 14538,
       "data": {
         "slug": "opening",
         "narrative": "Standard radius-2 hexagonal board (19 cells) booted with deterministic seed 0xCAFE.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 141
+      "durationMs": 623
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14179,
-      "endMs": 30339,
+      "startMs": 14538,
+      "endMs": 30698,
       "durationMs": 16160,
       "data": {
         "cueIndex": 2,
@@ -120,30 +120,30 @@
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 14179,
-      "endMs": 14380,
+      "startMs": 14539,
+      "endMs": 14739,
       "data": {
         "key": "KeyD"
       },
       "id": 5,
-      "durationMs": 201
+      "durationMs": 200
     },
     {
       "kind": "key",
       "label": "KeyC",
-      "startMs": 14671,
-      "endMs": 14876,
+      "startMs": 15023,
+      "endMs": 15222,
       "data": {
         "key": "KeyC"
       },
       "id": 6,
-      "durationMs": 205
+      "durationMs": 199
     },
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 15166,
-      "endMs": 15365,
+      "startMs": 15508,
+      "endMs": 15707,
       "data": {
         "key": "KeyD"
       },
@@ -153,8 +153,8 @@
     {
       "kind": "key",
       "label": "KeyC",
-      "startMs": 15651,
-      "endMs": 15850,
+      "startMs": 15993,
+      "endMs": 16192,
       "data": {
         "key": "KeyC"
       },
@@ -164,52 +164,52 @@
     {
       "kind": "key",
       "label": "KeyZ",
-      "startMs": 16141,
-      "endMs": 16340,
+      "startMs": 16478,
+      "endMs": 16685,
       "data": {
         "key": "KeyZ"
       },
       "id": 9,
-      "durationMs": 199
+      "durationMs": 207
     },
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 16628,
-      "endMs": 16827,
+      "startMs": 16971,
+      "endMs": 17169,
       "data": {
         "key": "KeyD"
       },
       "id": 10,
-      "durationMs": 199
+      "durationMs": 198
     },
     {
       "kind": "key",
       "label": "KeyE",
-      "startMs": 17117,
-      "endMs": 17316,
+      "startMs": 17456,
+      "endMs": 17652,
       "data": {
         "key": "KeyE"
       },
       "id": 11,
-      "durationMs": 199
+      "durationMs": 196
     },
     {
       "kind": "key",
       "label": "KeyD",
-      "startMs": 17607,
-      "endMs": 17807,
+      "startMs": 17938,
+      "endMs": 18131,
       "data": {
         "key": "KeyD"
       },
       "id": 12,
-      "durationMs": 200
+      "durationMs": 193
     },
     {
       "kind": "screenshot",
       "label": "first-merges",
-      "startMs": 30821,
-      "endMs": 30982,
+      "startMs": 31169,
+      "endMs": 31802,
       "data": {
         "slug": "first-merges",
         "narrative": "After keyboard slides across multiple axes, tiles merge into higher hexadecimal powers.",
@@ -217,13 +217,13 @@
         "index": 2
       },
       "id": 13,
-      "durationMs": 161
+      "durationMs": 633
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 30982,
-      "endMs": 41862,
+      "startMs": 31802,
+      "endMs": 42682,
       "durationMs": 10880,
       "data": {
         "cueIndex": 3,
@@ -236,8 +236,8 @@
     {
       "kind": "click",
       "label": "move south-east",
-      "startMs": 31677,
-      "endMs": 31911,
+      "startMs": 32560,
+      "endMs": 32799,
       "point": {
         "x": 1065,
         "y": 276.1,
@@ -262,16 +262,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30982
+        "glideStartMs": 31802
       },
       "id": 15,
-      "durationMs": 234
+      "durationMs": 239
     },
     {
       "kind": "click",
       "label": "move east",
-      "startMs": 32903,
-      "endMs": 33137,
+      "startMs": 33822,
+      "endMs": 34059,
       "point": {
         "x": 1094,
         "y": 225.9,
@@ -296,16 +296,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32198
+        "glideStartMs": 33085
       },
       "id": 16,
-      "durationMs": 234
+      "durationMs": 237
     },
     {
       "kind": "click",
       "label": "move north-east",
-      "startMs": 34103,
-      "endMs": 34344,
+      "startMs": 35079,
+      "endMs": 35303,
       "point": {
         "x": 1065,
         "y": 175.7,
@@ -330,16 +330,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33426
+        "glideStartMs": 34347
       },
       "id": 17,
-      "durationMs": 241
+      "durationMs": 224
     },
     {
       "kind": "click",
       "label": "move south-west",
-      "startMs": 35332,
-      "endMs": 35571,
+      "startMs": 36277,
+      "endMs": 36516,
       "point": {
         "x": 1007,
         "y": 276.1,
@@ -364,7 +364,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34631
+        "glideStartMs": 35588
       },
       "id": 18,
       "durationMs": 239
@@ -372,8 +372,8 @@
     {
       "kind": "screenshot",
       "label": "pad-and-log",
-      "startMs": 42348,
-      "endMs": 42515,
+      "startMs": 43151,
+      "endMs": 43732,
       "data": {
         "slug": "pad-and-log",
         "narrative": "Hexagonal control pad clicks and live terminal move log tracking merges and spawns.",
@@ -381,13 +381,13 @@
         "index": 3
       },
       "id": 19,
-      "durationMs": 167
+      "durationMs": 581
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 42515,
-      "endMs": 53635,
+      "startMs": 43732,
+      "endMs": 54852,
       "durationMs": 11120,
       "data": {
         "cueIndex": 4,
@@ -400,8 +400,8 @@
     {
       "kind": "click",
       "label": "score-panel",
-      "startMs": 43216,
-      "endMs": 43707,
+      "startMs": 44465,
+      "endMs": 44941,
       "point": {
         "x": 725,
         "y": 36.6,
@@ -427,16 +427,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 42515
+        "glideStartMs": 43732
       },
       "id": 21,
-      "durationMs": 491
+      "durationMs": 476
     },
     {
       "kind": "screenshot",
       "label": "decimal-toggle",
-      "startMs": 54106,
-      "endMs": 54281,
+      "startMs": 55312,
+      "endMs": 55917,
       "data": {
         "slug": "decimal-toggle",
         "narrative": "Clicking the SCORE panel flips all HUD counters from hexadecimal to decimal on the fly.",
@@ -444,13 +444,13 @@
         "index": 4
       },
       "id": 22,
-      "durationMs": 175
+      "durationMs": 605
     },
     {
       "kind": "click",
       "label": "score-panel",
-      "startMs": 54926,
-      "endMs": 55263,
+      "startMs": 56540,
+      "endMs": 56871,
       "point": {
         "x": 725,
         "y": 36.6,
@@ -476,16 +476,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54281
+        "glideStartMs": 55917
       },
       "id": 23,
-      "durationMs": 337
+      "durationMs": 331
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 55276,
-      "endMs": 66636,
+      "startMs": 56878,
+      "endMs": 68238,
       "durationMs": 11360,
       "data": {
         "cueIndex": 5,
@@ -498,8 +498,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore 0x800",
-      "startMs": 67115,
-      "endMs": 71034,
+      "startMs": 68710,
+      "endMs": 72601,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -516,18 +516,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "mainMenu",
         "qrBox": {
-          "x": 949.5,
-          "y": 373.2,
-          "width": 253.2,
-          "height": 279.9,
-          "normX": 0.6593,
-          "normY": 0.3732,
-          "normWidth": 0.1758,
-          "normHeight": 0.2799
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
         }
       },
       "id": 25,
-      "durationMs": 3919
+      "durationMs": 3891
     }
   ]
 }
