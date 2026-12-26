@@ -730,3 +730,66 @@ boot(activeClassic ? CLASSIC_SIZE : activeRadius, {
   seed: initialUrl.seed,
   openWelcome: !bypassWelcome,
 });
+
+// Standardized read-only playtest observation adapter (visible state only; no cheating)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: '0x800',
+  getConfig() {
+    const diffId = currentDiff.id;
+    const params = new URLSearchParams();
+    if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+    if (activeClassic) params.set('classic', '1');
+    else if (activeRadius !== 2) params.set('r', String(activeRadius));
+    if (state?.seed !== undefined) params.set('seed', hex(state.seed >>> 0));
+    const qs = params.toString();
+    return {
+      difficultyId: diffId,
+      levelOrMode: activeClassic ? 'classic-4x4' : `hex-r${state?.radius ?? activeRadius}`,
+      seed: state ? `0x${hex(state.seed >>> 0)}` : undefined,
+      params: {
+        winValue: currentDiff.winValue,
+        undoDepth: currentDiff.undoDepth,
+        spawnHighChance: currentDiff.spawnHighChance,
+        spawnThirdChance: currentDiff.spawnThirdChance,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (state?.won && !state?.keptGoing) return 'won';
+    if (state?.over) return 'lost';
+    const kind = ui.overlayKind();
+    if (kind === 'welcome') return 'title';
+    if (kind === 'pause') return 'paused';
+    return 'playing';
+  },
+  getMetrics() {
+    const tiles = state?.tiles ?? [];
+    const maxTile = tiles.reduce((m, t) => Math.max(m, t.value), 0);
+    const winVal = state?.winValue ?? currentDiff.winValue ?? WIN_VALUE;
+    const progress =
+      maxTile > 0 && winVal > 1 ? Math.min(1, Math.log2(maxTile) / Math.log2(winVal)) : 0;
+    return {
+      score: state?.score ?? 0,
+      elapsedMs: state?.elapsedMs ?? 0,
+      moves: state?.moves ?? 0,
+      progress: Math.max(0, Math.min(1, progress)),
+      mistakes: state?.undos ?? 0,
+      custom: {
+        maxTile,
+        tileCount: tiles.length,
+        winValue: winVal,
+      },
+    };
+  },
+  getVisibleState() {
+    return {
+      mode: state?.mode ?? currentMode(),
+      radius: state?.radius ?? activeRadius,
+      winValue: state?.winValue ?? currentDiff.winValue ?? WIN_VALUE,
+      animating: Boolean(animating),
+      tiles: (state?.tiles ?? []).map((t) => ({ value: t.value, q: t.q, r: t.r })),
+    };
+  },
+});
